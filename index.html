@@ -492,7 +492,7 @@
     </div>
 
     <div class="time-module">
-      <span class="date-display-text" id="full-date-subtitle">Sábado, 28 de noviembre de 2026</span>
+      <span class="date-display-text" id="full-date-subtitle">Lunes, 30 de noviembre de 2026</span>
       <div class="flip-clock-container">
         <div class="flip-card" id="fc-hour">00</div>
         <div class="flip-colon">:</div>
@@ -913,11 +913,11 @@
   <div class="modal-overlay" id="modalIAOverlay">
     <div class="modal-assistant" id="modalIABox" style="width:780px; min-width:480px; height:85vh;">
       <div class="modal-draggable-header" id="dragHeaderIA">
-        <span style="font-weight:700; font-size:12.5pt; color:#1E40AF;">★ Asistente inteligente AIA (Groq + Gemini)</span>
+        <span style="font-weight:700; font-size:12.5pt; color:#1E40AF;">★ Asistente inteligente AIA (OCR Local + Groq)</span>
         <button type="button" class="btn-action-side" style="width:auto; min-height:30px !important;" onclick="cerrarModalIA()">✕</button>
       </div>
       <p style="font-size:9.2pt; font-weight:400; color:var(--text-muted); line-height:1.35;">
-        Sube un PDF o pega una captura (Ctrl+V). El navegador extrae el texto localmente para ahorrar tokens y analiza con Groq o Gemini de respaldo.
+        Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente (PDF y capturas OCR) y lo envía directo a Groq sin consumir cuota de imágenes de Gemini.
       </p>
       
       <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none;" onchange="procesarArchivoSeleccionado(this)">
@@ -2854,6 +2854,32 @@
       });
     }
 
+    async function extraerTextoDeImagenLocal(blobImagen, onProgreso) {
+      try {
+        await cargarScriptExternoSeguro("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+        if (!window.Tesseract) return "";
+
+        const urlObj = URL.createObjectURL(blobImagen);
+        try {
+          const worker = await window.Tesseract.createWorker("spa", 1, {
+            logger: m => {
+              if (m.status === "recognizing text" && onProgreso) {
+                onProgreso(Math.round((m.progress || 0) * 100));
+              }
+            }
+          });
+          const ret = await worker.recognize(urlObj);
+          await worker.terminate();
+          return (ret && ret.data && ret.data.text) ? ret.data.text.trim() : "";
+        } finally {
+          URL.revokeObjectURL(urlObj);
+        }
+      } catch (e) {
+        console.warn("Aviso OCR local:", e);
+        return "";
+      }
+    }
+
     const btnCargar = document.getElementById("btnCargarIA");
     if (btnCargar) {
       btnCargar.onclick = () => {
@@ -2946,7 +2972,7 @@
       const estado = document.getElementById('iaEstado');
       btn.disabled = true;
       estado.style.display = 'block';
-      estado.textContent = '⚡ Extrayendo texto y analizando con Groq...';
+      estado.textContent = '⚡ Extrayendo texto localmente...';
 
       try {
         const { blobs, nombresArchivos } = iaPendientes;
@@ -2959,17 +2985,27 @@
           respaldos.push({ nombre: nombresArchivos[i], mimeType: pdf ? 'application/pdf' : 'image/jpeg', base64, url: '' });
 
           if (pdf) {
+            estado.textContent = `📄 Leyendo PDF "${nombresArchivos[i]}"...`;
             const textoPdf = await extraerTextoEscritoDeArchivo(b);
             if (textoPdf && textoPdf.trim().length > 0) {
               partes.push({ text: "Archivo PDF (" + nombresArchivos[i] + "):\n" + textoPdf });
             } else {
-              partes.push({ inlineData: { mimeType: 'application/pdf', data: base64 } });
+              throw new Error("El PDF parece ser una imagen escaneada sin texto seleccionable. Tómale una captura de pantalla y pégala aquí.");
             }
           } else {
-            partes.push({ inlineData: { mimeType: 'image/jpeg', data: base64 } });
+            estado.textContent = `🔍 Leyendo texto de captura "${nombresArchivos[i]}" en tu navegador...`;
+            const textoOcr = await extraerTextoDeImagenLocal(b, (pct) => {
+              estado.textContent = `🔍 Leyendo texto de imagen (${pct}%)...`;
+            });
+            if (textoOcr && textoOcr.trim().length > 5) {
+              partes.push({ text: "Texto extraído de captura (" + nombresArchivos[i] + "):\n" + textoOcr });
+            } else {
+              throw new Error("No se detectó texto legible en la imagen. Asegúrate de que la captura sea nítida.");
+            }
           }
         }
 
+        estado.textContent = '⚡ Analizando compromiso con Groq...';
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2992,7 +3028,7 @@
         renderizarEventosDetectados(eventosDetectadosIA);
 
         const u = respuesta.uso || {};
-        const motorUsado = respuesta.modelo || 'IA';
+        const motorUsado = respuesta.modelo || 'Groq';
         estado.textContent = `✅ Listo con ${motorUsado} | Tokens entrada: ${u.promptTokenCount ?? 'mínimo'} | Salida: ${u.candidatesTokenCount ?? 'mínimo'}`;
       } catch (e) {
         estado.textContent = '❌ No se completó el análisis: ' + e.message;
