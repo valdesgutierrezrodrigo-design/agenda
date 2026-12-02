@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #0F172A;
-      --bg-inner: linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 55%, #F1F5F9 100%);
-      --bg-column: #FFFFFF;
+      --bg-outer: #0C4A6E;
+      --bg-inner: linear-gradient(160deg, #E0F2FE 0%, #BAE6FD 55%, #E0F2FE 100%);
+      --bg-column: #F0F9FF;
       --surface-card: #FFFFFF;
-      --surface-subtle: #F1F5F9;
-      --border-subtle: #CBD5E1;
-      --border-medium: #94A3B8;
-      --border-btn: #2563EB;
-      --text-main: #0F172A;
-      --text-muted: #475569;
+      --surface-subtle: #E0F2FE;
+      --border-subtle: #7DD3FC;
+      --border-medium: #38BDF8;
+      --border-btn: #0284C7;
+      --text-main: #0C4A6E;
+      --text-muted: #0369A1;
 
-      --accent: #2563EB;
-      --accent-dark: #1E3A8A;
+      --accent: #0284C7;
+      --accent-dark: #075985;
       --luz-amarilla: #F59E0B;
 
       --prio-alta-elec: #EF4444;
@@ -36,17 +36,17 @@
       --prio-baja-badge: #D1FAE5;
       --prio-baja-text: #047857;
 
-      --today-glow: 0 8px 24px rgba(37, 99, 235, 0.16);
+      --today-glow: 0 8px 24px rgba(2, 132, 199, 0.22);
       --radius-md: 16px;
       --radius-lg: 20px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.28);
+      --shadow-sm: 0 2px 8px rgba(12, 74, 110, 0.08);
+      --shadow-lg: 0 20px 45px rgba(12, 74, 110, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #38BDF8; border-radius: 99px; }
 
     body {
       background: var(--bg-outer);
@@ -56,7 +56,7 @@
     /* MARCO PERIMETRAL CON LUZ BRILLANTE QUE CAMBIA DE COLOR EN CADA GIRO */
     .agenda-luz-shell {
       position: relative; width: 100%; height: 100%; border-radius: 20px; padding: 4px;
-      overflow: hidden; box-shadow: 0 0 30px rgba(37, 99, 235, 0.35); display: flex;
+      overflow: hidden; box-shadow: 0 0 30px rgba(56, 189, 248, 0.45); display: flex;
     }
     .agenda-luz-shell::before {
       content: ""; position: absolute; inset: -100%;
@@ -88,12 +88,12 @@
       border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; overflow: hidden;
     }
 
-    /* ENCABEZADO AZUL ZAFIRO VIBRANTE */
+    /* ENCABEZADO CELESTE VIBRANTE */
     header {
       display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #1D4ED8 100%);
-      padding: 10px 18px; border-radius: var(--radius-md); border: 1.5px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.28); flex-shrink: 0; margin-bottom: 12px; min-height: 58px; z-index: 50;
+      background: linear-gradient(135deg, #0369A1 0%, #0284C7 55%, #0EA5E9 100%);
+      padding: 10px 18px; border-radius: var(--radius-md); border: 1.5px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 20px rgba(3, 105, 161, 0.25); flex-shrink: 0; margin-bottom: 12px; min-height: 58px; z-index: 50;
       color: #FFFFFF;
     }
     .header-right-group { display: flex; align-items: center; gap: 10px; }
@@ -101,41 +101,41 @@
     /* BOTONES CON BORDES RESALTADOS */
     .btn-action-side {
       background: #FFFFFF !important;
-      color: #0F172A !important;
-      border: 1.5px solid #2563EB !important;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
+      color: #0C4A6E !important;
+      border: 1.5px solid #0284C7 !important;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.16);
       transition: all 0.18s ease !important;
     }
     .btn-action-side:hover:not(:disabled) {
       border-color: #F59E0B !important;
-      background: #EFF6FF !important;
-      color: #1E3A8A !important;
+      background: #E0F2FE !important;
+      color: #075985 !important;
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.35) !important;
       transform: translateY(-1px);
     }
 
     .btn-gestion-menu, .btn-toggle-sidebar {
-      background: rgba(255, 255, 255, 0.16) !important;
+      background: rgba(255, 255, 255, 0.20) !important;
       color: #FFFFFF !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
       backdrop-filter: blur(8px);
       transition: all 0.18s ease !important;
     }
     .btn-gestion-menu:hover, .btn-toggle-sidebar:hover {
-      background: rgba(255, 255, 255, 0.28) !important;
+      background: rgba(255, 255, 255, 0.32) !important;
       border-color: #FDE047 !important;
       transform: translateY(-1px);
     }
 
     .btn-side-nuevo {
-      border: 2px solid #1E40AF !important;
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+      border: 2px solid #075985 !important;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32) !important;
       font-weight: 700 !important;
     }
     .btn-side-nuevo:hover:not(:disabled) {
-      background: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%) !important;
+      background: linear-gradient(135deg, #0369A1 0%, #0C4A6E 100%) !important;
       color: #FFFFFF !important;
       border-color: #FACC15 !important;
     }
@@ -147,10 +147,7 @@
       box-shadow: 0 4px 10px rgba(217, 119, 6, 0.22) !important;
       font-weight: 800 !important;
     }
-    .btn-side-intranet:hover:not(:disabled) {
-      background: #FDE047 !important;
-      color: #451A03 !important;
-    }
+    .btn-side-intranet:hover:not(:disabled) { background: #FDE047 !important; color: #451A03 !important; }
 
     .btn-toggle-sidebar {
       width: 36px; height: 36px; border-radius: 10px; font-size: 11.5pt; font-weight: 700;
@@ -160,25 +157,25 @@
     .brand-block { display: flex; align-items: center; gap: 12px; }
     .brand-emblem {
       width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%); color: #0F172A;
+      background: linear-gradient(135deg, #FDE047 0%, #F59E0B 100%); color: #0C4A6E;
       display: inline-flex; align-items: center; justify-content: center; font-size: 13pt;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
     .brand-title { font-size: 14.5pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; }
-    .brand-meta { font-size: 8.6pt; color: #DBEAFE; display: flex; align-items: center; gap: 7px; }
+    .brand-meta { font-size: 8.6pt; color: #E0F2FE; display: flex; align-items: center; gap: 7px; }
     .badge-rbd {
-      background: rgba(255, 255, 255, 0.20); color: #FEF08A;
-      border: 1px solid rgba(254, 240, 138, 0.65); padding: 1px 9px; border-radius: 999px; font-weight: 800; font-size: 8pt;
+      background: rgba(255, 255, 255, 0.22); color: #FEF08A;
+      border: 1px solid rgba(254, 240, 138, 0.75); padding: 1px 9px; border-radius: 999px; font-weight: 800; font-size: 8pt;
     }
 
     .time-module {
-      display: flex; align-items: center; background: rgba(15, 23, 42, 0.30); border-radius: 999px;
-      padding: 4px 10px 4px 15px; gap: 11px; border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex; align-items: center; background: rgba(12, 74, 110, 0.28); border-radius: 999px;
+      padding: 4px 10px 4px 15px; gap: 11px; border: 1.5px solid rgba(255, 255, 255, 0.45);
     }
     .date-display-text { color: #FFFFFF; font-size: 9pt; font-weight: 600; white-space: nowrap; }
     .flip-clock-container { display: flex; align-items: center; gap: 3px; }
     .flip-card {
-      background: #FFFFFF; color: #1E3A8A; font-size: 10.5pt; font-weight: 800;
+      background: #FFFFFF; color: #0369A1; font-size: 10.5pt; font-weight: 800;
       padding: 3px 7px; border-radius: 7px; min-width: 30px; text-align: center;
     }
     .flip-colon { color: #FDE047; font-weight: 800; }
@@ -191,7 +188,7 @@
     }
     .gestion-menu-panel {
       position: absolute; top: calc(100% + 8px); right: 0; width: 272px; max-height: 75vh;
-      overflow-y: auto; background: #FFFFFF; border: 1.5px solid #2563EB;
+      overflow-y: auto; background: #F0F9FF; border: 1.5px solid #0284C7;
       border-radius: 14px; box-shadow: var(--shadow-lg); padding: 6px; display: none; flex-direction: column; gap: 3px; z-index: 200;
     }
     .gestion-menu-panel.open { display: flex; }
@@ -199,39 +196,39 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 8px 11px; border-radius: 9px; color: var(--text-main); text-decoration: none; font-size: 8.8pt; font-weight: 600;
     }
-    .gestion-menu-item:hover { background: #EFF6FF; color: #1D4ED8; }
+    .gestion-menu-item:hover { background: #BAE6FD; color: #0C4A6E; }
     .gestion-item-label { display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .gestion-item-del { border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 2px 5px; border-radius: 5px; }
     .gestion-item-del:hover { background: var(--prio-alta-badge); color: var(--prio-alta-text); }
-    .gestion-menu-divider { border: 0; border-top: 1px solid #E2E8F0; margin: 4px 2px; }
+    .gestion-menu-divider { border: 0; border-top: 1px solid #BAE6FD; margin: 4px 2px; }
     .btn-gestion-add-item {
-      width: 100%; padding: 8px 11px; border-radius: 9px; border: 1.5px dashed #2563EB;
-      background: #EFF6FF; color: #1D4ED8; font-size: 8.6pt; font-weight: 700; cursor: pointer;
+      width: 100%; padding: 8px 11px; border-radius: 9px; border: 1.5px dashed #0284C7;
+      background: #E0F2FE; color: #0369A1; font-size: 8.6pt; font-weight: 700; cursor: pointer;
     }
     .gestion-type-tabs { display: flex; gap: 8px; }
-    .gestion-tab-btn { flex: 1; height: 36px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #F1F5F9; color: #475569; font-weight: 700; cursor: pointer; }
-    .gestion-tab-btn.active { border-color: #2563EB; color: #1D4ED8; background: #DBEAFE; }
+    .gestion-tab-btn { flex: 1; height: 36px; border-radius: 10px; border: 1.5px solid #7DD3FC; background: #E0F2FE; color: #0369A1; font-weight: 700; cursor: pointer; }
+    .gestion-tab-btn.active { border-color: #0284C7; color: #FFFFFF; background: #0284C7; }
 
     /* WORKSPACE Y BARRA LATERAL */
     .main-workspace { flex: 1; display: flex; gap: 14px; min-height: 0; width: 100%; }
     .main-workspace.sidebar-collapsed { gap: 0; }
 
     .sidebar-actions {
-      width: 238px; flex-shrink: 0; background: #FFFFFF;
-      border: 1.5px solid #CBD5E1; border-radius: var(--radius-md);
+      width: 238px; flex-shrink: 0; background: #F0F9FF;
+      border: 1.5px solid #7DD3FC; border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
       padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; transition: all 0.25s ease;
     }
     .sidebar-actions.is-collapsed { width: 0; padding: 0; border-width: 0; opacity: 0; pointer-events: none; overflow: hidden; }
-    .sidebar-separator { border: 0; border-top: 1px solid #E2E8F0; margin: 2px 0; }
-    .sidebar-section-title { font-size: 7.2pt; font-weight: 800; text-transform: uppercase; color: #1D4ED8; letter-spacing: 0.06em; padding-left: 3px; }
+    .sidebar-separator { border: 0; border-top: 1px solid #BAE6FD; margin: 2px 0; }
+    .sidebar-section-title { font-size: 7.2pt; font-weight: 800; text-transform: uppercase; color: #0284C7; letter-spacing: 0.06em; padding-left: 3px; }
 
     .btn-action-side {
       width: 100%; min-height: 34px !important; border-radius: 11px; font-size: 8.6pt !important; font-weight: 600 !important;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: flex-start; gap: 9px; padding: 4px 10px !important; white-space: nowrap;
     }
     .btn-icon-lg {
-      width: 22px; height: 22px; border-radius: 7px; background: #EFF6FF;
+      width: 22px; height: 22px; border-radius: 7px; background: #E0F2FE;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .btn-side-nuevo .btn-icon-lg { background: rgba(255, 255, 255, 0.22); }
@@ -240,128 +237,128 @@
     .mode-badge-side {
       width: 100%; min-height: 34px; display: inline-flex; align-items: center; justify-content: center;
       gap: 7px; border-radius: 11px; font-size: 8.6pt; font-weight: 700; cursor: pointer;
-      border: 1.5px solid #CBD5E1;
+      border: 1.5px solid #7DD3FC;
     }
     .mode-badge-side.admin { background: var(--prio-baja-badge); color: var(--prio-baja-text); border-color: var(--prio-baja-elec); }
-    .mode-badge-side.readonly { background: #F1F5F9; color: #334155; }
+    .mode-badge-side.readonly { background: #E0F2FE; color: #0369A1; }
 
     .sidebar-nav-dates {
-      display: flex; flex-direction: column; gap: 6px; background: #F8FAFC;
-      border: 1.5px solid #CBD5E1; padding: 8px; border-radius: 12px;
+      display: flex; flex-direction: column; gap: 6px; background: #E0F2FE;
+      border: 1.5px solid #7DD3FC; padding: 8px; border-radius: 12px;
     }
-    .date-label-side { font-size: 8.8pt; font-weight: 800; color: #1E3A8A; text-align: center; }
+    .date-label-side { font-size: 8.8pt; font-weight: 800; color: #0C4A6E; text-align: center; }
     .nav-arrow-group { display: flex; gap: 5px; }
     .nav-arrow-group button { flex: 1; min-height: 28px !important; font-size: 7.8pt !important; padding: 0 !important; justify-content: center !important; }
 
     .week-summary-strip {
       display: flex; justify-content: space-between; background: #FFFFFF;
-      border: 1px solid #CBD5E1; border-radius: 10px; padding: 5px 10px; font-size: 7.8pt; font-weight: 700;
+      border: 1px solid #7DD3FC; border-radius: 10px; padding: 5px 10px; font-size: 7.8pt; font-weight: 700;
     }
     .summary-pill-pending { color: #B45309; }
     .summary-pill-done { color: #047857; }
 
     .search-wrapper-side { position: relative; width: 100%; }
     .search-input-side {
-      width: 100%; height: 34px; padding: 0 10px 0 30px; font-size: 8.5pt; color: #0F172A;
-      border: 1.5px solid #2563EB; border-radius: 10px; background: #FFFFFF; outline: none;
+      width: 100%; height: 34px; padding: 0 10px 0 30px; font-size: 8.5pt; color: #0C4A6E;
+      border: 1.5px solid #0284C7; border-radius: 10px; background: #FFFFFF; outline: none;
     }
     .search-input-side:focus { border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
-    .search-icon-side { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 8.6pt; color: #64748B; }
+    .search-icon-side { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 8.6pt; color: #0284C7; }
     .search-results-side {
       position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; background: #FFFFFF;
-      border: 1.5px solid #2563EB; border-radius: 12px; max-height: 240px; overflow-y: auto; box-shadow: var(--shadow-lg); z-index: 60; display: none;
+      border: 1.5px solid #0284C7; border-radius: 12px; max-height: 240px; overflow-y: auto; box-shadow: var(--shadow-lg); z-index: 60; display: none;
     }
-    .search-item { padding: 8px 11px; border-bottom: 1px solid #E2E8F0; cursor: pointer; display: flex; flex-direction: column; }
-    .search-item:hover { background: #EFF6FF; }
+    .search-item { padding: 8px 11px; border-bottom: 1px solid #E0F2FE; cursor: pointer; display: flex; flex-direction: column; }
+    .search-item:hover { background: #E0F2FE; }
 
     /* PLANIFICADOR SEMANAL */
     main#plannerSection { flex: 1; display: flex; min-height: 0; min-width: 0; overflow-x: auto; overflow-y: auto; }
     .week-container { display: grid; grid-template-columns: repeat(5, minmax(185px, 1fr)); gap: 11px; width: 100%; min-width: 940px; height: 100%; }
 
     .day-column {
-      background: #FFFFFF; border-radius: var(--radius-md); padding: 9px;
+      background: #F0F9FF; border-radius: var(--radius-md); padding: 9px;
       display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden;
-      border: 1.5px solid #CBD5E1; box-shadow: var(--shadow-sm);
+      border: 1.5px solid #7DD3FC; box-shadow: var(--shadow-sm);
     }
     .day-column.is-today {
-      border: 2px solid #2563EB !important;
+      border: 2px solid #0284C7 !important;
       box-shadow: var(--today-glow) !important;
-      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
     }
 
     .day-header {
-      padding: 8px 11px; border-radius: 11px; background: #F1F5F9; border: 1px solid #CBD5E1;
+      padding: 8px 11px; border-radius: 11px; background: #E0F2FE; border: 1px solid #7DD3FC;
       flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
     }
     .day-column.is-today .day-header:not(.is-holiday) {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); border-color: transparent;
+      background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%); border-color: transparent;
     }
     .day-column.is-today .day-header:not(.is-holiday) .day-name,
     .day-column.is-today .day-header:not(.is-holiday) .day-number { color: #FFFFFF !important; }
 
-    .day-name { font-size: 10pt; font-weight: 800; color: #0F172A; }
-    .day-number { font-size: 8.5pt; font-weight: 600; color: #475569; }
+    .day-name { font-size: 10pt; font-weight: 800; color: #0C4A6E; }
+    .day-number { font-size: 8.5pt; font-weight: 600; color: #0369A1; }
     .day-header.is-holiday { background: var(--prio-alta-badge) !important; border-color: var(--prio-alta-elec) !important; }
     .text-red { color: var(--prio-alta-text) !important; font-weight: 700; }
     .badge-tag { font-size: 7.3pt; padding: 2px 7px; border-radius: 999px; background: var(--prio-alta-badge); color: var(--prio-alta-text); font-weight: 700; }
-    .badge-today { background: #FDE047 !important; color: #1E3A8A !important; font-weight: 800 !important; font-size: 7.3pt; padding: 2px 8px; border-radius: 999px; }
+    .badge-today { background: #FDE047 !important; color: #0C4A6E !important; font-weight: 800 !important; font-size: 7.3pt; padding: 2px 8px; border-radius: 999px; }
 
     .cards-container { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; }
 
     .task-card {
       width: 100%; background: #FFFFFF; padding: 11px 12px;
       border-radius: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
-      border: 1px solid #CBD5E1; border-left: 5px solid #2563EB;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); transition: all 0.16s ease;
+      border: 1px solid #BAE6FD; border-left: 5px solid #0284C7;
+      box-shadow: 0 3px 10px rgba(12, 74, 110, 0.06); transition: all 0.16s ease;
     }
-    .task-card:hover { transform: translateY(-2px); border-color: #2563EB; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16); }
+    .task-card:hover { transform: translateY(-2px); border-color: #0284C7; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.18); }
     .task-card.prio-alta { border-left-color: var(--prio-alta-elec) !important; }
     .task-card.prio-media { border-left-color: var(--prio-media-elec) !important; }
     .task-card.prio-baja { border-left-color: var(--prio-baja-elec) !important; }
-    .task-card.is-done { opacity: 0.50; background: #F8FAFC; }
+    .task-card.is-done { opacity: 0.50; background: #F0F9FF; }
     .task-card.is-done .card-title { text-decoration: line-through; color: #64748B !important; }
 
     .card-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
     .card-meta-left { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
-    .card-time { font-size: 7.4pt; font-weight: 700; background: #E2E8F0; color: #0F172A; padding: 2px 7px; border-radius: 6px; }
+    .card-time { font-size: 7.4pt; font-weight: 700; background: #E0F2FE; color: #0C4A6E; padding: 2px 7px; border-radius: 6px; }
     .prio-alta .card-time { background: var(--prio-alta-badge); color: var(--prio-alta-text); }
     .prio-media .card-time { background: var(--prio-media-badge); color: var(--prio-media-text); }
     .prio-baja .card-time { background: var(--prio-baja-badge); color: var(--prio-baja-text); }
 
-    .card-sender { font-size: 7.8pt; color: #475569; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-files-badge { font-size: 7.3pt; font-weight: 700; color: #1D4ED8; background: #DBEAFE; padding: 1px 6px; border-radius: 5px; }
+    .card-sender { font-size: 7.8pt; color: #0369A1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-files-badge { font-size: 7.3pt; font-weight: 700; color: #0284C7; background: #E0F2FE; padding: 1px 6px; border-radius: 5px; }
 
     .btn-quick-check {
-      width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #94A3B8; background: #FFFFFF;
-      color: #475569; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #38BDF8; background: #FFFFFF;
+      color: #0369A1; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .btn-quick-check:hover { border-color: var(--prio-baja-elec); color: var(--prio-baja-text); background: var(--prio-baja-badge); }
     .btn-quick-check.done { background: #10B981; border-color: #10B981; color: #FFFFFF; }
-    .card-title { font-size: 9.5pt; font-weight: 700; color: #0F172A; line-height: 1.38; }
-    .empty-text { font-size: 8.5pt; color: #64748B; text-align: center; margin-top: 28px; }
+    .card-title { font-size: 9.5pt; font-weight: 700; color: #0C4A6E; line-height: 1.38; }
+    .empty-text { font-size: 8.5pt; color: #0369A1; text-align: center; margin-top: 28px; opacity: 0.75; }
 
-    /* MODALES CLAROS Y LIMPIOS */
+    /* MODALES EN CELESTE CLARITO */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: none;
+      position: fixed; inset: 0; background: rgba(12, 74, 110, 0.55); display: none;
       align-items: center; justify-content: center; padding: 10px; z-index: 1000; backdrop-filter: blur(5px); overflow: auto;
     }
     .modal-assistant, .modal-detail-card, .bitacora-modal, .cal-mensual-modal {
-      background: #FFFFFF; color: var(--text-main); border-radius: var(--radius-lg); padding: 20px;
-      display: flex; flex-direction: column; gap: 11px; box-shadow: var(--shadow-lg); border: 2px solid #2563EB; overflow: auto;
+      background: #F0F9FF; color: var(--text-main); border-radius: var(--radius-lg); padding: 20px;
+      display: flex; flex-direction: column; gap: 11px; box-shadow: var(--shadow-lg); border: 2px solid #0284C7; overflow: auto;
     }
     .modal-assistant { width: 760px; max-width: 98vw; height: 85vh; }
     .modal-detail-card { max-width: 610px; width: 100%; max-height: 88vh; }
     .bitacora-modal { max-width: 690px; width: 100%; max-height: 86vh; }
     .cal-mensual-modal { width: 940px; max-width: 97vw; height: 90vh; }
 
-    .modal-assistant label, .modal-label { font-size: 8.8pt; color: #1E3A8A; font-weight: 700; display: block; margin-bottom: 4px; }
+    .modal-assistant label, .modal-label { font-size: 8.8pt; color: #0369A1; font-weight: 700; display: block; margin-bottom: 4px; }
     .modal-assistant input, .modal-assistant textarea, .modal-assistant select, .modal-box {
-      width: 100%; background: #F8FAFC; color: #0F172A;
-      border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 12px; font-size: 9.8pt; outline: none;
+      width: 100%; background: #FFFFFF; color: #0C4A6E;
+      border: 1.5px solid #7DD3FC; border-radius: 10px; padding: 9px 12px; font-size: 9.8pt; outline: none;
     }
-    .modal-assistant input:focus, .modal-assistant textarea:focus, .modal-assistant select:focus { border-color: #2563EB; background: #FFFFFF; }
+    .modal-assistant input:focus, .modal-assistant textarea:focus, .modal-assistant select:focus { border-color: #0284C7; }
 
-    .btn-prio { background: #F8FAFC !important; color: #0F172A !important; border: 1.5px solid #CBD5E1 !important; border-radius: 10px; height: 36px !important; cursor: pointer; font-weight: 700 !important; flex: 1; }
+    .btn-prio { background: #FFFFFF !important; color: #0C4A6E !important; border: 1.5px solid #7DD3FC !important; border-radius: 10px; height: 36px !important; cursor: pointer; font-weight: 700 !important; flex: 1; }
     .btn-prio.selected-alta { border-color: var(--prio-alta-elec) !important; background: var(--prio-alta-badge) !important; color: var(--prio-alta-text) !important; }
     .btn-prio.selected-media { border-color: var(--prio-media-elec) !important; background: var(--prio-media-badge) !important; color: var(--prio-media-text) !important; }
     .btn-prio.selected-baja { border-color: var(--prio-baja-elec) !important; background: var(--prio-baja-badge) !important; color: var(--prio-baja-text) !important; }
@@ -371,52 +368,52 @@
     .aviso-duplicado { background: var(--prio-alta-badge); border: 1px solid var(--prio-alta-elec); color: var(--prio-alta-text); padding: 8px; border-radius: 9px; font-size: 8.8pt; display: none; margin-top: 4px; }
     .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .ia-results-list, .bitacora-list, .biblio-grid { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; padding: 8px; background: #F1F5F9; border-radius: 12px; border: 1px solid #CBD5E1; }
-    .ia-item-card, .bitacora-item, .upload-box { background: #FFFFFF; border: 1px solid #CBD5E1; padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .ia-results-list, .bitacora-list, .biblio-grid { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; padding: 8px; background: #E0F2FE; border-radius: 12px; border: 1px solid #7DD3FC; }
+    .ia-item-card, .bitacora-item, .upload-box { background: #FFFFFF; border: 1px solid #7DD3FC; padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
     .bitacora-item { flex-direction: row; justify-content: space-between; align-items: center; cursor: pointer; }
-    .bitacora-item:hover { border-color: #2563EB; background: #EFF6FF; }
-    .badge-file { display: inline-flex; align-items: center; gap: 5px; background: #DBEAFE; border: 1px solid #2563EB; color: #1E40AF; padding: 5px 11px; border-radius: 8px; font-size: 8.6pt; font-weight: 700; text-decoration: none; }
+    .bitacora-item:hover { border-color: #0284C7; background: #F0F9FF; }
+    .badge-file { display: inline-flex; align-items: center; gap: 5px; background: #E0F2FE; border: 1px solid #0284C7; color: #0369A1; padding: 5px 11px; border-radius: 8px; font-size: 8.6pt; font-weight: 700; text-decoration: none; }
 
     /* INTRANET DOCENTE */
-    .intra-card-row { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 11px; padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .intra-card-row { background: #FFFFFF; border: 1px solid #7DD3FC; border-radius: 11px; padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .intra-pill { font-size: 7.8pt; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
     .intra-pill-pend { background: var(--prio-media-badge); color: var(--prio-media-text); border: 1px solid var(--prio-media-elec); }
     .intra-pill-ok { background: var(--prio-baja-badge); color: var(--prio-baja-text); border: 1px solid var(--prio-baja-elec); }
 
-    /* Calendario mensual */
-    .cal-mensual-nav, .cal-wd-pill { background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 10px; padding: 7px 12px; }
+    /* CALENDARIO MENSUAL EN CELESTE CLARITO */
+    .cal-mensual-nav, .cal-wd-pill { background: #E0F2FE; color: #0C4A6E; border: 1px solid #7DD3FC; border-radius: 10px; padding: 7px 12px; }
     .cal-mensual-nav { display: flex; justify-content: space-between; align-items: center; }
-    .cal-mensual-mes-titulo { font-size: 13pt; font-weight: 800; color: #1E3A8A; }
+    .cal-mensual-mes-titulo { font-size: 13pt; font-weight: 800; color: #0369A1; }
     .cal-mensual-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
-    .cal-wd-pill { text-align: center; font-weight: 700; font-size: 8.8pt; }
-    .cal-wd-pill.is-sunday-hdr { background: var(--prio-alta-badge); color: var(--prio-alta-text); }
+    .cal-wd-pill { text-align: center; font-weight: 800; font-size: 8.8pt; }
+    .cal-wd-pill.is-sunday-hdr { background: var(--prio-alta-badge); color: var(--prio-alta-text); border-color: #FCA5A5; }
     .cal-mensual-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: minmax(78px, 1fr); gap: 7px; flex: 1; overflow-y: auto; }
-    .cal-day-cell { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 11px; padding: 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
-    .cal-day-cell:hover { border-color: #2563EB; }
-    .cal-day-cell.is-empty { opacity: 0.4; background: #F8FAFC; cursor: default; }
-    .cal-day-cell.is-today-cell { border: 2px solid #2563EB !important; background: #EFF6FF; }
+    .cal-day-cell { background: #FFFFFF; border: 1px solid #7DD3FC; border-radius: 11px; padding: 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+    .cal-day-cell:hover { border-color: #0284C7; background: #E0F2FE; }
+    .cal-day-cell.is-empty { opacity: 0.45; background: #E0F2FE; cursor: default; }
+    .cal-day-cell.is-today-cell { border: 2px solid #0284C7 !important; background: #E0F2FE; }
     .cal-day-cell.is-red-day { background: #FFF1F2; border-color: var(--prio-alta-elec); }
     .cal-day-top { display: flex; justify-content: space-between; align-items: center; }
-    .cal-day-num { font-weight: 700; color: #0F172A; }
+    .cal-day-num { font-weight: 800; color: #0C4A6E; }
     .cal-day-num.red-num { color: var(--prio-alta-text); }
-    .cal-holiday-tag { font-size: 6.8pt; background: var(--prio-alta-badge); color: var(--prio-alta-text); padding: 1px 5px; border-radius: 99px; }
-    .cal-mini-ev { font-size: 7.4pt; background: #F1F5F9; color: #0F172A; border-left: 3px solid var(--prio-media-elec); padding: 2px 5px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cal-mini-ev.alta { border-left-color: var(--prio-alta-elec); }
-    .cal-mini-ev.baja { border-left-color: var(--prio-baja-elec); }
+    .cal-holiday-tag { font-size: 6.8pt; background: var(--prio-alta-badge); color: var(--prio-alta-text); padding: 1px 5px; border-radius: 99px; font-weight: 700; }
+    .cal-mini-ev { font-size: 7.4pt; background: #E0F2FE; color: #0C4A6E; border-left: 3px solid var(--prio-media-elec); padding: 2px 5px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .cal-mini-ev.alta { border-left-color: var(--prio-alta-elec); background: #FEE2E2; }
+    .cal-mini-ev.baja { border-left-color: var(--prio-baja-elec); background: #D1FAE5; }
 
     /* Panel Técnico */
     .biblio-search-bar { display: flex; align-items: center; gap: 8px; }
     .biblio-search-wrap { position: relative; flex: 1; }
     .biblio-search-wrap input { padding-left: 32px !important; }
     .biblio-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); }
-    .biblio-clear-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: #CBD5E1; color: #0F172A; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; display: none; align-items: center; justify-content: center; }
-    .biblio-count-pill { font-size: 8.2pt; font-weight: 700; color: #1E40AF; background: #DBEAFE; padding: 5px 11px; border-radius: 999px; }
+    .biblio-clear-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: #BAE6FD; color: #0C4A6E; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    .biblio-count-pill { font-size: 8.2pt; font-weight: 700; color: #0369A1; background: #BAE6FD; padding: 5px 11px; border-radius: 999px; }
     .biblio-btn-card { width: 100%; border-radius: 11px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1.5px solid rgba(0,0,0,0.12); font-weight: 700; text-align: left; }
     .biblio-btn-badge { font-size: 7.5pt; background: rgba(0,0,0,0.22); padding: 2px 8px; border-radius: 99px; }
-    .biblio-file-row { display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 6px 9px; border-radius: 8px; font-size: 8.5pt; }
+    .biblio-file-row { display: flex; justify-content: space-between; align-items: center; background: #F0F9FF; border: 1px solid #7DD3FC; padding: 6px 9px; border-radius: 8px; font-size: 8.5pt; }
     .color-swatches-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .color-swatch-opt { width: 29px; height: 29px; border-radius: 8px; cursor: pointer; border: 2px solid rgba(0,0,0,0.15); }
-    .color-swatch-opt.active { outline: 2.5px solid #2563EB; }
+    .color-swatch-opt.active { outline: 2.5px solid #0284C7; }
   </style>
 </head>
 <body>
@@ -511,9 +508,9 @@
   <!-- MODAL INTRANET DOCENTE -->
   <div class="modal-overlay" id="modalIntranetOverlay">
     <div class="modal-assistant" style="width:880px; max-width:97vw; height:88vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #CBD5E1; padding-bottom:10px; gap:8px; flex-wrap:wrap;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:10px; gap:8px; flex-wrap:wrap;">
         <div>
-          <span style="font-weight:800; font-size:13.5pt; color:#1E3A8A;">🏫 Intranet Docente — Carlos Condell</span>
+          <span style="font-weight:800; font-size:13.5pt; color:#0C4A6E;">🏫 Intranet Docente — Carlos Condell</span>
           <div id="intraHeaderSub" style="font-size:8.5pt; color:#B45309; font-weight:700; margin-top:2px;">Ingreso con RUT para Planificaciones y Material de Impresión</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
@@ -523,9 +520,9 @@
         </div>
       </div>
 
-      <div id="intraLoginView" style="margin:auto; width:100%; max-width:420px; display:flex; flex-direction:column; gap:12px; background:#F8FAFC; padding:24px; border-radius:16px; border:1.5px solid #2563EB;">
-        <h3 style="font-size:12.5pt; color:#1E3A8A; text-align:center;">Acceso Docente</h3>
-        <p style="font-size:9pt; color:#475569; text-align:center;">Ingresa tu RUT (con o sin puntos/guion) para subir tus planificaciones o solicitar impresiones.</p>
+      <div id="intraLoginView" style="margin:auto; width:100%; max-width:420px; display:flex; flex-direction:column; gap:12px; background:#FFFFFF; padding:24px; border-radius:16px; border:1.5px solid #0284C7;">
+        <h3 style="font-size:12.5pt; color:#0C4A6E; text-align:center;">Acceso Docente</h3>
+        <p style="font-size:9pt; color:#0369A1; text-align:center;">Ingresa tu RUT (con o sin puntos/guion) para subir tus planificaciones o solicitar impresiones.</p>
         <div>
           <label>RUT del docente</label>
           <input type="text" id="intraRutInput" placeholder="Ej: 12.345.678-9" onkeydown="if(event.key==='Enter') ingresarIntranetRut()" style="text-align:center; font-size:11.5pt; font-weight:700;">
@@ -550,7 +547,7 @@
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
               <input type="file" id="planArchivo" style="display:none;" onchange="document.getElementById('planArchivoLbl').textContent = this.files[0]?.name || 'Ningún archivo'">
               <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('planArchivo').click()">📎 Seleccionar archivo...</button>
-              <span id="planArchivoLbl" style="font-size:8.8pt; color:#475569; flex:1;">Ningún archivo seleccionado</span>
+              <span id="planArchivoLbl" style="font-size:8.8pt; color:#0369A1; flex:1;">Ningún archivo seleccionado</span>
               <button type="button" id="btnSubirPlan" class="btn-action-side btn-side-nuevo" style="width:auto;" onclick="enviarPlanificacion()">⬆️ Subir Planificación</button>
             </div>
           </div>
@@ -569,7 +566,7 @@
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
               <input type="file" id="impArchivo" style="display:none;" onchange="document.getElementById('impArchivoLbl').textContent = this.files[0]?.name || 'Ningún archivo'">
               <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('impArchivo').click()">📎 Seleccionar material...</button>
-              <span id="impArchivoLbl" style="font-size:8.8pt; color:#475569; flex:1;">Ningún archivo seleccionado</span>
+              <span id="impArchivoLbl" style="font-size:8.8pt; color:#0369A1; flex:1;">Ningún archivo seleccionado</span>
               <button type="button" id="btnSubirImp" class="btn-action-side btn-side-nuevo" style="width:auto;" onclick="enviarImpresion()">🖨️ Enviar a Impresión</button>
             </div>
           </div>
@@ -591,10 +588,10 @@
   <!-- MODAL PANEL TÉCNICO -->
   <div class="modal-overlay" id="modalPanelTecnicoOverlay">
     <div class="modal-assistant" style="width:840px; max-width:96vw; height:84vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #CBD5E1; padding-bottom:10px; gap:8px; flex-wrap:wrap;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:10px; gap:8px; flex-wrap:wrap;">
         <div>
-          <span style="font-weight:800; font-size:13.5pt; color:#1E3A8A;">📊 Panel Técnico</span>
-          <div id="biblioSyncStatus" style="font-size:8.5pt; color:#2563EB; font-weight:600; margin-top:2px;">Biblioteca documental en Google Drive (A – Z)</div>
+          <span style="font-weight:800; font-size:13.5pt; color:#0C4A6E;">📊 Panel Técnico</span>
+          <div id="biblioSyncStatus" style="font-size:8.5pt; color:#0284C7; font-weight:600; margin-top:2px;">Biblioteca documental en Google Drive (A – Z)</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <button type="button" class="btn-action-side" style="width:auto; min-height:33px !important;" onclick="sincronizarPanelTecnicoDrive()">🔄 Actualizar</button>
@@ -617,8 +614,8 @@
   <!-- MODAL EDITOR PANEL TÉCNICO -->
   <div class="modal-overlay" id="modalEditorBibliotecaOverlay" style="z-index: 1200;">
     <div class="modal-assistant" style="width:520px; height:auto; max-height:92vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #CBD5E1; padding-bottom:8px;">
-        <span id="editorBiblioTitulo" style="font-weight:800; font-size:12.5pt; color:#1E3A8A;">＋ Subir documento(s) a Panel Técnico</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:8px;">
+        <span id="editorBiblioTitulo" style="font-weight:800; font-size:12.5pt; color:#0C4A6E;">＋ Subir documento(s) a Panel Técnico</span>
         <button type="button" class="btn-action-side" style="width:auto; min-height:30px !important;" onclick="cerrarEditorBiblioteca()">✕</button>
       </div>
       <div><label>Nombre del botón *</label><input type="text" id="biblioNombreInput" placeholder="Ej: PEI, PME, Actas UTP..."></div>
@@ -626,12 +623,12 @@
       <div>
         <label>Color del botón *</label>
         <div class="color-swatches-grid" id="biblioColorSwatches">
-          <div class="color-swatch-opt active" data-color="#1D4ED8" style="background:#1D4ED8;" onclick="seleccionarColorBiblio('#1D4ED8', this)"></div>
+          <div class="color-swatch-opt active" data-color="#0284C7" style="background:#0284C7;" onclick="seleccionarColorBiblio('#0284C7', this)"></div>
           <div class="color-swatch-opt" data-color="#059669" style="background:#059669;" onclick="seleccionarColorBiblio('#059669', this)"></div>
           <div class="color-swatch-opt" data-color="#DC2626" style="background:#DC2626;" onclick="seleccionarColorBiblio('#DC2626', this)"></div>
           <div class="color-swatch-opt" data-color="#D97706" style="background:#D97706;" onclick="seleccionarColorBiblio('#D97706', this)"></div>
           <div class="color-swatch-opt" data-color="#7C3AED" style="background:#7C3AED;" onclick="seleccionarColorBiblio('#7C3AED', this)"></div>
-          <input type="color" id="biblioColorCustom" value="#1D4ED8" onchange="seleccionarColorBiblio(this.value, null)" style="width:36px; height:32px; padding:2px; cursor:pointer;">
+          <input type="color" id="biblioColorCustom" value="#0284C7" onchange="seleccionarColorBiblio(this.value, null)" style="width:36px; height:32px; padding:2px; cursor:pointer;">
         </div>
       </div>
       <div class="upload-box">
@@ -639,7 +636,7 @@
         <input type="file" id="biblioArchivoInput" multiple onchange="agregarArchivosAColaBiblio(this)" style="display:none;">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('biblioArchivoInput').click()">📁 Seleccionar archivo(s)...</button>
-          <span id="biblioArchivoNombreLabel" style="font-size:8.8pt; color:#475569;">Ningún archivo seleccionado</span>
+          <span id="biblioArchivoNombreLabel" style="font-size:8.8pt; color:#0369A1;">Ningún archivo seleccionado</span>
         </div>
         <div id="biblioColaArchivosNuevos" style="display:flex; flex-direction:column; gap:4px; max-height:120px; overflow-y:auto;"></div>
       </div>
@@ -650,7 +647,7 @@
   <!-- MODAL VISOR PANEL TÉCNICO -->
   <div class="modal-overlay" id="modalVisorBibliotecaOverlay" style="z-index: 1150;">
     <div class="modal-assistant" style="width:94vw; max-width:1100px; height:92vh; padding:14px 18px;">
-      <div id="visorBiblioHeader" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:#1E3A8A; color:#FFF; flex-wrap:wrap;">
+      <div id="visorBiblioHeader" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:#0284C7; color:#FFF; flex-wrap:wrap;">
         <div><div id="visorBiblioTitulo" style="font-size:13.5pt; font-weight:800;">Documento</div><div id="visorBiblioSubtitulo" style="font-size:8.5pt;">Archivo</div></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-action-side btn-side-nuevo" style="width:auto;" onclick="descargarDocumentoBibliotecaActual()">⬇️ Descargar</button>
@@ -660,7 +657,7 @@
         </div>
       </div>
       <div id="visorBiblioTabs" style="display:none; gap:6px; overflow-x:auto;"></div>
-      <div id="visorBiblioContenido" style="flex:1; min-height:0; border:1px solid #CBD5E1; border-radius:12px; background:#F8FAFC; overflow:hidden; display:flex; align-items:center; justify-content:center;"></div>
+      <div id="visorBiblioContenido" style="flex:1; min-height:0; border:1px solid #7DD3FC; border-radius:12px; background:#FFFFFF; overflow:hidden; display:flex; align-items:center; justify-content:center;"></div>
     </div>
   </div>
 
@@ -668,7 +665,7 @@
   <div class="modal-overlay" id="modalCalendarioMensualOverlay">
     <div class="cal-mensual-modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-weight:800; font-size:13.5pt; color:#1E3A8A;">📅 Calendario anual y festivos de Chile</span>
+        <span style="font-weight:800; font-size:13.5pt; color:#0C4A6E;">📅 Calendario anual y festivos de Chile</span>
         <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalCalendarioMensual()">✕ Cerrar</button>
       </div>
       <div class="cal-mensual-nav">
@@ -693,10 +690,10 @@
   <div class="modal-overlay" id="modalPinOverlay" style="z-index: 2500;">
     <div class="modal-assistant" style="height:auto; min-height:190px; width:380px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="pinModalTitulo" style="font-weight:800; font-size:12pt; color:#1E3A8A;">🔒 Acceso protegido</span>
+        <span id="pinModalTitulo" style="font-weight:800; font-size:12pt; color:#0C4A6E;">🔒 Acceso protegido</span>
         <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalPin()">✕</button>
       </div>
-      <p id="pinModalDescripcion" style="font-size:9.5pt; color:#475569;">Ingresa tu clave de acceso:</p>
+      <p id="pinModalDescripcion" style="font-size:9.5pt; color:#0369A1;">Ingresa tu clave de acceso:</p>
       <input type="password" id="pinModalInput" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') confirmarModalPin()" style="font-size:14pt; text-align:center; letter-spacing:4px; font-weight:700;">
       <div id="pinModalError" style="display:none; color:var(--prio-alta-text); background:var(--prio-alta-badge); padding:6px; border-radius:9px; font-size:9pt; text-align:center;">Clave incorrecta.</div>
       <button type="button" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:38px !important;" onclick="confirmarModalPin()">Ingresar</button>
@@ -706,8 +703,8 @@
   <!-- MODAL AGREGAR A GESTIÓN -->
   <div class="modal-overlay" id="modalGestionAddOverlay" style="z-index: 1250;">
     <div class="modal-assistant" style="width:480px; height:auto; max-height:90vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #CBD5E1; padding-bottom:8px;">
-        <span style="font-weight:800; font-size:12.5pt; color:#1E3A8A;">📁 Agregar acceso a Gestión</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:8px;">
+        <span style="font-weight:800; font-size:12.5pt; color:#0C4A6E;">📁 Agregar acceso a Gestión</span>
         <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalAgregarGestion()">✕</button>
       </div>
       <div class="gestion-type-tabs">
@@ -719,7 +716,7 @@
       <div id="gestionCampoArchivo" class="upload-box" style="display:none;">
         <input type="file" id="gestionFileInput" onchange="preseleccionarArchivoGestion(this)" style="display:none;">
         <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('gestionFileInput').click()">📁 Elegir archivo...</button>
-        <span id="gestionFileNombreLabel" style="font-size:8.6pt; color:#475569;">Ningún archivo seleccionado</span>
+        <span id="gestionFileNombreLabel" style="font-size:8.6pt; color:#0369A1;">Ningún archivo seleccionado</span>
       </div>
       <button type="button" id="btnGuardarItemGestion" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" onclick="guardarItemGestion()">＋ Agregar al menú Gestión</button>
       <div id="gestionCustomListBox" style="display:none;" class="upload-box"><div id="gestionCustomListItems" style="display:flex; flex-direction:column; gap:5px;"></div></div>
@@ -730,10 +727,10 @@
   <div class="modal-overlay" id="modalRespaldoOverlay">
     <div class="modal-assistant" style="height:auto; min-height:190px; width:460px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-weight:800; font-size:12.5pt; color:#1E3A8A;">💾 Respaldo institucional</span>
+        <span style="font-weight:800; font-size:12.5pt; color:#0C4A6E;">💾 Respaldo institucional</span>
         <button class="btn-action-side" style="width:auto;" onclick="cerrarModalRespaldo()">✕</button>
       </div>
-      <p style="font-size:9.6pt; color:#475569;">Descarga una copia completa de la agenda laboral en formato JSON.</p>
+      <p style="font-size:9.6pt; color:#0369A1;">Descarga una copia completa de la agenda laboral en formato JSON.</p>
       <button type="button" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" onclick="descargarRespaldoJSON()">⬇️ Descargar copia (.json)</button>
     </div>
   </div>
@@ -742,7 +739,7 @@
   <div class="modal-overlay" id="modalBitacoraOverlay">
     <div class="bitacora-modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><h3 style="font-size:12.5pt; font-weight:800; color:#1E3A8A;">📋 Bitácora institucional</h3><span id="bitacoraTotal" style="font-size:8.8pt; color:#2563EB; font-weight:700;">0 eventos</span></div>
+        <div><h3 style="font-size:12.5pt; font-weight:800; color:#0C4A6E;">📋 Bitácora institucional</h3><span id="bitacoraTotal" style="font-size:8.8pt; color:#0284C7; font-weight:700;">0 eventos</span></div>
         <button class="btn-action-side" style="width:auto;" onclick="cerrarModalBitacora()">✕</button>
       </div>
       <div style="display:flex; gap:8px;">
@@ -760,8 +757,8 @@
       <div style="display:flex; justify-content:space-between; align-items:flex-start;">
         <div>
           <span id="dtPrioBadge" class="badge-tag">-</span>
-          <span id="dtStateBadge" class="badge-tag" style="margin-left:6px; background:#DBEAFE; color:#1E40AF;">-</span>
-          <h3 id="dtTitle" style="font-size:12.8pt; font-weight:800; margin-top:7px; color:#0F172A;">-</h3>
+          <span id="dtStateBadge" class="badge-tag" style="margin-left:6px; background:#E0F2FE; color:#0369A1;">-</span>
+          <h3 id="dtTitle" style="font-size:12.8pt; font-weight:800; margin-top:7px; color:#0C4A6E;">-</h3>
         </div>
         <button class="btn-action-side" style="width:auto;" onclick="closeDetailModal()">✕</button>
       </div>
@@ -770,9 +767,9 @@
         <div class="modal-field"><span class="modal-label">Fecha y hora</span><div id="dtDateTime" class="modal-box">-</div></div>
       </div>
       <div class="modal-field"><span class="modal-label">Síntesis</span><div id="dtDetail" class="modal-box">-</div></div>
-      <div class="modal-field"><span class="modal-label">Acción requerida</span><div id="dtAccion" class="modal-box" style="border-left:4px solid #2563EB;">-</div></div>
+      <div class="modal-field"><span class="modal-label">Acción requerida</span><div id="dtAccion" class="modal-box" style="border-left:4px solid #0284C7;">-</div></div>
       <div class="modal-field" id="dtRespaldosContainer"><span class="modal-label">Adjuntos</span><div id="dtRespaldosList" style="display:flex; gap:8px; flex-wrap:wrap;"></div></div>
-      <div id="detailActionFooter" style="display:flex; justify-content:space-between; padding-top:12px; border-top:1px solid #E2E8F0; gap:8px; flex-wrap:wrap;">
+      <div id="detailActionFooter" style="display:flex; justify-content:space-between; padding-top:12px; border-top:1px solid #BAE6FD; gap:8px; flex-wrap:wrap;">
         <button class="btn-action-side" style="width:auto; color:var(--prio-alta-text) !important; border-color:var(--prio-alta-elec) !important;" onclick="eliminarEventoActual()">🗑️ Eliminar</button>
         <button class="btn-action-side" style="width:auto;" onclick="prepararEdicionActual()">✏️ Editar</button>
         <button class="btn-action-side btn-side-nuevo" style="width:auto;" id="btnToggleRealizado" onclick="toggleRealizadoActual()">✓ Realizado</button>
@@ -784,7 +781,7 @@
   <div class="modal-overlay" id="modalAssistantOverlay">
     <div class="modal-assistant" id="modalNuevoEventoBox">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="modalTitleStr" style="font-weight:800; font-size:12.5pt; color:#1E3A8A;">Nuevo evento laboral</span>
+        <span id="modalTitleStr" style="font-weight:800; font-size:12.5pt; color:#0C4A6E;">Nuevo evento laboral</span>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn-action-side" style="width:auto;" onclick="limpiarFormularioManual()">Limpiar</button>
           <button type="button" class="btn-action-side" style="width:auto;" onclick="closeModal()">✕</button>
@@ -820,8 +817,8 @@
   <!-- MODAL IA -->
   <div class="modal-overlay" id="modalIAOverlay">
     <div class="modal-assistant" style="width:780px; height:85vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #CBD5E1; padding-bottom:10px;">
-        <span style="font-weight:800; font-size:12.5pt; color:#1E3A8A;">✨ Asistente AIA (OCR Local + Groq)</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:10px;">
+        <span style="font-weight:800; font-size:12.5pt; color:#0C4A6E;">✨ Asistente AIA (OCR Local + Groq)</span>
         <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalIA()">✕</button>
       </div>
       <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none;" onchange="procesarArchivoSeleccionado(this)">
@@ -830,8 +827,8 @@
         <button type="button" id="btnPegarIA" class="btn-action-side" style="flex:1; justify-content:center;">📋 1. Pegar captura (Ctrl+V)</button>
       </div>
       <button type="button" id="btnAnalizarSeguroIA" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" disabled onclick="analizarPendientesIA()">⚡ 2. Analizar documento ahora</button>
-      <div id="iaArchivoInfo" style="font-size:9pt; color:#1E40AF; background:#DBEAFE; padding:7px; border-radius:9px; display:none; border:1px solid #2563EB;"></div>
-      <div id="iaEstado" style="font-size:9pt; color:#0F172A; text-align:center; padding:7px; display:none; background:#F1F5F9; border-radius:9px;"></div>
+      <div id="iaArchivoInfo" style="font-size:9pt; color:#0369A1; background:#E0F2FE; padding:7px; border-radius:9px; display:none; border:1px solid #0284C7;"></div>
+      <div id="iaEstado" style="font-size:9pt; color:#0C4A6E; text-align:center; padding:7px; display:none; background:#FFFFFF; border-radius:9px;"></div>
       <div id="iaContenedorResultados" style="display:none; flex:1; flex-direction:column; min-height:240px;">
         <div class="ia-results-list" id="iaListaEventos"></div>
         <button type="button" id="btnAgendarTodoIA" class="btn-action-side btn-side-nuevo" style="width:100%; margin-top:6px; justify-content:center; min-height:42px !important;" onclick="guardarEventosDetectadosIA()">Agendar propuesta y subir respaldo</button>
@@ -920,7 +917,7 @@
       if (!archivoGestionSeleccionado) return alert("Selecciona un archivo.");
       btn.disabled = true; btn.textContent = "⏳ Subiendo...";
       try {
-        const idNuevo = "gestion_" + Date.now(), res = await fetch(PANEL_TECNICO_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "guardar_boton", id: idNuevo, nombre: "[Gestión] " + (nombre || archivoGestionSeleccionado.name), color: "#1D4ED8", archivoNombre: archivoGestionSeleccionado.name, archivoTipo: archivoGestionSeleccionado.type, base64: await leerArchivoBase64Puro(archivoGestionSeleccionado) }) });
+        const idNuevo = "gestion_" + Date.now(), res = await fetch(PANEL_TECNICO_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "guardar_boton", id: idNuevo, nombre: "[Gestión] " + (nombre || archivoGestionSeleccionado.name), color: "#0284C7", archivoNombre: archivoGestionSeleccionado.name, archivoTipo: archivoGestionSeleccionado.type, base64: await leerArchivoBase64Puro(archivoGestionSeleccionado) }) });
         const data = await res.json(), urlFinal = data.documento?.urlVer || data.documento?.urlDescargar || "";
         if (!urlFinal) throw new Error("Sin enlace");
         gestionCustomItems.push({ id: idNuevo, driveDocId: data.documento.id || idNuevo, icon: "📄", nombre: nombre || archivoGestionSeleccionado.name, url: urlFinal, base: false });
@@ -1058,8 +1055,8 @@
       try {
         const res = await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "listar_mis_envios", rut: docenteActivo.rut }) });
         const data = await res.json();
-        lP.innerHTML = !(data.planificaciones || []).length ? '<span class="empty-text">Sin planificaciones enviadas.</span>' : data.planificaciones.map(p => `<div class="intra-card-row"><div><div style="font-weight:700; color:#0F172A;">📘 ${p.curso} • ${p.asignatura} (${p.mesUnidad})</div><div style="font-size:8.2pt; color:#475569;">${p.archivo} • ${p.fecha}</div></div><a href="${p.url}" target="_blank" class="badge-file">👁️ Ver</a></div>`).join("");
-        lI.innerHTML = !(data.impresiones || []).length ? '<span class="empty-text">Sin solicitudes de impresión.</span>' : data.impresiones.map(im => `<div class="intra-card-row"><div><div style="font-weight:700; color:#0F172A;">🖨️ ${im.curso} — ${im.copias} copias (Para: ${im.fechaRequerida || '-'})</div><div style="font-size:8.2pt; color:#475569;">${im.archivo}${im.observaciones ? ' • ' + im.observaciones : ''}</div></div><div style="display:flex; gap:8px; align-items:center;"><span class="intra-pill ${String(im.estado).toLowerCase() === 'impreso' ? 'intra-pill-ok' : 'intra-pill-pend'}">${im.estado || 'Pendiente'}</span><a href="${im.url}" target="_blank" class="badge-file">📎</a></div></div>`).join("");
+        lP.innerHTML = !(data.planificaciones || []).length ? '<span class="empty-text">Sin planificaciones enviadas.</span>' : data.planificaciones.map(p => `<div class="intra-card-row"><div><div style="font-weight:700; color:#0C4A6E;">📘 ${p.curso} • ${p.asignatura} (${p.mesUnidad})</div><div style="font-size:8.2pt; color:#0369A1;">${p.archivo} • ${p.fecha}</div></div><a href="${p.url}" target="_blank" class="badge-file">👁️ Ver</a></div>`).join("");
+        lI.innerHTML = !(data.impresiones || []).length ? '<span class="empty-text">Sin solicitudes de impresión.</span>' : data.impresiones.map(im => `<div class="intra-card-row"><div><div style="font-weight:700; color:#0C4A6E;">🖨️ ${im.curso} — ${im.copias} copias (Para: ${im.fechaRequerida || '-'})</div><div style="font-size:8.2pt; color:#0369A1;">${im.archivo}${im.observaciones ? ' • ' + im.observaciones : ''}</div></div><div style="display:flex; gap:8px; align-items:center;"><span class="intra-pill ${String(im.estado).toLowerCase() === 'impreso' ? 'intra-pill-ok' : 'intra-pill-pend'}">${im.estado || 'Pendiente'}</span><a href="${im.url}" target="_blank" class="badge-file">📎</a></div></div>`).join("");
       } catch (e) { lP.innerHTML = lI.innerHTML = '<span class="empty-text">Error al cargar.</span>'; }
     }
     async function enviarPlanificacion() {
@@ -1101,10 +1098,10 @@
       if (adminIntranetTab === "imp") {
         box.innerHTML = !adminIntranetCache.impresiones.length ? '<span class="empty-text">Sin impresiones.</span>' : adminIntranetCache.impresiones.map(im => {
           const ok = String(im.estado).toLowerCase() === "impreso";
-          return `<div class="intra-card-row"><div><div style="font-weight:700; color:#0F172A;">🖨️ ${im.docente} • ${im.curso} (${im.copias} copias)</div><div style="font-size:8.2pt; color:#475569;">Para: ${im.fechaRequerida || '-'} • ${im.archivo}${im.observaciones ? ' • ' + im.observaciones : ''}</div></div><div style="display:flex; gap:8px;"><a href="${im.url}" target="_blank" class="badge-file">⬇️ Descargar</a><button type="button" class="btn-action-side" style="width:auto;" onclick="marcarEstadoImpresionAdmin('${im.id}', '${ok ? 'Pendiente' : 'Impreso'}')">${ok ? '✅ Impreso' : '⏳ Marcar Impreso'}</button></div></div>`;
+          return `<div class="intra-card-row"><div><div style="font-weight:700; color:#0C4A6E;">🖨️ ${im.docente} • ${im.curso} (${im.copias} copias)</div><div style="font-size:8.2pt; color:#0369A1;">Para: ${im.fechaRequerida || '-'} • ${im.archivo}${im.observaciones ? ' • ' + im.observaciones : ''}</div></div><div style="display:flex; gap:8px;"><a href="${im.url}" target="_blank" class="badge-file">⬇️ Descargar</a><button type="button" class="btn-action-side" style="width:auto;" onclick="marcarEstadoImpresionAdmin('${im.id}', '${ok ? 'Pendiente' : 'Impreso'}')">${ok ? '✅ Impreso' : '⏳ Marcar Impreso'}</button></div></div>`;
         }).join("");
       } else {
-        box.innerHTML = !adminIntranetCache.planificaciones.length ? '<span class="empty-text">Sin planificaciones.</span>' : adminIntranetCache.planificaciones.map(p => `<div class="intra-card-row"><div><div style="font-weight:700; color:#0F172A;">📘 ${p.docente} — ${p.curso} • ${p.asignatura}</div><div style="font-size:8.2pt; color:#475569;">${p.mesUnidad} • ${p.archivo} • ${p.fecha}</div></div><a href="${p.url}" target="_blank" class="badge-file">👁️ Ver en Drive</a></div>`).join("");
+        box.innerHTML = !adminIntranetCache.planificaciones.length ? '<span class="empty-text">Sin planificaciones.</span>' : adminIntranetCache.planificaciones.map(p => `<div class="intra-card-row"><div><div style="font-weight:700; color:#0C4A6E;">📘 ${p.docente} — ${p.curso} • ${p.asignatura}</div><div style="font-size:8.2pt; color:#0369A1;">${p.mesUnidad} • ${p.archivo} • ${p.fecha}</div></div><a href="${p.url}" target="_blank" class="badge-file">👁️ Ver en Drive</a></div>`).join("");
       }
     }
     async function marcarEstadoImpresionAdmin(id, estado) {
@@ -1219,10 +1216,10 @@
     function eliminarEventoActual() { ejecutarConClaveAdmin(async () => { const t = tasks.find(x => x.id === currentEventId); if (!t || !confirm(`¿Eliminar "${t.subject}"?`)) return; eventosEliminados.push({ clave: `${t.startDate || t.date}_${normalizarTexto(t.subject)}`, fila: t.fila || "" }); localStorage.setItem("agenda_carlos_condell_eliminados", JSON.stringify(eventosEliminados)); tasks = tasks.filter(x => x.id !== currentEventId && x.groupId !== t.groupId); localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); closeDetailModal(); renderCalendar(); try { await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "eliminar_evento", fila: t.fila || "", fechaDoc: t.date, asunto: t.subject }) }); } catch (e) {} }); }
     function toggleRealizadoDirecto(id) { ejecutarConClaveAdmin(() => { currentEventId = id; toggleRealizadoActual(false); }); }
     function toggleRealizadoActual(reabrir = true) { ejecutarConClaveAdmin(async () => { const t = tasks.find(x => x.id === currentEventId); if (!t) return; const n = t.status === "managed" ? "pending" : "managed"; tasks.forEach(x => { if (x.id === currentEventId || (t.groupId && x.groupId === t.groupId)) x.status = n; }); localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); if (reabrir) openDetail(currentEventId); renderCalendar(); try { await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "actualizar_estado", fila: t.fila || "", fechaDoc: t.date, asunto: t.subject, nuevo_estado: n === "managed" ? "Realizado" : "Pendiente" }) }); } catch (e) {} }); }
-    function ejecutarBusqueda() { const q = normalizarTexto(document.getElementById("globalSearchInput").value), b = document.getElementById("searchResults"); if (!q) { b.style.display = "none"; return; } const m = tasks.filter(t => normalizarTexto(t.subject).includes(q)); b.innerHTML = m.length ? m.map(x => `<div class="search-item" onclick="openDetail('${x.id}'); document.getElementById('searchResults').style.display='none';"><b>${x.subject}</b><small style="color:#2563EB">${x.date}</small></div>`).join("") : '<div style="padding:8px;">Sin resultados</div>'; b.style.display = "block"; }
+    function ejecutarBusqueda() { const q = normalizarTexto(document.getElementById("globalSearchInput").value), b = document.getElementById("searchResults"); if (!q) { b.style.display = "none"; return; } const m = tasks.filter(t => normalizarTexto(t.subject).includes(q)); b.innerHTML = m.length ? m.map(x => `<div class="search-item" onclick="openDetail('${x.id}'); document.getElementById('searchResults').style.display='none';"><b>${x.subject}</b><small style="color:#0284C7">${x.date}</small></div>`).join("") : '<div style="padding:8px;">Sin resultados</div>'; b.style.display = "block"; }
     function abrirModalBitacora() { renderizarBitacora(); document.getElementById("modalBitacoraOverlay").style.display = "flex"; }
     function cerrarModalBitacora() { document.getElementById("modalBitacoraOverlay").style.display = "none"; }
-    function renderizarBitacora(dup = false) { const q = normalizarTexto(document.getElementById("bitacoraSearch").value); let l = tasks.filter(t => !q || normalizarTexto(t.subject).includes(q)); if (dup) { const c = {}; tasks.forEach(t => { const k = `${t.date}_${normalizarTexto(t.subject)}`; c[k] = (c[k] || 0) + 1; }); l = l.filter(t => c[`${t.date}_${normalizarTexto(t.subject)}`] > 1); } document.getElementById("bitacoraTotal").textContent = `${l.length} evento(s)`; document.getElementById("bitacoraListContainer").innerHTML = l.map(t => `<div class="bitacora-item" onclick="cerrarModalBitacora(); openDetail('${t.id}')"><div><b>${t.subject}</b><div style="font-size:8pt; color:#475569">${t.date}</div></div><span>${t.status === 'managed' ? '✅' : '⏳'}</span></div>`).join(""); }
+    function renderizarBitacora(dup = false) { const q = normalizarTexto(document.getElementById("bitacoraSearch").value); let l = tasks.filter(t => !q || normalizarTexto(t.subject).includes(q)); if (dup) { const c = {}; tasks.forEach(t => { const k = `${t.date}_${normalizarTexto(t.subject)}`; c[k] = (c[k] || 0) + 1; }); l = l.filter(t => c[`${t.date}_${normalizarTexto(t.subject)}`] > 1); } document.getElementById("bitacoraTotal").textContent = `${l.length} evento(s)`; document.getElementById("bitacoraListContainer").innerHTML = l.map(t => `<div class="bitacora-item" onclick="cerrarModalBitacora(); openDetail('${t.id}')"><div><b>${t.subject}</b><div style="font-size:8pt; color:#0369A1">${t.date}</div></div><span>${t.status === 'managed' ? '✅' : '⏳'}</span></div>`).join(""); }
     function filtrarSoloDuplicados() { renderizarBitacora(true); }
     function abrirModalRespaldo() { document.getElementById("modalRespaldoOverlay").style.display = "flex"; }
     function cerrarModalRespaldo() { document.getElementById("modalRespaldoOverlay").style.display = "none"; }
@@ -1256,11 +1253,11 @@
       localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); renderCalendar(); cerrarModalIA();
     }
 
-    let documentosBiblioteca = [], colorBiblioSeleccionado = "#1D4ED8", archivosNuevosBiblio = [], grupoVisorActual = null, indiceArchivoVisorActual = 0;
+    let documentosBiblioteca = [], colorBiblioSeleccionado = "#0284C7", archivosNuevosBiblio = [], grupoVisorActual = null, indiceArchivoVisorActual = 0;
     try { documentosBiblioteca = JSON.parse(localStorage.getItem("agenda_panel_tecnico_drive_cache") || "[]") || []; } catch (e) {}
     function agruparDocumentosPorBoton() {
       const m = new Map();
-      documentosBiblioteca.forEach(d => { if (String(d.nombre || "").startsWith("[Gestión] ")) return; const k = normalizarTexto(d.nombre); if (!m.has(k)) m.set(k, { clave: k, nombre: d.nombre, color: d.color || "#1D4ED8", archivos: [] }); m.get(k).archivos.push(d); });
+      documentosBiblioteca.forEach(d => { if (String(d.nombre || "").startsWith("[Gestión] ")) return; const k = normalizarTexto(d.nombre); if (!m.has(k)) m.set(k, { clave: k, nombre: d.nombre, color: d.color || "#0284C7", archivos: [] }); m.get(k).archivos.push(d); });
       return Array.from(m.values());
     }
     async function sincronizarPanelTecnicoDrive() {
