@@ -49,6 +49,8 @@ body{
   border-bottom:2px solid #D4AF37;
   position:relative;
   z-index:10;
+  flex-wrap:wrap;
+  gap:1rem;
 }
 
 .header-left{display:flex;align-items:center;gap:1rem}
@@ -66,28 +68,25 @@ body{
   justify-content:center;
   overflow:hidden;
 }
-.school-logo svg{
-  width:100%;
-  height:100%;
-}
+.school-logo svg{width:100%;height:100%;}
 
 .header-title h1{color:#fff;font-size:1.35rem;font-weight:700;letter-spacing:0.3px}
 .header-title p{color:#FDE047;font-size:0.85rem;font-weight:600}
 
-.header-right{display:flex;gap:0.75rem}
+.header-right{display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center}
 
 /* ===== BOTONES CON BORDES DE COLOR ===== */
 .btn{
-  padding:0.55rem 1.1rem;
+  padding:0.52rem 1rem;
   border-radius:8px;
   cursor:pointer;
-  font-size:0.88rem;
+  font-size:0.86rem;
   font-weight:600;
   transition:all 0.2s ease;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:0.5rem;
+  gap:0.45rem;
   text-decoration:none;
   font-family:inherit;
   border:2px solid;
@@ -98,65 +97,31 @@ body{
   color:#fff;
   border:2px solid #FDE047;
 }
-.btn-header.date-btn{
-  border-color:#38BDF8;
-}
+.btn-header.date-btn{border-color:#38BDF8;}
+.btn-header.read-btn{border-color:#34D399;}
+.btn-header.read-btn.active-mode{background:#10B981;color:#fff;box-shadow:0 0 12px rgba(16,185,129,0.5);}
+.btn-header.admin-btn{border-color:#F87171;}
+.btn-header.admin-btn.active-mode{background:#EF4444;color:#fff;box-shadow:0 0 12px rgba(239,68,68,0.5);}
+
 .btn-header:hover{
   background:rgba(255,255,255,0.2);
   transform:translateY(-2px);
 }
 
-.btn-primary{
-  background:#fff;
-  color:var(--primary);
-  border:2px solid var(--primary);
-}
-.btn-primary:hover{
-  background:var(--primary);
-  color:#fff;
-  transform:translateY(-2px);
-}
+.btn-primary{background:#fff;color:var(--primary);border:2px solid var(--primary);}
+.btn-primary:hover{background:var(--primary);color:#fff;transform:translateY(-2px);}
 
-.btn-secondary{
-  background:#fff;
-  color:var(--secondary);
-  border:2px solid var(--secondary);
-}
-.btn-secondary:hover{
-  background:var(--secondary);
-  color:#fff;
-  transform:translateY(-2px);
-}
+.btn-secondary{background:#fff;color:var(--secondary);border:2px solid var(--secondary);}
+.btn-secondary:hover{background:var(--secondary);color:#fff;transform:translateY(-2px);}
 
-.btn-urgent{
-  background:#fff;
-  color:var(--urgent);
-  border:2px solid var(--urgent);
-}
-.btn-urgent:hover{
-  background:var(--urgent);
-  color:#fff;
-}
+.btn-urgent{background:#fff;color:var(--urgent);border:2px solid var(--urgent);}
+.btn-urgent:hover{background:var(--urgent);color:#fff;}
 
-.btn-medium{
-  background:#fff;
-  color:#D97706;
-  border:2px solid var(--medium);
-}
-.btn-medium:hover{
-  background:var(--medium);
-  color:#fff;
-}
+.btn-medium{background:#fff;color:#D97706;border:2px solid var(--medium);}
+.btn-medium:hover{background:var(--medium);color:#fff;}
 
-.btn-low{
-  background:#fff;
-  color:#059669;
-  border:2px solid var(--low);
-}
-.btn-low:hover{
-  background:var(--low);
-  color:#fff;
-}
+.btn-low{background:#fff;color:#059669;border:2px solid var(--low);}
+.btn-low:hover{background:var(--low);color:#fff;}
 
 /* ===== LAYOUT AMPLIO Y SIMÉTRICO ===== */
 .container{
@@ -171,9 +136,7 @@ body{
   flex:1;
 }
 
-.container.focus-active{
-  grid-template-columns:1fr;
-}
+.container.focus-active{grid-template-columns:1fr;}
 
 /* ===== SIDEBAR ===== */
 .sidebar{
@@ -196,38 +159,12 @@ body{
   border:2px solid #D4AF37;
   box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
-.clock-time{
-  font-size:2.1rem;
-  font-weight:700;
-  color:#fff;
-  font-family:'Courier New',monospace;
-  letter-spacing:1px;
-}
-.clock-seconds{
-  font-size:1.05rem;
-  color:#FDE047;
-  font-weight:700;
-}
-.clock-date{
-  font-size:0.78rem;
-  color:#CBD5E1;
-  margin-top:0.35rem;
-  font-weight:500;
-  text-transform:capitalize;
-}
+.clock-time{font-size:2.1rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
+.clock-seconds{font-size:1.05rem;color:#FDE047;font-weight:700;}
+.clock-date{font-size:0.78rem;color:#CBD5E1;margin-top:0.35rem;font-weight:500;text-transform:capitalize;}
 
-.sidebar-section{
-  display:flex;
-  flex-direction:column;
-}
-.sidebar-title{
-  font-size:0.72rem;
-  text-transform:uppercase;
-  letter-spacing:1.2px;
-  color:var(--text-light);
-  margin-bottom:0.55rem;
-  font-weight:700;
-}
+.sidebar-section{display:flex;flex-direction:column;}
+.sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.55rem;font-weight:700;}
 
 .nav-item{
   display:flex;align-items:center;gap:0.65rem;
@@ -252,15 +189,8 @@ body{
 .nav-item[data-view="tecnico"]{border-color:#FCD34D;}
 .nav-item[data-view="bitacora"]{border-color:#FCA5A5;}
 
-.nav-item:hover{
-  background:#F1F5F9;
-  transform:translateX(3px);
-}
-.nav-item.active{
-  background:var(--primary);
-  color:#fff;
-  border-color:var(--primary-dark);
-}
+.nav-item:hover{background:#F1F5F9;transform:translateX(3px);}
+.nav-item.active{background:var(--primary);color:#fff;border-color:var(--primary-dark);}
 
 .search-input{
   width:100%;
@@ -271,76 +201,78 @@ body{
   font-family:inherit;
   background:#F8FAFC;
 }
-.search-input:focus{
-  outline:none;
-  border-color:var(--primary);
-  background:#fff;
-}
+.search-input:focus{outline:none;border-color:var(--primary);background:#fff;}
 
-/* ===== MAIN CONTENT CON LUZ EN TODO EL CONTORNO (LENTA) ===== */
+/* ===== LUZ PERIMETRAL BRILLANTE EN AMBOS SENTIDOS ===== */
 .main-wrapper{
   position:relative;
-  padding:5px;
-  border-radius:calc(var(--radius) + 5px);
+  padding:6px;
+  border-radius:calc(var(--radius) + 6px);
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  background:#1E293B;
-  box-shadow:0 0 25px rgba(56,189,248,0.22);
+  background:#0F172A;
+  box-shadow:0 0 32px rgba(56,189,248,0.45), 0 0 18px rgba(250,204,21,0.3);
 }
 
+/* Haz 1: Sentido horario */
 .main-wrapper::before{
   content:'';
   position:absolute;
   top:50%;
   left:50%;
-  width:260%;
-  height:260%;
-  transform:translate(-50%,-50%) rotate(0deg);
+  width:280%;
+  height:280%;
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 25deg,
-    #EF4444 55deg,
-    #F59E0B 85deg,
-    #10B981 115deg,
-    #38BDF8 145deg,
-    #8B5CF6 175deg,
-    #EC4899 205deg,
-    transparent 235deg,
+    transparent 15deg,
+    #FF2A5F 45deg,
+    #FFB800 80deg,
+    #00F5A0 115deg,
+    #00D9F5 150deg,
+    #A855F7 185deg,
+    transparent 215deg,
     transparent 360deg
   );
-  animation:rotateLightCenter 18s linear infinite;
+  animation:spinClockwise 16s linear infinite;
   z-index:0;
-  filter:brightness(1.25) saturate(1.4);
+  filter:brightness(1.5) saturate(1.8);
 }
 
+/* Haz 2: Sentido antihorario */
 .main-wrapper::after{
   content:'';
   position:absolute;
   top:50%;
   left:50%;
-  width:260%;
-  height:260%;
-  transform:translate(-50%,-50%) rotate(180deg);
+  width:280%;
+  height:280%;
   background:conic-gradient(
     from 180deg,
     transparent 0deg,
-    transparent 35deg,
-    #FACC15 70deg,
-    #38BDF8 110deg,
-    #10B981 150deg,
-    transparent 190deg,
+    transparent 20deg,
+    #38BDF8 55deg,
+    #FDE047 95deg,
+    #34D399 135deg,
+    #F43F5E 175deg,
+    transparent 210deg,
     transparent 360deg
   );
-  animation:rotateLightCenter 18s linear infinite reverse;
+  animation:spinCounterClockwise 16s linear infinite;
   z-index:0;
-  opacity:0.85;
+  mix-blend-mode:screen;
+  filter:brightness(1.5) saturate(1.7);
 }
 
-@keyframes rotateLightCenter{
+@keyframes spinClockwise{
   0%{transform:translate(-50%,-50%) rotate(0deg)}
   100%{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+@keyframes spinCounterClockwise{
+  0%{transform:translate(-50%,-50%) rotate(360deg)}
+  100%{transform:translate(-50%,-50%) rotate(0deg)}
 }
 
 .main-content{
@@ -355,11 +287,7 @@ body{
   flex-direction:column;
 }
 
-#view-semanal{
-  display:flex;
-  flex-direction:column;
-  flex:1;
-}
+#view-semanal{display:flex;flex-direction:column;flex:1;}
 
 .calendar-header{
   display:flex;
@@ -373,7 +301,19 @@ body{
 }
 .calendar-title{font-size:1.35rem;font-weight:700;color:var(--text)}
 
-/* ===== CALENDAR GRID DE ALTURA COMPLETA ===== */
+.mode-banner{
+  font-size:0.8rem;
+  font-weight:700;
+  padding:0.25rem 0.65rem;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:0.35rem;
+}
+.mode-banner.read{background:#D1FAE5;color:#065F46;border:1px solid #34D399;}
+.mode-banner.admin{background:#FEE2E2;color:#991B1B;border:1px solid #F87171;}
+
+/* ===== CALENDAR GRID ===== */
 .calendar-grid{
   display:grid;
   grid-template-columns:repeat(5,1fr);
@@ -410,10 +350,7 @@ body{
   align-items:center;
   justify-content:space-between;
 }
-.day-header.today{
-  color:var(--primary-dark);
-  border-bottom-color:var(--primary);
-}
+.day-header.today{color:var(--primary-dark);border-bottom-color:var(--primary);}
 
 .events-container{
   flex:1;
@@ -423,7 +360,7 @@ body{
   gap:0.75rem;
 }
 
-/* ===== EVENTOS COMPACTOS Y LIMPIOS ===== */
+/* ===== EVENTOS COMPACTOS CON ACCIONES DE ADMIN ===== */
 .event-card{
   background:#fff;
   border-radius:8px;
@@ -438,6 +375,7 @@ body{
   display:flex;
   flex-direction:column;
   gap:0.4rem;
+  position:relative;
 }
 
 .event-card:hover{
@@ -445,9 +383,7 @@ body{
   box-shadow:0 6px 14px rgba(0,0,0,0.12);
 }
 
-.event-card.completed-card{
-  opacity:0.75;
-}
+.event-card.completed-card{opacity:0.75;}
 
 .event-card.priority-high{
   border-left-color:var(--urgent);
@@ -462,12 +398,44 @@ body{
   background:linear-gradient(135deg,#fff 45%,var(--low-bg) 100%);
 }
 
+.event-top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:0.4rem;
+}
+
 .event-title{
   font-weight:700;
   font-size:0.95rem;
   color:var(--text);
   line-height:1.35;
+  flex:1;
 }
+
+.admin-card-actions{
+  display:flex;
+  gap:0.25rem;
+  flex-shrink:0;
+}
+
+.icon-action-btn{
+  width:26px;
+  height:26px;
+  border-radius:6px;
+  border:1.5px solid var(--border);
+  background:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.78rem;
+  transition:all 0.15s;
+}
+.icon-action-btn.edit-btn{border-color:#93C5FD;color:var(--primary);}
+.icon-action-btn.edit-btn:hover{background:var(--primary);color:#fff;}
+.icon-action-btn.del-btn{border-color:#FCA5A5;color:var(--urgent);}
+.icon-action-btn.del-btn:hover{background:var(--urgent);color:#fff;}
 
 .event-info-row{
   display:flex;
@@ -508,24 +476,10 @@ body{
 }
 
 /* Vistas secundarias */
-.secondary-view{
-  display:none;
-  flex:1;
-}
-.secondary-view.active{
-  display:block;
-}
-.info-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:1rem;
-}
-.info-box{
-  background:#F8FAFC;
-  border:2px solid var(--border);
-  border-radius:10px;
-  padding:1.2rem;
-}
+.secondary-view{display:none;flex:1;}
+.secondary-view.active{display:block;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+.info-box{background:#F8FAFC;border:2px solid var(--border);border-radius:10px;padding:1.2rem;}
 .info-box h4{margin-bottom:0.5rem;color:var(--primary-dark);font-size:1rem}
 .info-box p{color:var(--text-light);font-size:0.88rem;line-height:1.5;margin-bottom:0.8rem}
 
@@ -575,7 +529,7 @@ body{
   background:#fff;
   border-radius:var(--radius);
   padding:1.75rem;
-  max-width:500px;
+  max-width:480px;
   width:100%;
   max-height:90vh;
   overflow-y:auto;
@@ -600,20 +554,10 @@ body{
   border-radius:50%;
   display:flex;align-items:center;justify-content:center;
 }
-.modal-close:hover{
-  background:var(--urgent-bg);
-  color:var(--urgent);
-  border-color:var(--urgent);
-}
+.modal-close:hover{background:var(--urgent-bg);color:var(--urgent);border-color:var(--urgent);}
 
 .form-group{margin-bottom:0.9rem}
-.form-label{
-  display:block;
-  font-size:0.85rem;
-  font-weight:600;
-  margin-bottom:0.35rem;
-  color:var(--text);
-}
+.form-label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;color:var(--text);}
 .form-input,.form-textarea{
   width:100%;
   padding:0.6rem 0.85rem;
@@ -622,17 +566,10 @@ body{
   font-size:0.88rem;
   font-family:inherit;
 }
-.form-input:focus,.form-textarea:focus{
-  outline:none;
-  border-color:var(--primary);
-}
-.form-textarea{resize:vertical;min-height:75px}
+.form-input:focus,.form-textarea:focus{outline:none;border-color:var(--primary);}
+.form-textarea{resize:vertical;min-height:70px}
 
-.priority-selector{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:0.5rem;
-}
+.priority-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;}
 .priority-option{
   padding:0.6rem;
   border:2px solid var(--border);
@@ -652,12 +589,7 @@ body{
 .priority-option.selected.medium{border-color:var(--medium);background:var(--medium-bg);color:#B45309}
 .priority-option.selected.low{border-color:var(--low);background:var(--low-bg);color:#047857}
 
-.modal-actions{
-  display:flex;
-  gap:0.75rem;
-  justify-content:flex-end;
-  margin-top:1.25rem;
-}
+.modal-actions{display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.25rem;}
 
 .today-badge{
   background:var(--primary);
@@ -705,6 +637,8 @@ body{
     </div>
   </div>
   <div class="header-right">
+    <button class="btn btn-header read-btn active-mode" id="btnReadMode" onclick="setReadMode()">📖 Lectura</button>
+    <button class="btn btn-header admin-btn" id="btnAdminMode" onclick="promptAdminMode()">🔐 Admin</button>
     <button class="btn btn-header" onclick="openModal('gestionModal')">📁 Gestión ▾</button>
     <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Jueves, 3 Dic 2026</button>
   </div>
@@ -729,7 +663,7 @@ body{
 
     <div class="sidebar-section">
       <div class="sidebar-title">Acciones Rápidas</div>
-      <button class="btn btn-primary" style="width:100%;margin-bottom:0.5rem" onclick="openNewEventModal()">
+      <button class="btn btn-primary" id="btnNewEventSidebar" style="width:100%;margin-bottom:0.5rem" onclick="openNewEventModal()">
         ➕ Nuevo Evento
       </button>
       <button class="btn btn-secondary" style="width:100%" onclick="openAssistant()">
@@ -749,7 +683,10 @@ body{
       <!-- VISTA SEMANAL -->
       <div id="view-semanal">
         <div class="calendar-header">
-          <h2 class="calendar-title" id="weekRangeTitle">Semana del 30 Nov - 4 Dic 2026</h2>
+          <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap">
+            <h2 class="calendar-title" id="weekRangeTitle">Semana del 30 Nov - 4 Dic 2026</h2>
+            <span class="mode-banner read" id="modeIndicator">📖 Modo Lectura</span>
+          </div>
           <div style="display:flex;gap:0.5rem">
             <button class="btn btn-secondary" onclick="changeWeek(-7)">◀ Ant</button>
             <button class="btn btn-primary" onclick="goToday()">Hoy</button>
@@ -817,14 +754,36 @@ body{
 
 <button class="focus-btn" onclick="toggleFocus()" title="Alternar Modo Enfoque">🎯</button>
 
-<!-- MODAL NUEVO EVENTO -->
-<div class="modal-overlay" id="newEventModal">
+<!-- MODAL CLAVE ADMINISTRADOR -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <h3 class="modal-title">🔐 Acceso Administrador</h3>
+      <button class="modal-close" onclick="closeModal('adminLoginModal')">✕</button>
+    </div>
+    <form onsubmit="verifyAdminPassword(event)">
+      <div class="form-group">
+        <label class="form-label">Ingresa clave RBD para editar o eliminar:</label>
+        <input type="password" class="form-input" id="adminPasswordInput" placeholder="•••••" required autofocus>
+        <div id="adminErrorMsg" style="color:var(--urgent);font-size:0.82rem;margin-top:0.4rem;font-weight:600"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('adminLoginModal')">Cancelar</button>
+        <button type="submit" class="btn btn-urgent">🔓 Desbloquear</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL NUEVO / EDITAR EVENTO -->
+<div class="modal-overlay" id="eventFormModal">
   <div class="modal">
     <div class="modal-header">
-      <h3 class="modal-title">➕ Nuevo Evento</h3>
-      <button class="modal-close" onclick="closeModal('newEventModal')">✕</button>
+      <h3 class="modal-title" id="eventModalTitle">➕ Nuevo Evento</h3>
+      <button class="modal-close" onclick="closeModal('eventFormModal')">✕</button>
     </div>
     <form onsubmit="saveEvent(event)">
+      <input type="hidden" id="editingEventId" value="">
       <div class="form-group">
         <label class="form-label">Asunto *</label>
         <input type="text" class="form-input" id="eventTitle" required>
@@ -844,9 +803,9 @@ body{
       <div class="form-group">
         <label class="form-label">Color de prioridad *</label>
         <div class="priority-selector">
-          <div class="priority-option high" onclick="selectPriority('high',this)">🔴 Urgente</div>
-          <div class="priority-option medium selected" onclick="selectPriority('medium',this)">🟡 Intermedio</div>
-          <div class="priority-option low" onclick="selectPriority('low',this)">🟢 Baja</div>
+          <div class="priority-option high" data-prio="high" onclick="selectPriority('high',this)">🔴 Urgente</div>
+          <div class="priority-option medium selected" data-prio="medium" onclick="selectPriority('medium',this)">🟡 Intermedio</div>
+          <div class="priority-option low" data-prio="low" onclick="selectPriority('low',this)">🟢 Baja</div>
         </div>
       </div>
       <div class="form-group">
@@ -854,8 +813,8 @@ body{
         <textarea class="form-textarea" id="eventSummary"></textarea>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-urgent" onclick="closeModal('newEventModal')">Cancelar</button>
-        <button type="submit" class="btn btn-primary">💾 Guardar</button>
+        <button type="button" class="btn btn-urgent" onclick="closeModal('eventFormModal')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
       </div>
     </form>
   </div>
@@ -892,14 +851,17 @@ body{
 </div>
 
 <script>
+const ADMIN_PASS = '25078';
+let isAdmin = false;
+
 const defaultEvents = [
-  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',time:'09:00',category:'Dirección',priority:'high',completed:true},
-  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',time:'11:30',category:'Profesores',priority:'medium',completed:true},
-  {id:3,title:'Primero Lee',date:'2026-12-01',time:'10:00',category:'SLEP',priority:'low',completed:true},
-  {id:4,title:'Aniversario del colegio',date:'2026-12-01',time:'15:00',category:'Profesores Jefes',priority:'medium',completed:true},
-  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',time:'08:30',category:'UTP',priority:'high',completed:false},
-  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',time:'14:00',category:'Profesores',priority:'low',completed:false},
-  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',time:'16:30',category:'Dirección',priority:'high',completed:false},
+  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',time:'09:00',category:'Dirección',priority:'high',completed:true,summary:''},
+  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',time:'11:30',category:'Profesores',priority:'medium',completed:true,summary:''},
+  {id:3,title:'Primero Lee',date:'2026-12-01',time:'10:00',category:'SLEP',priority:'low',completed:true,summary:''},
+  {id:4,title:'Aniversario del colegio',date:'2026-12-01',time:'15:00',category:'Profesores Jefes',priority:'medium',completed:true,summary:''},
+  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',time:'08:30',category:'UTP',priority:'high',completed:false,summary:''},
+  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',time:'14:00',category:'Profesores',priority:'low',completed:false,summary:''},
+  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',time:'16:30',category:'Dirección',priority:'high',completed:false,summary:''},
 ];
 
 let events = JSON.parse(localStorage.getItem('agendaCondellEvents')) || defaultEvents;
@@ -909,6 +871,44 @@ let currentMonday = new Date(2026, 10, 30);
 
 function saveToStorage(){
   localStorage.setItem('agendaCondellEvents', JSON.stringify(events));
+}
+
+/* ===== CONTROL DE MODO LECTURA / ADMIN ===== */
+function setReadMode(){
+  isAdmin = false;
+  document.getElementById('btnReadMode').classList.add('active-mode');
+  document.getElementById('btnAdminMode').classList.remove('active-mode');
+  const indicator = document.getElementById('modeIndicator');
+  indicator.className = 'mode-banner read';
+  indicator.textContent = '📖 Modo Lectura';
+  renderCalendar(document.getElementById('searchInput').value);
+  if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
+}
+
+function promptAdminMode(){
+  if(isAdmin) return;
+  document.getElementById('adminPasswordInput').value = '';
+  document.getElementById('adminErrorMsg').textContent = '';
+  openModal('adminLoginModal');
+  setTimeout(()=>document.getElementById('adminPasswordInput').focus(), 100);
+}
+
+function verifyAdminPassword(e){
+  e.preventDefault();
+  const val = document.getElementById('adminPasswordInput').value.trim();
+  if(val === ADMIN_PASS){
+    isAdmin = true;
+    closeModal('adminLoginModal');
+    document.getElementById('btnAdminMode').classList.add('active-mode');
+    document.getElementById('btnReadMode').classList.remove('active-mode');
+    const indicator = document.getElementById('modeIndicator');
+    indicator.className = 'mode-banner admin';
+    indicator.textContent = '🔓 Modo Administrador Activo';
+    renderCalendar(document.getElementById('searchInput').value);
+    if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
+  } else {
+    document.getElementById('adminErrorMsg').textContent = '❌ Clave incorrecta. Intenta nuevamente.';
+  }
 }
 
 function updateClock(){
@@ -978,8 +978,16 @@ function renderCalendar(filter=''){
       eventsHTML = '<div class="no-events">Sin compromisos</div>';
     } else {
       eventsHTML = dayEvents.map(ev=>`
-        <div class="event-card priority-${ev.priority} ${ev.completed?'completed-card':''}" onclick="toggleComplete(${ev.id})" title="Haz clic para marcar como completado/pendiente">
-          <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+        <div class="event-card priority-${ev.priority} ${ev.completed?'completed-card':''}" onclick="toggleComplete(${ev.id})" title="Clic para marcar como completado/pendiente">
+          <div class="event-top-row">
+            <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+            ${isAdmin ? `
+              <div class="admin-card-actions" onclick="event.stopPropagation()">
+                <button class="icon-action-btn edit-btn" onclick="openEditEventModal(${ev.id})" title="Modificar evento">✏️</button>
+                <button class="icon-action-btn del-btn" onclick="deleteEvent(${ev.id})" title="Eliminar evento">🗑️</button>
+              </div>
+            ` : ''}
+          </div>
           <div class="event-info-row">
             <span class="event-organizer">👤 ${ev.category}</span>
             ${ev.time?`<span class="event-time">🕐 ${ev.time}</span>`:''}
@@ -1011,6 +1019,105 @@ function toggleComplete(id){
   }
 }
 
+function deleteEvent(id){
+  if(!isAdmin){
+    promptAdminMode();
+    return;
+  }
+  const ev = events.find(e=>e.id===id);
+  if(ev && confirm(`¿Eliminar el compromiso "${ev.title}"?`)){
+    events = events.filter(e=>e.id!==id);
+    saveToStorage();
+    renderCalendar(document.getElementById('searchInput').value);
+    if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
+  }
+}
+
+function openNewEventModal(prefillTitle=''){
+  if(!isAdmin){
+    promptAdminMode();
+    return;
+  }
+  document.getElementById('eventModalTitle').textContent = '➕ Nuevo Evento';
+  document.getElementById('editingEventId').value = '';
+  document.getElementById('eventTitle').value = prefillTitle;
+  document.getElementById('eventDate').value = todayStr;
+  document.getElementById('eventTime').value = '';
+  document.getElementById('eventCategory').value = '';
+  document.getElementById('eventSummary').value = '';
+  setPriorityUI('medium');
+  openModal('eventFormModal');
+}
+
+function openEditEventModal(id){
+  if(!isAdmin){
+    promptAdminMode();
+    return;
+  }
+  const ev = events.find(e=>e.id===id);
+  if(!ev) return;
+  document.getElementById('eventModalTitle').textContent = '✏️ Modificar Evento';
+  document.getElementById('editingEventId').value = ev.id;
+  document.getElementById('eventTitle').value = ev.title;
+  document.getElementById('eventDate').value = ev.date;
+  document.getElementById('eventTime').value = ev.time || '';
+  document.getElementById('eventCategory').value = ev.category || '';
+  document.getElementById('eventSummary').value = ev.summary || '';
+  setPriorityUI(ev.priority || 'medium');
+  openModal('eventFormModal');
+}
+
+function setPriorityUI(p){
+  currentPriority = p;
+  document.querySelectorAll('.priority-option').forEach(o=>{
+    o.classList.remove('selected');
+    if(o.dataset.prio === p) o.classList.add('selected');
+  });
+}
+
+function selectPriority(p,el){
+  setPriorityUI(p);
+}
+
+function saveEvent(e){
+  e.preventDefault();
+  if(!isAdmin){
+    promptAdminMode();
+    return;
+  }
+  const editId = document.getElementById('editingEventId').value;
+  const title = document.getElementById('eventTitle').value;
+  const date = document.getElementById('eventDate').value;
+  const time = document.getElementById('eventTime').value;
+  const category = document.getElementById('eventCategory').value || 'UTP';
+  const summary = document.getElementById('eventSummary').value;
+
+  if(editId){
+    const idx = events.findIndex(ev=>String(ev.id) === String(editId));
+    if(idx !== -1){
+      events[idx] = {
+        ...events[idx],
+        title, date, time, category,
+        priority: currentPriority,
+        summary
+      };
+    }
+  } else {
+    events.push({
+      id: Date.now(),
+      title, date, time, category,
+      priority: currentPriority,
+      summary,
+      completed: false
+    });
+  }
+
+  saveToStorage();
+  closeModal('eventFormModal');
+  renderCalendar(document.getElementById('searchInput').value);
+  if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
+}
+
 function switchView(viewName, btnElement){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   if(btnElement) btnElement.classList.add('active');
@@ -1035,7 +1142,15 @@ function renderAllEvents(){
   const sorted = [...events].sort((a,b)=>a.date.localeCompare(b.date));
   container.innerHTML = sorted.map(ev=>`
     <div class="event-card priority-${ev.priority}" onclick="toggleComplete(${ev.id});renderAllEvents()">
-      <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+      <div class="event-top-row">
+        <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+        ${isAdmin ? `
+          <div class="admin-card-actions" onclick="event.stopPropagation()">
+            <button class="icon-action-btn edit-btn" onclick="openEditEventModal(${ev.id})" title="Modificar">✏️</button>
+            <button class="icon-action-btn del-btn" onclick="deleteEvent(${ev.id})" title="Eliminar">🗑️</button>
+          </div>
+        ` : ''}
+      </div>
       <div class="event-info-row">
         <span class="event-organizer">👤 ${ev.category}</span>
         <span class="event-time">📅 ${ev.date} ${ev.time ? '• ' + ev.time : ''}</span>
@@ -1071,6 +1186,10 @@ function renderStats(){
 }
 
 function saveBitacora(){
+  if(!isAdmin){
+    promptAdminMode();
+    return;
+  }
   localStorage.setItem('agendaCondellBitacora', document.getElementById('bitacoraText').value);
   const msg = document.getElementById('bitacoraSavedMsg');
   msg.textContent = '✓ Bitácora guardada correctamente.';
@@ -1097,38 +1216,6 @@ function exportBackup(){
   document.body.appendChild(a);
   a.click();
   a.remove();
-}
-
-function openNewEventModal(prefillTitle=''){
-  document.getElementById('eventTitle').value = prefillTitle;
-  document.getElementById('eventDate').value = todayStr;
-  openModal('newEventModal');
-}
-
-function selectPriority(p,el){
-  currentPriority = p;
-  document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
-  el.classList.add('selected');
-}
-
-function saveEvent(e){
-  e.preventDefault();
-  const newEvent = {
-    id: Date.now(),
-    title: document.getElementById('eventTitle').value,
-    date: document.getElementById('eventDate').value,
-    time: document.getElementById('eventTime').value,
-    category: document.getElementById('eventCategory').value || 'UTP',
-    priority: currentPriority,
-    completed: false,
-  };
-  events.push(newEvent);
-  saveToStorage();
-  closeModal('newEventModal');
-  renderCalendar(document.getElementById('searchInput').value);
-  e.target.reset();
-  document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
-  document.querySelector('.priority-option.medium').classList.add('selected');
 }
 
 function openModal(id){document.getElementById(id).classList.add('active')}
