@@ -8,10 +8,10 @@
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
-  --primary:#4A90E2;
-  --primary-dark:#357ABD;
-  --secondary:#7B68EE;
-  --bg:#F0F4F8;
+  --primary:#2563EB;
+  --primary-dark:#1D4ED8;
+  --secondary:#6366F1;
+  --bg:#0A1628;
   --card:#FFFFFF;
   --text:#1E293B;
   --text-light:#64748B;
@@ -22,44 +22,57 @@
   --urgent-bg:#FEE2E2;
   --medium-bg:#FEF3C7;
   --low-bg:#D1FAE5;
-  --shadow:0 4px 6px -1px rgba(0,0,0,0.1);
-  --shadow-lg:0 10px 25px -5px rgba(0,0,0,0.15);
+  --shadow:0 4px 12px rgba(0,0,0,0.25);
+  --shadow-lg:0 12px 28px rgba(0,0,0,0.4);
   --radius:12px;
 }
 
 body{
   font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-  background:var(--bg);
+  background:radial-gradient(circle at top,#112240 0%,#0A1628 100%);
   color:var(--text);
   min-height:100vh;
   overflow-x:hidden;
   font-size:14px;
+  display:flex;
+  flex-direction:column;
 }
 
 /* ===== HEADER ===== */
 .header{
-  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
-  padding:1.1rem 2rem;
+  background:linear-gradient(135deg,#071120 0%,#132746 100%);
+  padding:0.9rem 1.75rem;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  box-shadow:var(--shadow-lg);
+  box-shadow:0 4px 20px rgba(0,0,0,0.45);
+  border-bottom:2px solid #D4AF37;
   position:relative;
   z-index:10;
 }
 
 .header-left{display:flex;align-items:center;gap:1rem}
-.logo-icon{
-  width:44px;height:44px;
-  background:rgba(255,255,255,0.2);
-  border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.4rem;
-  backdrop-filter:blur(10px);
-  border:2px solid rgba(255,255,255,0.6);
+
+.school-logo{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#fff;
+  padding:2px;
+  box-shadow:0 0 12px rgba(212,175,55,0.5);
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
 }
-.header-title h1{color:#fff;font-size:1.3rem;font-weight:700}
-.header-title p{color:rgba(255,255,255,0.9);font-size:0.85rem}
+.school-logo svg{
+  width:100%;
+  height:100%;
+}
+
+.header-title h1{color:#fff;font-size:1.35rem;font-weight:700;letter-spacing:0.3px}
+.header-title p{color:#FDE047;font-size:0.85rem;font-weight:600}
 
 .header-right{display:flex;gap:0.75rem}
 
@@ -70,7 +83,7 @@ body{
   cursor:pointer;
   font-size:0.88rem;
   font-weight:600;
-  transition:all 0.25s ease;
+  transition:all 0.2s ease;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -81,18 +94,16 @@ body{
 }
 
 .btn-header{
-  background:rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.08);
   color:#fff;
   border:2px solid #FDE047;
-  backdrop-filter:blur(10px);
 }
 .btn-header.date-btn{
-  border-color:#7DD3FC;
+  border-color:#38BDF8;
 }
 .btn-header:hover{
-  background:rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.2);
   transform:translateY(-2px);
-  box-shadow:0 4px 12px rgba(0,0,0,0.2);
 }
 
 .btn-primary{
@@ -104,7 +115,6 @@ body{
   background:var(--primary);
   color:#fff;
   transform:translateY(-2px);
-  box-shadow:0 4px 12px rgba(74,144,226,0.35);
 }
 
 .btn-secondary{
@@ -116,7 +126,6 @@ body{
   background:var(--secondary);
   color:#fff;
   transform:translateY(-2px);
-  box-shadow:0 4px 12px rgba(123,104,238,0.35);
 }
 
 .btn-urgent{
@@ -127,7 +136,6 @@ body{
 .btn-urgent:hover{
   background:var(--urgent);
   color:#fff;
-  transform:translateY(-2px);
 }
 
 .btn-medium{
@@ -138,7 +146,6 @@ body{
 .btn-medium:hover{
   background:var(--medium);
   color:#fff;
-  transform:translateY(-2px);
 }
 
 .btn-low{
@@ -149,18 +156,19 @@ body{
 .btn-low:hover{
   background:var(--low);
   color:#fff;
-  transform:translateY(-2px);
 }
 
-/* ===== LAYOUT ===== */
+/* ===== LAYOUT AMPLIO Y SIMÉTRICO (MISMA ALTURA) ===== */
 .container{
-  max-width:1440px;
-  margin:1.75rem auto;
-  padding:0 2rem;
+  width:100%;
+  max-width:1760px;
+  margin:1.25rem auto;
+  padding:0 1.5rem;
   display:grid;
-  grid-template-columns:270px 1fr;
-  gap:1.75rem;
-  align-items:start;
+  grid-template-columns:255px 1fr;
+  gap:1.25rem;
+  align-items:stretch;
+  flex:1;
 }
 
 .container.focus-active{
@@ -171,65 +179,65 @@ body{
 .sidebar{
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.4rem;
-  box-shadow:var(--shadow);
-  position:sticky;
-  top:1.5rem;
-  border:2px solid var(--border);
+  padding:1.25rem;
+  box-shadow:var(--shadow-lg);
+  border:2px solid #334155;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:1rem;
 }
 
-/* Reloj digital ajustado para no desbordar */
 .clock-card{
-  background:linear-gradient(135deg,#1E293B 0%,#334155 100%);
-  border-radius:12px;
-  padding:1.25rem 0.75rem;
+  background:linear-gradient(135deg,#091526 0%,#162B4D 100%);
+  border-radius:10px;
+  padding:1.1rem 0.6rem;
   text-align:center;
-  margin-bottom:1.4rem;
-  border:2px solid #4A90E2;
-  box-shadow:inset 0 2px 4px rgba(0,0,0,0.25);
+  border:2px solid #D4AF37;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
 .clock-time{
-  font-size:2.2rem;
+  font-size:2.1rem;
   font-weight:700;
   color:#fff;
   font-family:'Courier New',monospace;
   letter-spacing:1px;
-  text-shadow:0 0 10px rgba(74,144,226,0.5);
 }
 .clock-seconds{
-  font-size:1.1rem;
-  color:#38BDF8;
-  font-weight:600;
+  font-size:1.05rem;
+  color:#FDE047;
+  font-weight:700;
 }
 .clock-date{
-  font-size:0.8rem;
-  color:rgba(255,255,255,0.8);
-  margin-top:0.4rem;
+  font-size:0.78rem;
+  color:#CBD5E1;
+  margin-top:0.35rem;
   font-weight:500;
   text-transform:capitalize;
 }
 
-.sidebar-section{margin-bottom:1.4rem}
+.sidebar-section{
+  display:flex;
+  flex-direction:column;
+}
 .sidebar-title{
   font-size:0.72rem;
   text-transform:uppercase;
   letter-spacing:1.2px;
   color:var(--text-light);
-  margin-bottom:0.7rem;
+  margin-bottom:0.55rem;
   font-weight:700;
 }
 
-/* Botones de navegación con bordes de color */
 .nav-item{
-  display:flex;align-items:center;gap:0.7rem;
-  padding:0.65rem 0.9rem;
+  display:flex;align-items:center;gap:0.65rem;
+  padding:0.62rem 0.85rem;
   border-radius:8px;
   cursor:pointer;
   transition:all 0.2s;
   margin-bottom:0.45rem;
   color:var(--text);
-  text-decoration:none;
-  font-size:0.9rem;
+  font-size:0.88rem;
   font-weight:600;
   background:#fff;
   border:2px solid var(--border);
@@ -237,6 +245,7 @@ body{
   text-align:left;
   font-family:inherit;
 }
+.nav-item:last-child{margin-bottom:0}
 .nav-item[data-view="semanal"]{border-color:#93C5FD;}
 .nav-item[data-view="mensual"]{border-color:#C4B5FD;}
 .nav-item[data-view="intranet"]{border-color:#6EE7B7;}
@@ -244,40 +253,38 @@ body{
 .nav-item[data-view="bitacora"]{border-color:#FCA5A5;}
 
 .nav-item:hover{
-  background:var(--bg);
+  background:#F1F5F9;
   transform:translateX(3px);
 }
 .nav-item.active{
   background:var(--primary);
   color:#fff;
   border-color:var(--primary-dark);
-  box-shadow:0 3px 8px rgba(74,144,226,0.3);
 }
 
 .search-input{
   width:100%;
-  padding:0.65rem 0.9rem;
+  padding:0.65rem 0.85rem;
   border:2px solid #94A3B8;
   border-radius:8px;
   font-size:0.88rem;
   font-family:inherit;
-  transition:all 0.2s;
-  background:var(--bg);
+  background:#F8FAFC;
 }
 .search-input:focus{
   outline:none;
   border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(74,144,226,0.15);
   background:#fff;
 }
 
-/* ===== MAIN CONTENT CON LUZ DESLIZANTE MÁS LENTA (14s) ===== */
+/* ===== MAIN CONTENT CON LUZ LENTA ===== */
 .main-wrapper{
   position:relative;
   padding:4px;
   border-radius:calc(var(--radius) + 4px);
-  background:transparent;
   overflow:hidden;
+  display:flex;
+  flex-direction:column;
 }
 
 .main-wrapper::before{
@@ -290,44 +297,17 @@ body{
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 40deg,
-    rgba(239,68,68,0.85) 60deg,
-    rgba(245,158,11,0.9) 80deg,
-    rgba(16,185,129,0.9) 100deg,
-    rgba(74,144,226,0.9) 120deg,
-    rgba(123,104,238,0.9) 140deg,
-    rgba(236,72,153,0.85) 160deg,
-    transparent 180deg,
+    transparent 45deg,
+    rgba(239,68,68,0.85) 65deg,
+    rgba(245,158,11,0.9) 85deg,
+    rgba(16,185,129,0.9) 105deg,
+    rgba(56,189,248,0.95) 125deg,
+    rgba(123,104,238,0.9) 145deg,
+    transparent 175deg,
     transparent 360deg
   );
-  animation:rotateLight 14s linear infinite;
+  animation:rotateLight 16s linear infinite;
   z-index:0;
-  filter:brightness(1.15) saturate(1.3);
-}
-
-.main-wrapper::after{
-  content:'';
-  position:absolute;
-  top:-50%;
-  left:-50%;
-  width:200%;
-  height:200%;
-  background:conic-gradient(
-    from 180deg,
-    transparent 0deg,
-    transparent 40deg,
-    rgba(236,72,153,0.6) 60deg,
-    rgba(16,185,129,0.6) 80deg,
-    rgba(245,158,11,0.6) 100deg,
-    rgba(239,68,68,0.6) 120deg,
-    rgba(123,104,238,0.6) 140deg,
-    rgba(74,144,226,0.6) 160deg,
-    transparent 180deg,
-    transparent 360deg
-  );
-  animation:rotateLight 14s linear infinite reverse;
-  z-index:0;
-  filter:brightness(1.1) saturate(1.2);
 }
 
 @keyframes rotateLight{
@@ -339,29 +319,39 @@ body{
   position:relative;
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.75rem;
+  padding:1.4rem 1.6rem;
   z-index:1;
-  box-shadow:var(--shadow);
+  box-shadow:var(--shadow-lg);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+#view-semanal{
+  display:flex;
+  flex-direction:column;
+  flex:1;
 }
 
 .calendar-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:1.5rem;
-  padding-bottom:1rem;
+  margin-bottom:1.25rem;
+  padding-bottom:0.85rem;
   border-bottom:2px solid var(--border);
   flex-wrap:wrap;
   gap:1rem;
 }
 .calendar-title{font-size:1.35rem;font-weight:700;color:var(--text)}
 
-/* ===== CALENDAR GRID SIMÉTRICO Y MEJOR DISTRIBUIDO ===== */
+/* ===== CALENDAR GRID DE ALTURA COMPLETA ===== */
 .calendar-grid{
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:1rem;
   align-items:stretch;
+  flex:1;
 }
 
 .day-column{
@@ -369,23 +359,23 @@ body{
   border-radius:10px;
   padding:0.9rem;
   border:2px solid var(--border);
-  transition:all 0.25s;
+  transition:all 0.2s;
   display:flex;
   flex-direction:column;
-  min-height:460px;
+  height:100%;
 }
-.day-column:hover{border-color:#94A3B8;box-shadow:var(--shadow)}
+.day-column:hover{border-color:#94A3B8}
 .day-column.today{
   border-color:var(--primary);
   background:linear-gradient(180deg,#EBF4FF 0%,#F8FAFC 100%);
-  box-shadow:0 0 0 3px rgba(74,144,226,0.12);
+  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
 }
 
 .day-header{
   font-weight:700;
-  font-size:0.92rem;
-  margin-bottom:0.9rem;
-  padding-bottom:0.6rem;
+  font-size:0.95rem;
+  margin-bottom:0.85rem;
+  padding-bottom:0.55rem;
   border-bottom:2px solid var(--border);
   color:var(--text);
   display:flex;
@@ -397,7 +387,6 @@ body{
   border-bottom-color:var(--primary);
 }
 
-/* Distribución limpia sin estirar tarjetas vacías */
 .events-container{
   flex:1;
   display:flex;
@@ -406,13 +395,13 @@ body{
   gap:0.75rem;
 }
 
-/* ===== EVENTOS ===== */
+/* ===== EVENTOS COMPACTOS Y LIMPIOS ===== */
 .event-card{
   background:#fff;
   border-radius:8px;
-  padding:0.85rem;
+  padding:0.85rem 0.95rem;
   border-left:5px solid var(--primary);
-  box-shadow:0 2px 5px rgba(0,0,0,0.05);
+  box-shadow:0 2px 5px rgba(0,0,0,0.06);
   transition:all 0.2s;
   cursor:pointer;
   border-top:1px solid var(--border);
@@ -420,40 +409,48 @@ body{
   border-bottom:1px solid var(--border);
   display:flex;
   flex-direction:column;
-  gap:0.35rem;
+  gap:0.4rem;
 }
 
 .event-card:hover{
   transform:translateY(-2px);
-  box-shadow:var(--shadow-lg);
+  box-shadow:0 6px 14px rgba(0,0,0,0.12);
 }
 
 .event-card.completed-card{
-  opacity:0.78;
+  opacity:0.75;
 }
 
 .event-card.priority-high{
   border-left-color:var(--urgent);
-  background:linear-gradient(135deg,#fff 40%,var(--urgent-bg) 100%);
+  background:linear-gradient(135deg,#fff 45%,var(--urgent-bg) 100%);
 }
 .event-card.priority-medium{
   border-left-color:var(--medium);
-  background:linear-gradient(135deg,#fff 40%,var(--medium-bg) 100%);
+  background:linear-gradient(135deg,#fff 45%,var(--medium-bg) 100%);
 }
 .event-card.priority-low{
   border-left-color:var(--low);
-  background:linear-gradient(135deg,#fff 40%,var(--low-bg) 100%);
+  background:linear-gradient(135deg,#fff 45%,var(--low-bg) 100%);
 }
 
 .event-title{
   font-weight:700;
-  font-size:0.92rem;
+  font-size:0.95rem;
   color:var(--text);
   line-height:1.35;
 }
 
+.event-info-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.5rem;
+  margin-top:0.15rem;
+}
+
 .event-organizer{
-  font-size:0.8rem;
+  font-size:0.82rem;
   color:var(--text-light);
   display:flex;
   align-items:center;
@@ -462,47 +459,30 @@ body{
 }
 
 .event-time{
-  font-size:0.8rem;
+  font-size:0.82rem;
   color:var(--primary-dark);
   font-weight:700;
   font-family:'Courier New',monospace;
-}
-
-.event-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:0.4rem;
-  padding-top:0.45rem;
-  margin-top:0.2rem;
-  border-top:1px dashed rgba(0,0,0,0.1);
-}
-
-.priority-indicator{
-  font-size:0.72rem;
-  font-weight:700;
-}
-
-.event-status{
-  font-size:0.72rem;
-  color:var(--text-light);
-  font-weight:600;
+  background:rgba(37,99,235,0.08);
+  padding:0.15rem 0.45rem;
+  border-radius:4px;
 }
 
 .no-events{
   color:var(--text-light);
   text-align:center;
   margin:auto 0;
-  padding:2rem 0.5rem;
-  font-size:0.85rem;
+  padding:2.5rem 0.5rem;
+  font-size:0.88rem;
   font-style:italic;
-  border:2px dashed #E2E8F0;
+  border:2px dashed #CBD5E1;
   border-radius:8px;
 }
 
 /* Vistas secundarias */
 .secondary-view{
   display:none;
+  flex:1;
 }
 .secondary-view.active{
   display:block;
@@ -524,15 +504,15 @@ body{
 /* ===== FOCUS BUTTON ===== */
 .focus-btn{
   position:fixed;
-  bottom:1.75rem;right:1.75rem;
-  width:54px;height:54px;
+  bottom:1.5rem;right:1.5rem;
+  width:52px;height:52px;
   border-radius:50%;
-  background:linear-gradient(135deg,#667eea,#764ba2);
+  background:linear-gradient(135deg,#0F2342,#1E3A8A);
   color:#fff;
   border:3px solid #FDE047;
   cursor:pointer;
   box-shadow:var(--shadow-lg);
-  font-size:1.35rem;
+  font-size:1.3rem;
   display:flex;align-items:center;justify-content:center;
   transition:all 0.3s;
   z-index:100;
@@ -540,14 +520,13 @@ body{
 .focus-btn:hover{transform:scale(1.1) rotate(15deg)}
 
 /* ===== RESPONSIVE ===== */
-@media(max-width:1100px){
+@media(max-width:1150px){
   .container{grid-template-columns:1fr}
-  .sidebar{position:static}
   .calendar-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:700px){
   .calendar-grid{grid-template-columns:1fr}
-  .header{flex-direction:column;gap:1rem;text-align:center}
+  .header{flex-direction:column;gap:0.8rem;text-align:center}
   .container{padding:0 1rem}
 }
 
@@ -556,7 +535,7 @@ body{
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(15,23,42,0.55);
+  background:rgba(10,22,40,0.65);
   backdrop-filter:blur(4px);
   z-index:1000;
   align-items:center;
@@ -592,7 +571,6 @@ body{
   width:32px;height:32px;
   border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  transition:all 0.2s;
 }
 .modal-close:hover{
   background:var(--urgent-bg);
@@ -608,16 +586,15 @@ body{
   margin-bottom:0.35rem;
   color:var(--text);
 }
-.form-input,.form-select,.form-textarea{
+.form-input,.form-textarea{
   width:100%;
   padding:0.6rem 0.85rem;
   border:2px solid var(--border);
   border-radius:8px;
   font-size:0.88rem;
   font-family:inherit;
-  background:#fff;
 }
-.form-input:focus,.form-select:focus,.form-textarea:focus{
+.form-input:focus,.form-textarea:focus{
   outline:none;
   border-color:var(--primary);
 }
@@ -657,9 +634,9 @@ body{
 .today-badge{
   background:var(--primary);
   color:#fff;
-  padding:0.15rem 0.45rem;
+  padding:0.15rem 0.5rem;
   border-radius:4px;
-  font-size:0.68rem;
+  font-size:0.7rem;
   font-weight:700;
 }
 </style>
@@ -668,7 +645,35 @@ body{
 
 <header class="header">
   <div class="header-left">
-    <div class="logo-icon">📅</div>
+    <!-- Escudo oficial Escuela Básica Comandante Carlos Condell -->
+    <div class="school-logo" title="Escuela Básica Comandante Carlos Condell">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="96" fill="#000B49" stroke="#EAB308" stroke-width="8"/>
+        <defs>
+          <path id="topArc" d="M 28,100 A 72,72 0 1,1 172,100" />
+          <path id="bottomArc" d="M 22,105 A 78,78 0 0,0 178,105" />
+        </defs>
+        <text fill="#FACC15" font-size="16.5" font-weight="800" font-family="Arial, sans-serif" letter-spacing="0.8">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">ESCUELA BÁSICA SAN BDO.</textPath>
+        </text>
+        <text fill="#FACC15" font-size="15.5" font-weight="800" font-family="Arial, sans-serif" letter-spacing="0.5">
+          <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">COMANDANTE CARLOS CONDELL</textPath>
+        </text>
+        <!-- Ancla dorada -->
+        <circle cx="100" cy="54" r="11" fill="none" stroke="#FACC15" stroke-width="6"/>
+        <rect x="96" y="65" width="8" height="75" fill="#FACC15"/>
+        <rect x="68" y="76" width="64" height="7" rx="3" fill="#FACC15"/>
+        <circle cx="66" cy="79.5" r="7" fill="#000B49" stroke="#FACC15" stroke-width="4"/>
+        <circle cx="134" cy="79.5" r="7" fill="#000B49" stroke="#FACC15" stroke-width="4"/>
+        <path d="M 46,112 C 55,148 145,148 154,112 L 143,115 C 134,136 66,136 57,115 Z" fill="#FACC15"/>
+        <polygon points="100,152 90,138 110,138" fill="#FACC15"/>
+        <polygon points="44,104 38,122 55,115" fill="#FACC15"/>
+        <polygon points="156,104 162,122 145,115" fill="#FACC15"/>
+        <!-- Pluma blanca -->
+        <path d="M 56,144 Q 95,95 144,58 Q 148,78 118,108 Q 92,130 56,144 Z" fill="#FFFFFF" stroke="#000B49" stroke-width="1.5"/>
+        <line x1="52" y1="148" x2="132" y2="70" stroke="#000B49" stroke-width="2"/>
+      </svg>
+    </div>
     <div class="header-title">
       <h1>Agenda Carlos Condell</h1>
       <p>San Bernardo • RBD 25078</p>
@@ -812,7 +817,7 @@ body{
         <input type="text" class="form-input" id="eventCategory" placeholder="Ej: Dirección, UTP, Profesores...">
       </div>
       <div class="form-group">
-        <label class="form-label">Prioridad *</label>
+        <label class="form-label">Color de prioridad *</label>
         <div class="priority-selector">
           <div class="priority-option high" onclick="selectPriority('high',this)">🔴 Urgente</div>
           <div class="priority-option medium selected" onclick="selectPriority('medium',this)">🟡 Intermedio</div>
@@ -875,7 +880,7 @@ const defaultEvents = [
 let events = JSON.parse(localStorage.getItem('agendaCondellEvents')) || defaultEvents;
 let currentPriority = 'medium';
 const todayStr = '2026-12-03';
-let currentMonday = new Date(2026, 10, 30); // Lunes 30 Nov 2026
+let currentMonday = new Date(2026, 10, 30);
 
 function saveToStorage(){
   localStorage.setItem('agendaCondellEvents', JSON.stringify(events));
@@ -948,13 +953,11 @@ function renderCalendar(filter=''){
       eventsHTML = '<div class="no-events">Sin compromisos</div>';
     } else {
       eventsHTML = dayEvents.map(ev=>`
-        <div class="event-card priority-${ev.priority} ${ev.completed?'completed-card':''}" onclick="toggleComplete(${ev.id})" title="Haz clic para cambiar estado">
+        <div class="event-card priority-${ev.priority} ${ev.completed?'completed-card':''}" onclick="toggleComplete(${ev.id})" title="Haz clic para marcar como completado/pendiente">
           <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
-          <div class="event-organizer">👤 ${ev.category}</div>
-          ${ev.time?`<div class="event-time">🕐 ${ev.time} hrs</div>`:''}
-          <div class="event-meta">
-            <span class="priority-indicator">${getPriorityLabel(ev.priority)}</span>
-            <span class="event-status">${ev.completed?'✓ Listo':'⏳ Pendiente'}</span>
+          <div class="event-info-row">
+            <span class="event-organizer">👤 ${ev.category}</span>
+            ${ev.time?`<span class="event-time">🕐 ${ev.time}</span>`:''}
           </div>
         </div>
       `).join('');
@@ -974,10 +977,6 @@ function renderCalendar(filter=''){
   }).join('');
 }
 
-function getPriorityLabel(p){
-  return {high:'🔴 Urgente',medium:'🟡 Medio',low:'🟢 Baja'}[p];
-}
-
 function toggleComplete(id){
   const ev = events.find(e=>e.id===id);
   if(ev){
@@ -991,7 +990,7 @@ function switchView(viewName, btnElement){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   if(btnElement) btnElement.classList.add('active');
 
-  document.getElementById('view-semanal').style.display = viewName==='semanal' ? 'block' : 'none';
+  document.getElementById('view-semanal').style.display = viewName==='semanal' ? 'flex' : 'none';
   document.querySelectorAll('.secondary-view').forEach(v=>v.classList.remove('active'));
 
   if(viewName !== 'semanal'){
@@ -1011,12 +1010,10 @@ function renderAllEvents(){
   const sorted = [...events].sort((a,b)=>a.date.localeCompare(b.date));
   container.innerHTML = sorted.map(ev=>`
     <div class="event-card priority-${ev.priority}" onclick="toggleComplete(${ev.id});renderAllEvents()">
-      <div class="event-time">📅 ${ev.date} ${ev.time ? '• ' + ev.time + ' hrs' : ''}</div>
       <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
-      <div class="event-organizer">👤 ${ev.category}</div>
-      <div class="event-meta">
-        <span class="priority-indicator">${getPriorityLabel(ev.priority)}</span>
-        <span class="event-status">${ev.completed?'✓ Completado':'⏳ Pendiente'}</span>
+      <div class="event-info-row">
+        <span class="event-organizer">👤 ${ev.category}</span>
+        <span class="event-time">📅 ${ev.date} ${ev.time ? '• ' + ev.time : ''}</span>
       </div>
     </div>
   `).join('');
@@ -1121,7 +1118,7 @@ function toggleFocus(){
   const sidebar = document.getElementById('sidebarPanel');
   const headerRight = document.querySelector('.header-right');
   const isFocus = container.classList.toggle('focus-active');
-  sidebar.style.display = isFocus ? 'none' : 'block';
+  sidebar.style.display = isFocus ? 'none' : 'flex';
   headerRight.style.display = isFocus ? 'none' : 'flex';
 }
 
