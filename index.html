@@ -62,7 +62,7 @@ body{
 
 .header-right{display:flex;gap:0.75rem}
 
-/* ===== BOTONES CON BORDES ===== */
+/* ===== BOTONES CON BORDES DE COLOR ===== */
 .btn{
   padding:0.55rem 1.2rem;
   border-radius:8px;
@@ -75,77 +75,86 @@ body{
   gap:0.5rem;
   text-decoration:none;
   font-family:inherit;
-  border:2px solid transparent;
+  border:2px solid;
 }
 
-.btn-bordered{
+/* Botón header - borde blanco */
+.btn-header{
   background:transparent;
   color:#fff;
-  border:2px solid rgba(255,255,255,0.6);
+  border:2px solid rgba(255,255,255,0.7);
   backdrop-filter:blur(10px);
 }
-.btn-bordered:hover{
+.btn-header:hover{
   background:rgba(255,255,255,0.2);
   border-color:#fff;
   transform:translateY(-2px);
   box-shadow:0 4px 12px rgba(0,0,0,0.2);
 }
 
-.btn-bordered-light{
+/* Botón primario - borde azul */
+.btn-primary{
   background:#fff;
   color:var(--primary);
   border:2px solid var(--primary);
 }
-.btn-bordered-light:hover{
+.btn-primary:hover{
   background:var(--primary);
   color:#fff;
   transform:translateY(-2px);
   box-shadow:0 4px 12px rgba(74,144,226,0.4);
 }
 
-.btn-bordered-secondary{
+/* Botón secundario - borde púrpura */
+.btn-secondary{
   background:#fff;
   color:var(--secondary);
   border:2px solid var(--secondary);
 }
-.btn-bordered-secondary:hover{
+.btn-secondary:hover{
   background:var(--secondary);
   color:#fff;
   transform:translateY(-2px);
   box-shadow:0 4px 12px rgba(123,104,238,0.4);
 }
 
-.btn-bordered-urgent{
+/* Botón urgente - borde rojo */
+.btn-urgent{
   background:#fff;
   color:var(--urgent);
   border:2px solid var(--urgent);
 }
-.btn-bordered-urgent:hover{
+.btn-urgent:hover{
   background:var(--urgent);
   color:#fff;
   transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(239,68,68,0.4);
 }
 
-.btn-bordered-medium{
+/* Botón medio - borde amarillo */
+.btn-medium{
   background:#fff;
   color:var(--medium);
   border:2px solid var(--medium);
 }
-.btn-bordered-medium:hover{
+.btn-medium:hover{
   background:var(--medium);
   color:#fff;
   transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(245,158,11,0.4);
 }
 
-.btn-bordered-low{
+/* Botón bajo - borde verde */
+.btn-low{
   background:#fff;
   color:var(--low);
   border:2px solid var(--low);
 }
-.btn-bordered-low:hover{
+.btn-low:hover{
   background:var(--low);
   color:#fff;
   transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(16,185,129,0.4);
 }
 
 /* ===== LAYOUT ===== */
@@ -251,7 +260,7 @@ body{
   background:#fff;
 }
 
-/* ===== MAIN CONTENT CON LUZ DESLIZANTE INTENSA ===== */
+/* ===== MAIN CONTENT CON LUZ DESLIZANTE ===== */
 .main-wrapper{
   position:relative;
   padding:4px;
@@ -334,19 +343,23 @@ body{
 }
 .calendar-title{font-size:1.4rem;font-weight:700;color:var(--text)}
 
+/* ===== CALENDAR GRID SIMÉTRICO ===== */
 .calendar-grid{
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:1rem;
+  align-items:stretch;
 }
 
 .day-column{
   background:var(--bg);
   border-radius:10px;
   padding:1rem;
-  min-height:380px;
   border:2px solid var(--border);
   transition:all 0.25s;
+  display:flex;
+  flex-direction:column;
+  min-height:450px;
 }
 .day-column:hover{border-color:var(--primary);box-shadow:var(--shadow)}
 .day-column.today{
@@ -362,10 +375,18 @@ body{
   padding-bottom:0.6rem;
   border-bottom:2px solid var(--border);
   color:var(--text);
+  flex-shrink:0;
 }
 .day-header.today{
   color:var(--primary);
   border-bottom-color:var(--primary);
+}
+
+.events-container{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:0.75rem;
 }
 
 /* ===== EVENTOS ===== */
@@ -373,15 +394,14 @@ body{
   background:#fff;
   border-radius:8px;
   padding:0.85rem;
-  margin-bottom:0.75rem;
   border-left:5px solid var(--primary);
   box-shadow:0 2px 4px rgba(0,0,0,0.06);
   transition:all 0.25s;
   cursor:pointer;
-  position:relative;
   border-top:2px solid var(--border);
   border-right:2px solid var(--border);
   border-bottom:2px solid var(--border);
+  flex:1;
 }
 
 .event-card:hover{
@@ -434,16 +454,7 @@ body{
   justify-content:space-between;
   gap:0.5rem;
   flex-wrap:wrap;
-}
-
-.event-tag{
-  display:inline-block;
-  padding:0.2rem 0.6rem;
-  border-radius:4px;
-  font-size:0.7rem;
-  font-weight:600;
-  background:var(--primary);
-  color:#fff;
+  margin-top:auto;
 }
 
 .priority-indicator{
@@ -467,37 +478,11 @@ body{
 .no-events{
   color:var(--text-light);
   text-align:center;
-  margin-top:2rem;
+  margin-top:auto;
+  padding:2rem 0;
   font-size:0.85rem;
   font-style:italic;
 }
-
-/* ===== LEGENDA ===== */
-.priority-legend{
-  display:flex;
-  gap:1rem;
-  margin-bottom:1.5rem;
-  flex-wrap:wrap;
-  padding:1rem;
-  background:var(--bg);
-  border-radius:10px;
-  border:2px solid var(--border);
-}
-.legend-item{
-  display:flex;
-  align-items:center;
-  gap:0.5rem;
-  font-size:0.82rem;
-  font-weight:500;
-}
-.legend-dot{
-  width:12px;height:12px;
-  border-radius:50%;
-  border:2px solid;
-}
-.legend-dot.high{background:var(--urgent);border-color:#DC2626}
-.legend-dot.medium{background:var(--medium);border-color:#D97706}
-.legend-dot.low{background:var(--low);border-color:#059669}
 
 /* ===== FOCUS BUTTON ===== */
 .focus-btn{
@@ -664,15 +649,14 @@ body{
     </div>
   </div>
   <div class="header-right">
-    <button class="btn btn-bordered" onclick="openModal('gestionModal')">📁 Gestión ▾</button>
-    <button class="btn btn-bordered" id="dateDisplay">📅 Miércoles, 3 Dic 2026</button>
+    <button class="btn btn-header" onclick="openModal('gestionModal')">📁 Gestión ▾</button>
+    <button class="btn btn-header" id="dateDisplay">📅 Miércoles, 3 Dic 2026</button>
   </div>
 </header>
 
 <div class="container">
   
   <aside class="sidebar">
-    <!-- RELOJ DIGITAL -->
     <div class="clock-card">
       <div class="clock-time" id="clockTime">00:00<span class="clock-seconds">:00</span></div>
       <div class="clock-date" id="clockDate">Miércoles, 3 de diciembre de 2026</div>
@@ -689,10 +673,10 @@ body{
 
     <div class="sidebar-section">
       <div class="sidebar-title">Acciones Rápidas</div>
-      <button class="btn btn-bordered-light" style="width:100%;margin-bottom:0.5rem" onclick="openModal('newEventModal')">
+      <button class="btn btn-primary" style="width:100%;margin-bottom:0.5rem" onclick="openModal('newEventModal')">
         ➕ Nuevo Evento
       </button>
-      <button class="btn btn-bordered-secondary" style="width:100%">
+      <button class="btn btn-secondary" style="width:100%">
         ✨ Asistente AIA
       </button>
     </div>
@@ -709,24 +693,9 @@ body{
       <div class="calendar-header">
         <h2 class="calendar-title">Semana del 30 Nov - 4 Dic 2026</h2>
         <div style="display:flex;gap:0.5rem">
-          <button class="btn btn-bordered-secondary">◀ Ant</button>
-          <button class="btn btn-bordered-light">Hoy</button>
-          <button class="btn btn-bordered-secondary">Sig ▶</button>
-        </div>
-      </div>
-
-      <div class="priority-legend">
-        <div class="legend-item">
-          <div class="legend-dot high"></div>
-          <span>🔴 Urgente</span>
-        </div>
-        <div class="legend-item">
-          <div class="legend-dot medium"></div>
-          <span>🟡 Intermedio</span>
-        </div>
-        <div class="legend-item">
-          <div class="legend-dot low"></div>
-          <span>🟢 Sin urgencia</span>
+          <button class="btn btn-secondary">◀ Ant</button>
+          <button class="btn btn-primary">Hoy</button>
+          <button class="btn btn-secondary">Sig ▶</button>
         </div>
       </div>
 
@@ -738,7 +707,6 @@ body{
 
 <button class="focus-btn" onclick="toggleFocus()" title="Modo Enfoque">🎯</button>
 
-<!-- MODAL NUEVO EVENTO -->
 <div class="modal-overlay" id="newEventModal">
   <div class="modal">
     <div class="modal-header">
@@ -775,14 +743,13 @@ body{
         <textarea class="form-textarea" id="eventSummary"></textarea>
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn btn-bordered-secondary" onclick="closeModal('newEventModal')">Cancelar</button>
-        <button type="submit" class="btn btn-bordered-light">💾 Guardar</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('newEventModal')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">💾 Guardar</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- MODAL GESTIÓN -->
 <div class="modal-overlay" id="gestionModal">
   <div class="modal">
     <div class="modal-header">
@@ -790,10 +757,10 @@ body{
       <button class="modal-close" onclick="closeModal('gestionModal')">✕</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <button class="btn btn-bordered-light" style="width:100%">🏫 Intranet Docente</button>
-      <button class="btn btn-bordered-secondary" style="width:100%">📊 Panel Técnico</button>
-      <button class="btn btn-bordered-medium" style="width:100%">📋 Bitácora General</button>
-      <button class="btn btn-bordered-low" style="width:100%">💾 Guardar Respaldo</button>
+      <button class="btn btn-primary" style="width:100%">🏫 Intranet Docente</button>
+      <button class="btn btn-secondary" style="width:100%">📊 Panel Técnico</button>
+      <button class="btn btn-medium" style="width:100%">📋 Bitácora General</button>
+      <button class="btn btn-low" style="width:100%">💾 Guardar Respaldo</button>
     </div>
   </div>
 </div>
@@ -812,7 +779,6 @@ const events = [
 let currentPriority = 'medium';
 const today = '2026-12-03';
 
-// ===== RELOJ EN VIVO =====
 function updateClock(){
   const now = new Date();
   const hours = String(now.getHours()).padStart(2,'0');
@@ -830,7 +796,6 @@ function updateClock(){
 setInterval(updateClock,1000);
 updateClock();
 
-// ===== RENDER CALENDARIO =====
 function renderCalendar(filter=''){
   const grid = document.getElementById('calendarGrid');
   const days = [
@@ -868,7 +833,9 @@ function renderCalendar(filter=''){
           ${day.name}
           ${isToday?'<span class="today-badge">HOY</span>':''}
         </div>
-        ${eventsHTML}
+        <div class="events-container">
+          ${eventsHTML}
+        </div>
       </div>
     `;
   }).join('');
