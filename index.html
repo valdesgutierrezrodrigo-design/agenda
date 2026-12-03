@@ -55,6 +55,7 @@ body{
   display:flex;align-items:center;justify-content:center;
   font-size:1.4rem;
   backdrop-filter:blur(10px);
+  border:2px solid rgba(255,255,255,0.4);
 }
 .header-title h1{color:#fff;font-size:1.3rem;font-weight:600}
 .header-title p{color:rgba(255,255,255,0.85);font-size:0.8rem}
@@ -74,9 +75,9 @@ body{
   gap:0.5rem;
   text-decoration:none;
   font-family:inherit;
+  border:2px solid transparent;
 }
 
-/* Botón bordeado primario */
 .btn-bordered{
   background:transparent;
   color:#fff;
@@ -90,7 +91,6 @@ body{
   box-shadow:0 4px 12px rgba(0,0,0,0.2);
 }
 
-/* Botón bordeado claro */
 .btn-bordered-light{
   background:#fff;
   color:var(--primary);
@@ -103,7 +103,6 @@ body{
   box-shadow:0 4px 12px rgba(74,144,226,0.4);
 }
 
-/* Botón bordeado secundario */
 .btn-bordered-secondary{
   background:#fff;
   color:var(--secondary);
@@ -116,7 +115,6 @@ body{
   box-shadow:0 4px 12px rgba(123,104,238,0.4);
 }
 
-/* Botón bordeado urgente */
 .btn-bordered-urgent{
   background:#fff;
   color:var(--urgent);
@@ -128,7 +126,6 @@ body{
   transform:translateY(-2px);
 }
 
-/* Botón bordeado medio */
 .btn-bordered-medium{
   background:#fff;
   color:var(--medium);
@@ -140,7 +137,6 @@ body{
   transform:translateY(-2px);
 }
 
-/* Botón bordeado bajo */
 .btn-bordered-low{
   background:#fff;
   color:var(--low);
@@ -171,25 +167,38 @@ body{
   box-shadow:var(--shadow);
   position:sticky;
   top:1.5rem;
+  border:2px solid var(--border);
 }
 
-.stats-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0.75rem;
-  margin-bottom:1.5rem;
-}
-.stat-card{
-  background:var(--bg);
-  padding:1rem;
-  border-radius:10px;
+/* Reloj digital */
+.clock-card{
+  background:linear-gradient(135deg,#1E293B 0%,#334155 100%);
+  border-radius:12px;
+  padding:1.5rem;
   text-align:center;
-  border:2px solid var(--border);
-  transition:all 0.25s;
+  margin-bottom:1.5rem;
+  border:2px solid #475569;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.2);
 }
-.stat-card:hover{border-color:var(--primary);transform:translateY(-2px)}
-.stat-number{font-size:1.6rem;font-weight:700;color:var(--primary)}
-.stat-label{font-size:0.72rem;color:var(--text-light);margin-top:0.2rem;font-weight:500}
+.clock-time{
+  font-size:2.8rem;
+  font-weight:700;
+  color:#fff;
+  font-family:'Courier New',monospace;
+  letter-spacing:2px;
+  text-shadow:0 0 10px rgba(74,144,226,0.5);
+}
+.clock-seconds{
+  font-size:1.2rem;
+  color:var(--primary);
+  font-weight:600;
+}
+.clock-date{
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.7);
+  margin-top:0.5rem;
+  font-weight:500;
+}
 
 .sidebar-section{margin-bottom:1.5rem}
 .sidebar-title{
@@ -214,7 +223,10 @@ body{
   font-weight:500;
   border:2px solid transparent;
 }
-.nav-item:hover{background:var(--bg);border-color:var(--border)}
+.nav-item:hover{
+  background:var(--bg);
+  border-color:var(--border);
+}
 .nav-item.active{
   background:var(--primary);
   color:#fff;
@@ -239,16 +251,15 @@ body{
   background:#fff;
 }
 
-/* ===== MAIN CONTENT CON LUZ DESLIZANTE ===== */
+/* ===== MAIN CONTENT CON LUZ DESLIZANTE INTENSA ===== */
 .main-wrapper{
   position:relative;
-  padding:3px;
-  border-radius:calc(var(--radius) + 3px);
+  padding:4px;
+  border-radius:calc(var(--radius) + 4px);
   background:transparent;
   overflow:hidden;
 }
 
-/* Efecto de luz deslizante */
 .main-wrapper::before{
   content:'';
   position:absolute;
@@ -259,15 +270,44 @@ body{
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 60deg,
-    rgba(102,126,234,0.6) 80deg,
-    rgba(118,75,162,0.9) 90deg,
-    rgba(102,126,234,0.6) 100deg,
-    transparent 120deg,
+    transparent 40deg,
+    rgba(239,68,68,0.9) 60deg,
+    rgba(245,158,11,0.95) 80deg,
+    rgba(16,185,129,0.95) 100deg,
+    rgba(74,144,226,0.95) 120deg,
+    rgba(123,104,238,0.95) 140deg,
+    rgba(236,72,153,0.9) 160deg,
+    transparent 180deg,
     transparent 360deg
   );
-  animation:rotateLight 4s linear infinite;
+  animation:rotateLight 3s linear infinite;
   z-index:0;
+  filter:brightness(1.3) saturate(1.5);
+}
+
+.main-wrapper::after{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    transparent 40deg,
+    rgba(236,72,153,0.7) 60deg,
+    rgba(16,185,129,0.7) 80deg,
+    rgba(245,158,11,0.7) 100deg,
+    rgba(239,68,68,0.7) 120deg,
+    rgba(123,104,238,0.7) 140deg,
+    rgba(74,144,226,0.7) 160deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  animation:rotateLight 3s linear infinite reverse;
+  z-index:0;
+  filter:brightness(1.2) saturate(1.4);
 }
 
 @keyframes rotateLight{
@@ -328,7 +368,7 @@ body{
   border-bottom-color:var(--primary);
 }
 
-/* ===== EVENTOS CON PRIORIDAD ===== */
+/* ===== EVENTOS ===== */
 .event-card{
   background:#fff;
   border-radius:8px;
@@ -349,54 +389,43 @@ body{
   box-shadow:var(--shadow-lg);
 }
 
-/* Prioridad ALTA - Rojo */
 .event-card.priority-high{
   border-left-color:var(--urgent);
   background:linear-gradient(135deg,#fff 0%,var(--urgent-bg) 100%);
 }
-.event-card.priority-high .event-tag{
-  background:var(--urgent);
-  color:#fff;
-}
-.event-card.priority-high .priority-indicator{
-  background:var(--urgent);
-  color:#fff;
-}
-
-/* Prioridad MEDIA - Amarillo */
 .event-card.priority-medium{
   border-left-color:var(--medium);
   background:linear-gradient(135deg,#fff 0%,var(--medium-bg) 100%);
 }
-.event-card.priority-medium .event-tag{
-  background:var(--medium);
-  color:#fff;
-}
-.event-card.priority-medium .priority-indicator{
-  background:var(--medium);
-  color:#fff;
-}
-
-/* Prioridad BAJA - Verde */
 .event-card.priority-low{
   border-left-color:var(--low);
   background:linear-gradient(135deg,#fff 0%,var(--low-bg) 100%);
 }
-.event-card.priority-low .event-tag{
-  background:var(--low);
-  color:#fff;
-}
-.event-card.priority-low .priority-indicator{
-  background:var(--low);
-  color:#fff;
-}
 
 .event-title{
-  font-weight:600;
-  font-size:0.88rem;
-  margin-bottom:0.5rem;
+  font-weight:700;
+  font-size:0.95rem;
+  margin-bottom:0.4rem;
   color:var(--text);
   line-height:1.4;
+}
+
+.event-organizer{
+  font-size:0.82rem;
+  color:var(--text-light);
+  margin-bottom:0.3rem;
+  display:flex;
+  align-items:center;
+  gap:0.3rem;
+  font-weight:500;
+}
+
+.event-time{
+  font-size:0.78rem;
+  color:var(--primary);
+  font-weight:600;
+  margin-bottom:0.5rem;
+  font-family:'Courier New',monospace;
 }
 
 .event-meta{
@@ -443,7 +472,7 @@ body{
   font-style:italic;
 }
 
-/* ===== LEGENDA DE PRIORIDADES ===== */
+/* ===== LEGENDA ===== */
 .priority-legend{
   display:flex;
   gap:1rem;
@@ -509,7 +538,6 @@ body{
 .event-card:nth-child(1){animation-delay:0.05s}
 .event-card:nth-child(2){animation-delay:0.1s}
 .event-card:nth-child(3){animation-delay:0.15s}
-.event-card:nth-child(4){animation-delay:0.2s}
 
 /* ===== MODAL ===== */
 .modal-overlay{
@@ -552,8 +580,13 @@ body{
   border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   transition:all 0.2s;
+  border:2px solid transparent;
 }
-.modal-close:hover{background:var(--bg);color:var(--text)}
+.modal-close:hover{
+  background:var(--bg);
+  color:var(--text);
+  border-color:var(--border);
+}
 
 .form-group{margin-bottom:1rem}
 .form-label{
@@ -608,7 +641,6 @@ body{
   margin-top:1.5rem;
 }
 
-/* ===== BADGE HOY ===== */
 .today-badge{
   display:inline-block;
   background:var(--primary);
@@ -623,7 +655,6 @@ body{
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="header">
   <div class="header-left">
     <div class="logo-icon">📅</div>
@@ -638,20 +669,13 @@ body{
   </div>
 </header>
 
-<!-- CONTAINER -->
 <div class="container">
   
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-number" id="pendingCount">5</div>
-        <div class="stat-label">Pendientes</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number" id="completedCount">3</div>
-        <div class="stat-label">Completados</div>
-      </div>
+    <!-- RELOJ DIGITAL -->
+    <div class="clock-card">
+      <div class="clock-time" id="clockTime">00:00<span class="clock-seconds">:00</span></div>
+      <div class="clock-date" id="clockDate">Miércoles, 3 de diciembre de 2026</div>
     </div>
 
     <div class="sidebar-section">
@@ -679,7 +703,6 @@ body{
     </div>
   </aside>
 
-  <!-- MAIN -->
   <div class="main-wrapper">
     <main class="main-content">
       
@@ -692,7 +715,6 @@ body{
         </div>
       </div>
 
-      <!-- Leyenda de prioridades -->
       <div class="priority-legend">
         <div class="legend-item">
           <div class="legend-dot high"></div>
@@ -708,16 +730,12 @@ body{
         </div>
       </div>
 
-      <!-- Calendar Grid -->
-      <div class="calendar-grid" id="calendarGrid">
-        <!-- Se llena dinámicamente -->
-      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
 
     </main>
   </div>
 </div>
 
-<!-- BOTÓN FOCUS -->
 <button class="focus-btn" onclick="toggleFocus()" title="Modo Enfoque">🎯</button>
 
 <!-- MODAL NUEVO EVENTO -->
@@ -756,10 +774,6 @@ body{
         <label class="form-label">Síntesis</label>
         <textarea class="form-textarea" id="eventSummary"></textarea>
       </div>
-      <div class="form-group">
-        <label class="form-label">Acción requerida</label>
-        <textarea class="form-textarea" id="eventAction"></textarea>
-      </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-bordered-secondary" onclick="closeModal('newEventModal')">Cancelar</button>
         <button type="submit" class="btn btn-bordered-light">💾 Guardar</button>
@@ -785,19 +799,36 @@ body{
 </div>
 
 <script>
-// ===== DATOS DE EJEMPLO =====
 const events = [
-  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',category:'Dirección',priority:'high',completed:true},
-  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',category:'Profesores',priority:'medium',completed:true},
-  {id:3,title:'Primero Lee',date:'2026-12-01',category:'SLEP',priority:'low',completed:true},
-  {id:4,title:'Aniversario del colegio',date:'2026-12-01',category:'Profesores Jefes',priority:'medium',completed:true},
-  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',category:'UTP',priority:'high',completed:false},
-  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',category:'Profesores',priority:'low',completed:false},
-  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',category:'Dirección',priority:'high',completed:false},
+  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',time:'09:00',category:'Dirección',priority:'high',completed:true},
+  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',time:'11:30',category:'Profesores',priority:'medium',completed:true},
+  {id:3,title:'Primero Lee',date:'2026-12-01',time:'10:00',category:'SLEP',priority:'low',completed:true},
+  {id:4,title:'Aniversario del colegio',date:'2026-12-01',time:'15:00',category:'Profesores Jefes',priority:'medium',completed:true},
+  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',time:'08:30',category:'UTP',priority:'high',completed:false},
+  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',time:'14:00',category:'Profesores',priority:'low',completed:false},
+  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',time:'16:30',category:'Dirección',priority:'high',completed:false},
 ];
 
 let currentPriority = 'medium';
 const today = '2026-12-03';
+
+// ===== RELOJ EN VIVO =====
+function updateClock(){
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2,'0');
+  const minutes = String(now.getMinutes()).padStart(2,'0');
+  const seconds = String(now.getSeconds()).padStart(2,'0');
+  
+  document.getElementById('clockTime').innerHTML = 
+    `${hours}:${minutes}<span class="clock-seconds">:${seconds}</span>`;
+  
+  const options = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+  document.getElementById('clockDate').textContent = 
+    now.toLocaleDateString('es-CL',options);
+}
+
+setInterval(updateClock,1000);
+updateClock();
 
 // ===== RENDER CALENDARIO =====
 function renderCalendar(filter=''){
@@ -821,8 +852,9 @@ function renderCalendar(filter=''){
       eventsHTML = dayEvents.map(ev=>`
         <div class="event-card priority-${ev.priority}" onclick="toggleComplete(${ev.id})">
           <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+          <div class="event-organizer">👤 ${ev.category}</div>
+          ${ev.time?`<div class="event-time">🕐 ${ev.time} hrs</div>`:''}
           <div class="event-meta">
-            <span class="event-tag">${ev.category}</span>
             <span class="priority-indicator">${getPriorityLabel(ev.priority)}</span>
             <span class="event-status">${ev.completed?'✓ Completado':'⏳ Pendiente'}</span>
           </div>
@@ -840,15 +872,12 @@ function renderCalendar(filter=''){
       </div>
     `;
   }).join('');
-
-  updateStats();
 }
 
 function getPriorityLabel(p){
   return {high:'🔴 Urgente',medium:'🟡 Medio',low:'🟢 Baja'}[p];
 }
 
-// ===== TOGGLE COMPLETADO =====
 function toggleComplete(id){
   const ev = events.find(e=>e.id===id);
   if(ev){
@@ -857,28 +886,19 @@ function toggleComplete(id){
   }
 }
 
-// ===== ACTUALIZAR STATS =====
-function updateStats(){
-  const pending = events.filter(e=>!e.completed).length;
-  const completed = events.filter(e=>e.completed).length;
-  document.getElementById('pendingCount').textContent = pending;
-  document.getElementById('completedCount').textContent = completed;
-}
-
-// ===== SELECCIONAR PRIORIDAD =====
 function selectPriority(p,el){
   currentPriority = p;
   document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
   el.classList.add('selected');
 }
 
-// ===== GUARDAR EVENTO =====
 function saveEvent(e){
   e.preventDefault();
   const newEvent = {
     id: Date.now(),
     title: document.getElementById('eventTitle').value,
     date: document.getElementById('eventDate').value,
+    time: document.getElementById('eventTime').value,
     category: document.getElementById('eventCategory').value || 'General',
     priority: currentPriority,
     completed: false,
@@ -891,16 +911,13 @@ function saveEvent(e){
   document.querySelector('.priority-option.medium').classList.add('selected');
 }
 
-// ===== MODALES =====
 function openModal(id){document.getElementById(id).classList.add('active')}
 function closeModal(id){document.getElementById(id).classList.remove('active')}
 
-// ===== BÚSQUEDA =====
 document.getElementById('searchInput').addEventListener('input',e=>{
   renderCalendar(e.target.value);
 });
 
-// ===== FOCUS MODE =====
 function toggleFocus(){
   document.body.classList.toggle('focus-mode');
   const sidebar = document.querySelector('.sidebar');
@@ -916,17 +933,14 @@ function toggleFocus(){
   }
 }
 
-// ===== CERRAR MODAL AL CLICK FUERA =====
 document.querySelectorAll('.modal-overlay').forEach(overlay=>{
   overlay.addEventListener('click',e=>{
     if(e.target===overlay) overlay.classList.remove('active');
   });
 });
 
-// ===== INIT =====
 renderCalendar();
 
-// Actualizar fecha en header
 const now = new Date();
 const options = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
 document.getElementById('dateDisplay').textContent = '📅 ' + now.toLocaleDateString('es-CL',options);
