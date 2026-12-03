@@ -158,7 +158,7 @@ body{
   color:#fff;
 }
 
-/* ===== LAYOUT AMPLIO Y SIMÉTRICO (MISMA ALTURA) ===== */
+/* ===== LAYOUT AMPLIO Y SIMÉTRICO ===== */
 .container{
   width:100%;
   max-width:1760px;
@@ -277,42 +277,70 @@ body{
   background:#fff;
 }
 
-/* ===== MAIN CONTENT CON LUZ LENTA ===== */
+/* ===== MAIN CONTENT CON LUZ EN TODO EL CONTORNO (LENTA) ===== */
 .main-wrapper{
   position:relative;
-  padding:4px;
-  border-radius:calc(var(--radius) + 4px);
+  padding:5px;
+  border-radius:calc(var(--radius) + 5px);
   overflow:hidden;
   display:flex;
   flex-direction:column;
+  background:#1E293B;
+  box-shadow:0 0 25px rgba(56,189,248,0.22);
 }
 
 .main-wrapper::before{
   content:'';
   position:absolute;
-  top:-50%;
-  left:-50%;
-  width:200%;
-  height:200%;
+  top:50%;
+  left:50%;
+  width:260%;
+  height:260%;
+  transform:translate(-50%,-50%) rotate(0deg);
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 45deg,
-    rgba(239,68,68,0.85) 65deg,
-    rgba(245,158,11,0.9) 85deg,
-    rgba(16,185,129,0.9) 105deg,
-    rgba(56,189,248,0.95) 125deg,
-    rgba(123,104,238,0.9) 145deg,
-    transparent 175deg,
+    transparent 25deg,
+    #EF4444 55deg,
+    #F59E0B 85deg,
+    #10B981 115deg,
+    #38BDF8 145deg,
+    #8B5CF6 175deg,
+    #EC4899 205deg,
+    transparent 235deg,
     transparent 360deg
   );
-  animation:rotateLight 16s linear infinite;
+  animation:rotateLightCenter 18s linear infinite;
   z-index:0;
+  filter:brightness(1.25) saturate(1.4);
 }
 
-@keyframes rotateLight{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
+.main-wrapper::after{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:260%;
+  height:260%;
+  transform:translate(-50%,-50%) rotate(180deg);
+  background:conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    transparent 35deg,
+    #FACC15 70deg,
+    #38BDF8 110deg,
+    #10B981 150deg,
+    transparent 190deg,
+    transparent 360deg
+  );
+  animation:rotateLightCenter 18s linear infinite reverse;
+  z-index:0;
+  opacity:0.85;
+}
+
+@keyframes rotateLightCenter{
+  0%{transform:translate(-50%,-50%) rotate(0deg)}
+  100%{transform:translate(-50%,-50%) rotate(360deg)}
 }
 
 .main-content{
@@ -645,7 +673,6 @@ body{
 
 <header class="header">
   <div class="header-left">
-    <!-- Escudo oficial Escuela Básica Comandante Carlos Condell -->
     <div class="school-logo" title="Escuela Básica Comandante Carlos Condell">
       <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
         <circle cx="100" cy="100" r="96" fill="#000B49" stroke="#EAB308" stroke-width="8"/>
@@ -659,7 +686,6 @@ body{
         <text fill="#FACC15" font-size="15.5" font-weight="800" font-family="Arial, sans-serif" letter-spacing="0.5">
           <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">COMANDANTE CARLOS CONDELL</textPath>
         </text>
-        <!-- Ancla dorada -->
         <circle cx="100" cy="54" r="11" fill="none" stroke="#FACC15" stroke-width="6"/>
         <rect x="96" y="65" width="8" height="75" fill="#FACC15"/>
         <rect x="68" y="76" width="64" height="7" rx="3" fill="#FACC15"/>
@@ -669,7 +695,6 @@ body{
         <polygon points="100,152 90,138 110,138" fill="#FACC15"/>
         <polygon points="44,104 38,122 55,115" fill="#FACC15"/>
         <polygon points="156,104 162,122 145,115" fill="#FACC15"/>
-        <!-- Pluma blanca -->
         <path d="M 56,144 Q 95,95 144,58 Q 148,78 118,108 Q 92,130 56,144 Z" fill="#FFFFFF" stroke="#000B49" stroke-width="1.5"/>
         <line x1="52" y1="148" x2="132" y2="70" stroke="#000B49" stroke-width="2"/>
       </svg>
