@@ -48,7 +48,7 @@ body{
   box-shadow:0 4px 20px rgba(0,0,0,0.45);
   border-bottom:2px solid #D4AF37;
   position:relative;
-  z-index:10;
+  z-index:50;
   flex-wrap:wrap;
   gap:1rem;
 }
@@ -91,6 +91,7 @@ body{
   font-family:inherit;
   border:2px solid;
 }
+.btn:disabled{opacity:0.55;cursor:not-allowed;transform:none!important}
 
 .btn-header{
   background:rgba(255,255,255,0.08);
@@ -123,6 +124,48 @@ body{
 .btn-low{background:#fff;color:#059669;border:2px solid var(--low);}
 .btn-low:hover{background:var(--low);color:#fff;}
 
+/* ===== MENÚ GESTIÓN DESPLEGABLE ===== */
+.gestion-dropdown{position:relative;}
+.gestion-menu-panel{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  width:280px;
+  max-height:75vh;
+  overflow-y:auto;
+  background:#fff;
+  border:2px solid #D4AF37;
+  border-radius:12px;
+  box-shadow:var(--shadow-lg);
+  padding:0.5rem;
+  display:none;
+  flex-direction:column;
+  gap:0.25rem;
+  z-index:200;
+}
+.gestion-menu-panel.open{display:flex;}
+.gestion-menu-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.5rem;
+  padding:0.55rem 0.75rem;
+  border-radius:8px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:0.86rem;
+  font-weight:600;
+  transition:background 0.15s;
+}
+.gestion-menu-item:hover{background:#EFF6FF;color:var(--primary);}
+.gestion-item-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gestion-item-del{
+  border:none;background:transparent;color:var(--text-light);
+  width:22px;height:22px;border-radius:6px;cursor:pointer;font-weight:700;
+}
+.gestion-item-del:hover{background:var(--urgent-bg);color:var(--urgent);}
+.gestion-divider{border:0;border-top:1px solid var(--border);margin:0.3rem 0;}
+
 /* ===== LAYOUT AMPLIO Y SIMÉTRICO ===== */
 .container{
   width:100%;
@@ -130,7 +173,7 @@ body{
   margin:1.25rem auto;
   padding:0 1.5rem;
   display:grid;
-  grid-template-columns:255px 1fr;
+  grid-template-columns:265px 1fr;
   gap:1.25rem;
   align-items:stretch;
   flex:1;
@@ -142,39 +185,39 @@ body{
 .sidebar{
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.25rem;
+  padding:1.15rem;
   box-shadow:var(--shadow-lg);
   border:2px solid #334155;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:1rem;
+  gap:0.85rem;
 }
 
 .clock-card{
   background:linear-gradient(135deg,#091526 0%,#162B4D 100%);
   border-radius:10px;
-  padding:1.1rem 0.6rem;
+  padding:1rem 0.6rem;
   text-align:center;
   border:2px solid #D4AF37;
   box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
-.clock-time{font-size:2.1rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
+.clock-time{font-size:2.05rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
 .clock-seconds{font-size:1.05rem;color:#FDE047;font-weight:700;}
 .clock-date{font-size:0.78rem;color:#CBD5E1;margin-top:0.35rem;font-weight:500;text-transform:capitalize;}
 
 .sidebar-section{display:flex;flex-direction:column;}
-.sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.55rem;font-weight:700;}
+.sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.45rem;font-weight:700;}
 
 .nav-item{
   display:flex;align-items:center;gap:0.65rem;
-  padding:0.62rem 0.85rem;
+  padding:0.55rem 0.85rem;
   border-radius:8px;
   cursor:pointer;
   transition:all 0.2s;
-  margin-bottom:0.45rem;
+  margin-bottom:0.4rem;
   color:var(--text);
-  font-size:0.88rem;
+  font-size:0.86rem;
   font-weight:600;
   background:#fff;
   border:2px solid var(--border);
@@ -185,23 +228,50 @@ body{
 .nav-item:last-child{margin-bottom:0}
 .nav-item[data-view="semanal"]{border-color:#93C5FD;}
 .nav-item[data-view="mensual"]{border-color:#C4B5FD;}
-.nav-item[data-view="intranet"]{border-color:#6EE7B7;}
 .nav-item[data-view="tecnico"]{border-color:#FCD34D;}
 .nav-item[data-view="bitacora"]{border-color:#FCA5A5;}
 
 .nav-item:hover{background:#F1F5F9;transform:translateX(3px);}
 .nav-item.active{background:var(--primary);color:#fff;border-color:var(--primary-dark);}
 
+.week-summary-strip{
+  display:flex;
+  justify-content:space-between;
+  background:#F8FAFC;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  padding:0.45rem 0.7rem;
+  font-size:0.8rem;
+  font-weight:700;
+  margin-top:0.4rem;
+}
+
+.search-wrapper{position:relative;}
 .search-input{
   width:100%;
-  padding:0.65rem 0.85rem;
+  padding:0.6rem 0.85rem;
   border:2px solid #94A3B8;
   border-radius:8px;
-  font-size:0.88rem;
+  font-size:0.86rem;
   font-family:inherit;
   background:#F8FAFC;
 }
 .search-input:focus{outline:none;border-color:var(--primary);background:#fff;}
+.search-results-box{
+  position:absolute;
+  bottom:calc(100% + 6px);
+  left:0;right:0;
+  background:#fff;
+  border:2px solid var(--primary);
+  border-radius:10px;
+  max-height:240px;
+  overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  z-index:90;
+  display:none;
+}
+.search-item{padding:0.55rem 0.75rem;border-bottom:1px solid var(--border);cursor:pointer;font-size:0.82rem;}
+.search-item:hover{background:#EFF6FF;}
 
 /* ===== LUZ PERIMETRAL BRILLANTE EN AMBOS SENTIDOS ===== */
 .main-wrapper{
@@ -338,6 +408,10 @@ body{
   background:linear-gradient(180deg,#EBF4FF 0%,#F8FAFC 100%);
   box-shadow:0 0 0 3px rgba(37,99,235,0.15);
 }
+.day-column.is-holiday-col{
+  border-color:#FCA5A5;
+  background:linear-gradient(180deg,#FFF1F2 0%,#F8FAFC 100%);
+}
 
 .day-header{
   font-weight:700;
@@ -349,8 +423,10 @@ body{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:0.3rem;
 }
 .day-header.today{color:var(--primary-dark);border-bottom-color:var(--primary);}
+.day-header.holiday{color:#BE123C;border-bottom-color:#F43F5E;}
 
 .events-container{
   flex:1;
@@ -364,7 +440,7 @@ body{
 .event-card{
   background:#fff;
   border-radius:8px;
-  padding:0.85rem 0.95rem;
+  padding:0.8rem 0.9rem;
   border-left:5px solid var(--primary);
   box-shadow:0 2px 5px rgba(0,0,0,0.06);
   transition:all 0.2s;
@@ -374,7 +450,7 @@ body{
   border-bottom:1px solid var(--border);
   display:flex;
   flex-direction:column;
-  gap:0.4rem;
+  gap:0.35rem;
   position:relative;
 }
 
@@ -383,17 +459,18 @@ body{
   box-shadow:0 6px 14px rgba(0,0,0,0.12);
 }
 
-.event-card.completed-card{opacity:0.75;}
+.event-card.completed-card{opacity:0.65;}
+.event-card.completed-card .event-title{text-decoration:line-through;color:var(--text-light);}
 
-.event-card.priority-high{
+.event-card.priority-Alta{
   border-left-color:var(--urgent);
   background:linear-gradient(135deg,#fff 45%,var(--urgent-bg) 100%);
 }
-.event-card.priority-medium{
+.event-card.priority-Media{
   border-left-color:var(--medium);
   background:linear-gradient(135deg,#fff 45%,var(--medium-bg) 100%);
 }
-.event-card.priority-low{
+.event-card.priority-Baja{
   border-left-color:var(--low);
   background:linear-gradient(135deg,#fff 45%,var(--low-bg) 100%);
 }
@@ -407,7 +484,7 @@ body{
 
 .event-title{
   font-weight:700;
-  font-size:0.95rem;
+  font-size:0.92rem;
   color:var(--text);
   line-height:1.35;
   flex:1;
@@ -420,8 +497,8 @@ body{
 }
 
 .icon-action-btn{
-  width:26px;
-  height:26px;
+  width:25px;
+  height:25px;
   border-radius:6px;
   border:1.5px solid var(--border);
   background:#fff;
@@ -429,9 +506,11 @@ body{
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:0.78rem;
+  font-size:0.76rem;
   transition:all 0.15s;
 }
+.icon-action-btn.check-btn{border-color:#6EE7B7;color:#059669;}
+.icon-action-btn.check-btn:hover,.icon-action-btn.check-btn.done{background:#10B981;color:#fff;}
 .icon-action-btn.edit-btn{border-color:#93C5FD;color:var(--primary);}
 .icon-action-btn.edit-btn:hover{background:var(--primary);color:#fff;}
 .icon-action-btn.del-btn{border-color:#FCA5A5;color:var(--urgent);}
@@ -441,27 +520,31 @@ body{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:0.5rem;
-  margin-top:0.15rem;
+  gap:0.4rem;
+  margin-top:0.1rem;
 }
 
 .event-organizer{
-  font-size:0.82rem;
+  font-size:0.8rem;
   color:var(--text-light);
   display:flex;
   align-items:center;
-  gap:0.3rem;
+  gap:0.25rem;
   font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
 .event-time{
-  font-size:0.82rem;
+  font-size:0.78rem;
   color:var(--primary-dark);
   font-weight:700;
   font-family:'Courier New',monospace;
   background:rgba(37,99,235,0.08);
-  padding:0.15rem 0.45rem;
+  padding:0.15rem 0.4rem;
   border-radius:4px;
+  flex-shrink:0;
 }
 
 .no-events{
@@ -476,12 +559,61 @@ body{
 }
 
 /* Vistas secundarias */
-.secondary-view{display:none;flex:1;}
-.secondary-view.active{display:block;}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
-.info-box{background:#F8FAFC;border:2px solid var(--border);border-radius:10px;padding:1.2rem;}
-.info-box h4{margin-bottom:0.5rem;color:var(--primary-dark);font-size:1rem}
-.info-box p{color:var(--text-light);font-size:0.88rem;line-height:1.5;margin-bottom:0.8rem}
+.secondary-view{display:none;flex:1;flex-direction:column;}
+.secondary-view.active{display:flex;}
+
+/* ===== PANEL TÉCNICO (BIBLIOTECA A-Z GOOGLE DRIVE) ===== */
+.biblio-alpha-header{
+  display:flex;align-items:center;gap:0.75rem;margin:0.75rem 0 0.4rem 0;
+}
+.biblio-alpha-badge{
+  background:var(--primary);color:#fff;font-weight:800;font-size:0.9rem;
+  padding:0.2rem 0.65rem;border-radius:6px;
+}
+.biblio-alpha-line{flex:1;height:1.5px;background:var(--border);}
+.biblio-list{display:flex;flex-direction:column;gap:0.5rem;overflow-y:auto;padding-right:0.25rem;}
+.biblio-btn-card{
+  width:100%;border-radius:10px;padding:0.75rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:0.75rem;
+  cursor:pointer;border:2px solid rgba(0,0,0,0.12);
+  font-weight:700;font-size:0.95rem;text-align:left;
+  transition:transform 0.15s, box-shadow 0.15s;
+}
+.biblio-btn-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,0.15);}
+.biblio-badge-count{
+  background:rgba(0,0,0,0.22);padding:0.15rem 0.6rem;border-radius:99px;font-size:0.78rem;
+}
+
+/* ===== CALENDARIO MENSUAL ===== */
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;margin-bottom:0.5rem;}
+.cal-wd{text-align:center;font-weight:700;padding:0.4rem;background:#F1F5F9;border-radius:6px;font-size:0.84rem;}
+.cal-wd.sun{background:#FEE2E2;color:#BE123C;}
+.cal-grid-month{display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;flex:1;}
+.cal-cell{
+  background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:0.45rem;
+  min-height:85px;display:flex;flex-direction:column;gap:0.25rem;cursor:pointer;transition:all 0.15s;
+}
+.cal-cell:hover{border-color:var(--primary);transform:translateY(-2px);}
+.cal-cell.empty{background:#F8FAFC;border-style:dashed;cursor:default;transform:none;}
+.cal-cell.holiday{background:#FFF1F2;border-color:#FCA5A5;}
+.cal-cell.today{border:2px solid var(--primary);background:#EFF6FF;}
+.cal-num{font-weight:800;font-size:0.9rem;}
+.cal-cell.holiday .cal-num{color:#BE123C;}
+.cal-mini-tag{
+  font-size:0.72rem;padding:0.15rem 0.35rem;border-radius:4px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#F1F5F9;border-left:3px solid var(--primary);
+}
+.cal-mini-tag.Alta{border-left-color:var(--urgent);background:var(--urgent-bg);}
+.cal-mini-tag.Media{border-left-color:var(--medium);background:var(--medium-bg);}
+.cal-mini-tag.Baja{border-left-color:var(--low);background:var(--low-bg);}
+
+/* ===== BITÁCORA ===== */
+.bitacora-list{display:flex;flex-direction:column;gap:0.5rem;overflow-y:auto;max-height:60vh;}
+.bitacora-row{
+  display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;
+  background:#F8FAFC;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;
+}
+.bitacora-row:hover{border-color:var(--primary);background:#EFF6FF;}
 
 /* ===== FOCUS BUTTON ===== */
 .focus-btn{
@@ -517,30 +649,33 @@ body{
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(10,22,40,0.65);
+  background:rgba(10,22,40,0.68);
   backdrop-filter:blur(4px);
   z-index:1000;
   align-items:center;
   justify-content:center;
-  padding:1.5rem;
+  padding:1.25rem;
 }
 .modal-overlay.active{display:flex}
 .modal{
   background:#fff;
   border-radius:var(--radius);
-  padding:1.75rem;
-  max-width:480px;
+  padding:1.5rem;
+  max-width:560px;
   width:100%;
   max-height:90vh;
   overflow-y:auto;
   box-shadow:var(--shadow-lg);
   border:2px solid var(--primary);
+  display:flex;
+  flex-direction:column;
+  gap:0.85rem;
 }
+.modal.modal-wide{max-width:960px;height:88vh;}
 .modal-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:1.25rem;
   padding-bottom:0.75rem;
   border-bottom:2px solid var(--border);
 }
@@ -556,22 +691,23 @@ body{
 }
 .modal-close:hover{background:var(--urgent-bg);color:var(--urgent);border-color:var(--urgent);}
 
-.form-group{margin-bottom:0.9rem}
-.form-label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;color:var(--text);}
-.form-input,.form-textarea{
+.form-group{display:flex;flex-direction:column;gap:0.3rem;}
+.form-label{font-size:0.84rem;font-weight:700;color:var(--text);}
+.form-input,.form-textarea,.form-select{
   width:100%;
-  padding:0.6rem 0.85rem;
+  padding:0.55rem 0.8rem;
   border:2px solid var(--border);
   border-radius:8px;
   font-size:0.88rem;
   font-family:inherit;
 }
-.form-input:focus,.form-textarea:focus{outline:none;border-color:var(--primary);}
-.form-textarea{resize:vertical;min-height:70px}
+.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--primary);}
+.form-textarea{resize:vertical;min-height:65px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
 
 .priority-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;}
 .priority-option{
-  padding:0.6rem;
+  padding:0.55rem;
   border:2px solid var(--border);
   border-radius:8px;
   text-align:center;
@@ -581,23 +717,40 @@ body{
   transition:all 0.2s;
   background:#fff;
 }
-.priority-option.high{border-color:#FCA5A5;}
-.priority-option.medium{border-color:#FCD34D;}
-.priority-option.low{border-color:#6EE7B7;}
+.priority-option.Alta{border-color:#FCA5A5;}
+.priority-option.Media{border-color:#FCD34D;}
+.priority-option.Baja{border-color:#6EE7B7;}
 
-.priority-option.selected.high{border-color:var(--urgent);background:var(--urgent-bg);color:var(--urgent)}
-.priority-option.selected.medium{border-color:var(--medium);background:var(--medium-bg);color:#B45309}
-.priority-option.selected.low{border-color:var(--low);background:var(--low-bg);color:#047857}
+.priority-option.selected.Alta{border-color:var(--urgent);background:var(--urgent-bg);color:var(--urgent)}
+.priority-option.selected.Media{border-color:var(--medium);background:var(--medium-bg);color:#B45309}
+.priority-option.selected.Baja{border-color:var(--low);background:var(--low-bg);color:#047857}
 
-.modal-actions{display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.25rem;}
+.modal-actions{display:flex;gap:0.65rem;justify-content:flex-end;margin-top:0.5rem;flex-wrap:wrap;}
 
 .today-badge{
   background:var(--primary);
   color:#fff;
-  padding:0.15rem 0.5rem;
+  padding:0.15rem 0.45rem;
   border-radius:4px;
-  font-size:0.7rem;
+  font-size:0.68rem;
   font-weight:700;
+}
+.holiday-badge{
+  background:#FFE4E6;
+  color:#BE123C;
+  padding:0.15rem 0.45rem;
+  border-radius:4px;
+  font-size:0.68rem;
+  font-weight:700;
+}
+.badge-file{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  background:#EFF6FF;border:1.5px solid #93C5FD;color:var(--primary-dark);
+  padding:0.3rem 0.65rem;border-radius:6px;font-size:0.82rem;font-weight:600;text-decoration:none;
+}
+.ia-card{
+  background:#F8FAFC;border:1.5px solid var(--border);border-left:4px solid var(--secondary);
+  border-radius:8px;padding:0.85rem;display:flex;flex-direction:column;gap:0.5rem;
 }
 </style>
 </head>
@@ -639,7 +792,10 @@ body{
   <div class="header-right">
     <button class="btn btn-header read-btn active-mode" id="btnReadMode" onclick="setReadMode()">📖 Lectura</button>
     <button class="btn btn-header admin-btn" id="btnAdminMode" onclick="promptAdminMode()">🔐 Admin</button>
-    <button class="btn btn-header" onclick="openModal('gestionModal')">📁 Gestión ▾</button>
+    <div class="gestion-dropdown" id="gestionDropdown">
+      <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión ▾</button>
+      <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
+    </div>
     <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Jueves, 3 Dic 2026</button>
   </div>
 </header>
@@ -655,25 +811,35 @@ body{
     <div class="sidebar-section">
       <div class="sidebar-title">Navegación</div>
       <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)">📅 Vista Semanal</button>
-      <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Resumen Mensual</button>
-      <button class="nav-item" data-view="intranet" onclick="switchView('intranet', this)">🏫 Intranet Docente</button>
+      <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Calendario Mensual</button>
       <button class="nav-item" data-view="tecnico" onclick="switchView('tecnico', this)">📊 Panel Técnico</button>
-      <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora</button>
+      <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora General</button>
+      <div class="week-summary-strip" id="weekSummaryStrip">
+        <span style="color:#B45309">⏳ 0 pend.</span>
+        <span style="color:#059669">✅ 0 listos</span>
+      </div>
     </div>
 
     <div class="sidebar-section">
       <div class="sidebar-title">Acciones Rápidas</div>
-      <button class="btn btn-primary" id="btnNewEventSidebar" style="width:100%;margin-bottom:0.5rem" onclick="openNewEventModal()">
+      <button class="btn btn-primary" style="width:100%;margin-bottom:0.4rem" onclick="abrirModalNuevo()">
         ➕ Nuevo Evento
       </button>
-      <button class="btn btn-secondary" style="width:100%" onclick="openAssistant()">
+      <button class="btn btn-secondary" style="width:100%;margin-bottom:0.4rem" onclick="abrirModalIA()">
         ✨ Asistente AIA
       </button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem">
+        <button class="btn btn-low" id="btnSync" onclick="sincronizarDesdeSheets()" style="padding:0.45rem 0.5rem;font-size:0.8rem">🔄 Sincronizar</button>
+        <button class="btn btn-medium" onclick="descargarRespaldoJSON()" style="padding:0.45rem 0.5rem;font-size:0.8rem">💾 Respaldo</button>
+      </div>
     </div>
 
     <div class="sidebar-section">
       <div class="sidebar-title">Buscar</div>
-      <input type="text" class="search-input" placeholder="🔍 Buscar compromiso..." id="searchInput">
+      <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="🔍 Buscar compromiso..." id="searchInput" oninput="ejecutarBusqueda()" onfocus="ejecutarBusqueda()">
+        <div class="search-results-box" id="searchResultsBox"></div>
+      </div>
     </div>
   </aside>
 
@@ -684,7 +850,7 @@ body{
       <div id="view-semanal">
         <div class="calendar-header">
           <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap">
-            <h2 class="calendar-title" id="weekRangeTitle">Semana del 30 Nov - 4 Dic 2026</h2>
+            <h2 class="calendar-title" id="weekRangeTitle">Semana</h2>
             <span class="mode-banner read" id="modeIndicator">📖 Modo Lectura</span>
           </div>
           <div style="display:flex;gap:0.5rem">
@@ -696,56 +862,63 @@ body{
         <div class="calendar-grid" id="calendarGrid"></div>
       </div>
 
-      <!-- VISTA RESUMEN MENSUAL -->
+      <!-- VISTA CALENDARIO MENSUAL (CON FESTIVOS DE CHILE 2026-2027) -->
       <div id="view-mensual" class="secondary-view">
         <div class="calendar-header">
-          <h2 class="calendar-title">📆 Todos los Compromisos Registrados</h2>
-          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
-        </div>
-        <div id="allEventsList" class="info-grid"></div>
-      </div>
-
-      <!-- VISTA INTRANET DOCENTE -->
-      <div id="view-intranet" class="secondary-view">
-        <div class="calendar-header">
-          <h2 class="calendar-title">🏫 Intranet Docente • UTP</h2>
-          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
-        </div>
-        <div class="info-grid">
-          <div class="info-box" style="border-color:var(--primary)">
-            <h4>📚 Planificaciones y Guías</h4>
-            <p>Recepción de planificaciones semanales, guías de comprensión lectora y material de evaluación.</p>
-            <button class="btn btn-primary" onclick="openNewEventModal('Revisión Planificaciones UTP')">Agendar Revisión</button>
+          <div>
+            <h2 class="calendar-title" id="calMensualTitulo">📆 Calendario Mensual</h2>
+            <span style="font-size:0.82rem;color:var(--text-light)">🔴 Domingos y festivos de Chile • Clic en un día para ir a esa semana</span>
           </div>
-          <div class="info-box" style="border-color:var(--low)">
-            <h4>🖨️ Solicitudes de Multicopiado</h4>
-            <p>Control de impresión de pruebas y guías focalizadas por curso.</p>
-            <button class="btn btn-low" onclick="openNewEventModal('Entrega Material Multicopiado')">Registrar Entrega</button>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="cambiarMesCalendario(-1)">◀ Mes Ant</button>
+            <button class="btn btn-primary" onclick="irHoyCalendarioMensual()">Hoy</button>
+            <button class="btn btn-secondary" onclick="cambiarMesCalendario(1)">Mes Sig ▶</button>
+            <button class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
           </div>
         </div>
+        <div class="cal-weekdays">
+          <div class="cal-wd">Lun</div><div class="cal-wd">Mar</div><div class="cal-wd">Mié</div>
+          <div class="cal-wd">Jue</div><div class="cal-wd">Vie</div><div class="cal-wd">Sáb</div>
+          <div class="cal-wd sun">Dom</div>
+        </div>
+        <div class="cal-grid-month" id="calMensualGrid"></div>
       </div>
 
-      <!-- VISTA PANEL TÉCNICO -->
+      <!-- VISTA PANEL TÉCNICO (BIBLIOTECA GOOGLE DRIVE A-Z) -->
       <div id="view-tecnico" class="secondary-view">
         <div class="calendar-header">
-          <h2 class="calendar-title">📊 Panel Técnico Pedagógico</h2>
-          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
+          <div>
+            <h2 class="calendar-title">📊 Panel Técnico Pedagógico</h2>
+            <div id="biblioSyncStatus" style="font-size:0.82rem;color:var(--primary);font-weight:600">Biblioteca documental en Google Drive (A – Z)</div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="sincronizarPanelTecnicoDrive(true)">🔄 Actualizar</button>
+            <button class="btn btn-primary" onclick="abrirEditorBiblioteca()">➕ Nuevo Botón</button>
+            <button class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
+          </div>
         </div>
-        <div class="info-grid" id="statsPanel"></div>
+        <div style="display:flex;gap:0.6rem;margin-bottom:0.85rem;align-items:center">
+          <input type="text" id="biblioFiltroInput" class="form-input" placeholder="🔍 Filtrar por nombre, archivo, tipo (pdf/word/excel), color o fecha..." oninput="renderizarBibliotecaPanelTecnico()">
+          <span id="biblioMatchCount" style="font-weight:700;font-size:0.84rem;color:var(--primary);white-space:nowrap">0 botón(es)</span>
+        </div>
+        <div class="biblio-list" id="biblioGridContainer"></div>
       </div>
 
-      <!-- VISTA BITÁCORA -->
+      <!-- VISTA BITÁCORA GENERAL -->
       <div id="view-bitacora" class="secondary-view">
         <div class="calendar-header">
-          <h2 class="calendar-title">📋 Bitácora de Gestión UTP</h2>
-          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
+          <div>
+            <h2 class="calendar-title">📋 Bitácora Institucional Carlos Condell</h2>
+            <span id="bitacoraTotal" style="font-size:0.84rem;color:var(--text-light);font-weight:600">0 eventos</span>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="renderizarBitacora(false)">Todos</button>
+            <button class="btn btn-urgent" onclick="renderizarBitacora(true)">⚠️ Solo Duplicados</button>
+            <button class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Anotación rápida de jornada:</label>
-          <textarea class="form-textarea" id="bitacoraText" placeholder="Escribe acuerdos de reunión, seguimiento docente o novedades del día..."></textarea>
-        </div>
-        <button class="btn btn-low" onclick="saveBitacora()">💾 Guardar en Bitácora</button>
-        <div id="bitacoraSavedMsg" style="margin-top:0.75rem;color:#059669;font-weight:600"></div>
+        <input type="text" id="bitacoraSearch" class="form-input" style="margin-bottom:0.85rem" placeholder="🔍 Filtrar bitácora por asunto o convocante..." oninput="renderizarBitacora(false)">
+        <div class="bitacora-list" id="bitacoraListContainer"></div>
       </div>
 
     </main>
@@ -754,494 +927,1318 @@ body{
 
 <button class="focus-btn" onclick="toggleFocus()" title="Alternar Modo Enfoque">🎯</button>
 
-<!-- MODAL CLAVE ADMINISTRADOR -->
-<div class="modal-overlay" id="adminLoginModal">
+<!-- MODAL CLAVE ADMINISTRADOR (25078) -->
+<div class="modal-overlay" id="modalPinOverlay" style="z-index:2500">
   <div class="modal" style="max-width:380px">
     <div class="modal-header">
-      <h3 class="modal-title">🔐 Acceso Administrador</h3>
-      <button class="modal-close" onclick="closeModal('adminLoginModal')">✕</button>
+      <h3 class="modal-title" id="pinModalTitulo">🔐 Acceso Protegido</h3>
+      <button class="modal-close" onclick="cerrarModalPin()">✕</button>
     </div>
-    <form onsubmit="verifyAdminPassword(event)">
-      <div class="form-group">
-        <label class="form-label">Ingresa clave RBD para editar o eliminar:</label>
-        <input type="password" class="form-input" id="adminPasswordInput" placeholder="•••••" required autofocus>
-        <div id="adminErrorMsg" style="color:var(--urgent);font-size:0.82rem;margin-top:0.4rem;font-weight:600"></div>
+    <p id="pinModalDescripcion" style="font-size:0.88rem;color:var(--text-light)">Ingresa clave de acceso:</p>
+    <input type="password" class="form-input" id="pinModalInput" placeholder="•••••" style="text-align:center;font-size:1.3rem;letter-spacing:4px;font-weight:700" onkeydown="if(event.key==='Enter') confirmarModalPin()">
+    <div id="pinModalError" style="display:none;color:var(--urgent);font-size:0.84rem;font-weight:700;text-align:center">❌ Clave incorrecta. Intenta nuevamente.</div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" onclick="cerrarModalPin()">Cancelar</button>
+      <button type="button" class="btn btn-urgent" onclick="confirmarModalPin()">🔓 Ingresar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETALLE DE EVENTO -->
+<div class="modal-overlay" id="modalDetailOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <span id="dtPrioBadge" style="font-size:0.78rem;font-weight:700;background:#EFF6FF;color:var(--primary);padding:0.2rem 0.5rem;border-radius:5px">-</span>
+        <span id="dtStateBadge" style="font-size:0.78rem;font-weight:700;background:#F1F5F9;padding:0.2rem 0.5rem;border-radius:5px;margin-left:0.3rem">-</span>
+        <h3 class="modal-title" id="dtTitle" style="margin-top:0.4rem">-</h3>
       </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" onclick="closeModal('adminLoginModal')">Cancelar</button>
-        <button type="submit" class="btn btn-urgent">🔓 Desbloquear</button>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><span class="form-label">Convocante</span><div id="dtSender" style="background:#F8FAFC;padding:0.55rem;border-radius:8px;border:1px solid var(--border)">-</div></div>
+      <div class="form-group"><span class="form-label">Fecha y Hora</span><div id="dtDateTime" style="background:#F8FAFC;padding:0.55rem;border-radius:8px;border:1px solid var(--border)">-</div></div>
+    </div>
+    <div class="form-group"><span class="form-label">Síntesis</span><div id="dtDetail" style="background:#F8FAFC;padding:0.65rem;border-radius:8px;border:1px solid var(--border);white-space:pre-wrap">-</div></div>
+    <div class="form-group"><span class="form-label">Acción Requerida</span><div id="dtAccion" style="background:#EFF6FF;padding:0.65rem;border-radius:8px;border-left:4px solid var(--primary);white-space:pre-wrap">-</div></div>
+    <div class="form-group" id="dtRespaldosContainer" style="display:none">
+      <span class="form-label">Documentos Adjuntos</span>
+      <div id="dtRespaldosList" style="display:flex;gap:0.5rem;flex-wrap:wrap"></div>
+    </div>
+    <div class="modal-actions" style="border-top:1px solid var(--border);padding-top:0.75rem;justify-content:space-between">
+      <button class="btn btn-urgent" onclick="eliminarEventoActual()">🗑️ Eliminar</button>
+      <div style="display:flex;gap:0.5rem">
+        <button class="btn btn-secondary" onclick="prepararEdicionActual()">✏️ Editar</button>
+        <button class="btn btn-low" id="btnToggleRealizado" onclick="toggleRealizadoActual(true)">✓ Realizado</button>
       </div>
-    </form>
+    </div>
   </div>
 </div>
 
 <!-- MODAL NUEVO / EDITAR EVENTO -->
-<div class="modal-overlay" id="eventFormModal">
+<div class="modal-overlay" id="modalAssistantOverlay">
   <div class="modal">
     <div class="modal-header">
-      <h3 class="modal-title" id="eventModalTitle">➕ Nuevo Evento</h3>
-      <button class="modal-close" onclick="closeModal('eventFormModal')">✕</button>
+      <h3 class="modal-title" id="modalTitleStr">➕ Nuevo Evento Laboral</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
-    <form onsubmit="saveEvent(event)">
-      <input type="hidden" id="editingEventId" value="">
-      <div class="form-group">
-        <label class="form-label">Asunto *</label>
-        <input type="text" class="form-input" id="eventTitle" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Fecha *</label>
-        <input type="date" class="form-input" id="eventDate" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Hora</label>
-        <input type="time" class="form-input" id="eventTime">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Organizador / Categoría</label>
-        <input type="text" class="form-input" id="eventCategory" placeholder="Ej: Dirección, UTP, Profesores...">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Color de prioridad *</label>
-        <div class="priority-selector">
-          <div class="priority-option high" data-prio="high" onclick="selectPriority('high',this)">🔴 Urgente</div>
-          <div class="priority-option medium selected" data-prio="medium" onclick="selectPriority('medium',this)">🟡 Intermedio</div>
-          <div class="priority-option low" data-prio="low" onclick="selectPriority('low',this)">🟢 Baja</div>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Síntesis</label>
-        <textarea class="form-textarea" id="eventSummary"></textarea>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-urgent" onclick="closeModal('eventFormModal')">Cancelar</button>
-        <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL GESTIÓN -->
-<div class="modal-overlay" id="gestionModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h3 class="modal-title">📁 Gestión Rápida</h3>
-      <button class="modal-close" onclick="closeModal('gestionModal')">✕</button>
+    <div class="form-group">
+      <label class="form-label">Asunto / Compromiso *</label>
+      <input type="text" class="form-input" id="fAsunto" placeholder="Ej: Reunión UTP, Consejo de Profesores...">
     </div>
-    <div style="display:flex;flex-direction:column;gap:0.75rem">
-      <button class="btn btn-primary" style="width:100%" onclick="closeModal('gestionModal');switchView('intranet', document.querySelector('[data-view=intranet]'))">🏫 Ir a Intranet Docente</button>
-      <button class="btn btn-secondary" style="width:100%" onclick="closeModal('gestionModal');switchView('tecnico', document.querySelector('[data-view=tecnico]'))">📊 Ver Panel Técnico</button>
-      <button class="btn btn-medium" style="width:100%" onclick="closeModal('gestionModal');switchView('bitacora', document.querySelector('[data-view=bitacora]'))">📋 Abrir Bitácora General</button>
-      <button class="btn btn-low" style="width:100%" onclick="exportBackup()">💾 Descargar Respaldo (JSON)</button>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Fecha Inicio *</label><input type="date" class="form-input" id="fFechaInicio" onchange="autoCompletarFechaFin()"></div>
+      <div class="form-group"><label class="form-label">Fecha Término</label><input type="date" class="form-input" id="fFechaFin"></div>
     </div>
-  </div>
-</div>
-
-<!-- MODAL ASISTENTE AIA -->
-<div class="modal-overlay" id="assistantModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h3 class="modal-title">✨ Asistente AIA • Resumen Ejecutivo</h3>
-      <button class="modal-close" onclick="closeModal('assistantModal')">✕</button>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Hora *</label><input type="time" class="form-input" id="fHora" value="09:00"></div>
+      <div class="form-group"><label class="form-label">Organiza / Convoca</label><input type="text" class="form-input" id="fOrganizador" placeholder="Ej: Dirección, UTP, SLEP..."></div>
     </div>
-    <div id="assistantContent" style="line-height:1.6;font-size:0.92rem"></div>
+    <div class="form-group">
+      <label class="form-label">Prioridad</label>
+      <div class="priority-selector">
+        <div class="priority-option Alta" id="prioAlta" onclick="selectPriority('Alta')">🔴 Alta</div>
+        <div class="priority-option Media selected" id="prioMedia" onclick="selectPriority('Media')">🟡 Media</div>
+        <div class="priority-option Baja" id="prioBaja" onclick="selectPriority('Baja')">🟢 Baja</div>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Síntesis</label><textarea class="form-textarea" id="fDetalle"></textarea></div>
+    <div class="form-group"><label class="form-label">Acción Requerida</label><textarea class="form-textarea" id="fAccion"></textarea></div>
+    <div class="form-group">
+      <label class="form-label">📎 Respaldos (PDF o imágenes)</label>
+      <input type="file" id="fArchivos" multiple accept="image/*,application/pdf" onchange="procesarArchivosManuales(this)">
+      <div id="listaArchivosManuales" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.35rem"></div>
+    </div>
     <div class="modal-actions">
-      <button class="btn btn-primary" onclick="closeModal('assistantModal')">Entendido</button>
+      <button type="button" class="btn btn-urgent" onclick="closeModal()">Cancelar</button>
+      <button type="button" id="btnGuardarEvento" class="btn btn-primary" onclick="guardarEventoManual()">💾 Guardar Evento</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASISTENTE AIA (OCR LOCAL + GROQ) -->
+<div class="modal-overlay" id="modalIAOverlay">
+  <div class="modal" style="max-width:680px">
+    <div class="modal-header">
+      <h3 class="modal-title">✨ Asistente AIA (OCR Local + Groq)</h3>
+      <button class="modal-close" onclick="cerrarModalIA()">✕</button>
+    </div>
+    <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y extrae propuestas de eventos.</p>
+    <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none" onchange="procesarArchivoSeleccionado(this)">
+    <div style="display:flex;gap:0.6rem">
+      <button type="button" class="btn btn-secondary" style="flex:1" onclick="document.getElementById('inputArchivoIA').click()">📁 1. Cargar Archivo(s)</button>
+      <button type="button" class="btn btn-secondary" style="flex:1" onclick="pegarCapturaIA()">📋 1. Pegar Captura (Ctrl+V)</button>
+    </div>
+    <button type="button" id="btnAnalizarSeguroIA" class="btn btn-primary" disabled onclick="analizarPendientesIA()">⚡ 2. Analizar Documento Ahora</button>
+    <div id="iaArchivoInfo" style="display:none;font-size:0.85rem;background:#EFF6FF;padding:0.5rem 0.75rem;border-radius:8px;color:var(--primary-dark);font-weight:600"></div>
+    <div id="iaEstado" style="display:none;font-size:0.85rem;background:#FEF3C7;padding:0.5rem 0.75rem;border-radius:8px;color:#92400E;font-weight:600"></div>
+    <div id="iaContenedorResultados" style="display:none;flex-direction:column;gap:0.65rem">
+      <div id="iaListaEventos" style="display:flex;flex-direction:column;gap:0.65rem;max-height:320px;overflow-y:auto"></div>
+      <button type="button" id="btnAgendarTodoIA" class="btn btn-low" onclick="guardarEventosDetectadosIA()">💾 Agendar Propuesta en Agenda</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDITOR PANEL TÉCNICO -->
+<div class="modal-overlay" id="modalEditorBibliotecaOverlay" style="z-index:1200">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="editorBiblioTitulo">➕ Subir Documento a Panel Técnico</h3>
+      <button class="modal-close" onclick="cerrarEditorBiblioteca()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nombre del Botón (Orden A–Z) *</label>
+      <input type="text" class="form-input" id="biblioNombreInput" placeholder="Ej: PEI, PME, Actas UTP, Horarios...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Color del Botón</label>
+      <input type="color" id="biblioColorCustom" value="#1D4ED8" style="width:100%;height:40px;cursor:pointer;border-radius:8px">
+    </div>
+    <div id="biblioListaExistentesBox" style="display:none;background:#F8FAFC;padding:0.6rem;border-radius:8px;border:1px solid var(--border)">
+      <span class="form-label">Archivos guardados:</span>
+      <div id="biblioListaExistentes" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.3rem"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">📎 Seleccionar Archivo(s) para Google Drive</label>
+      <input type="file" id="biblioArchivoInput" multiple onchange="agregarArchivosAColaBiblio(this)">
+      <div id="biblioColaArchivosNuevos" style="display:flex;flex-direction:column;gap:0.3rem;margin-top:0.35rem"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-urgent" onclick="cerrarEditorBiblioteca()">Cancelar</button>
+      <button type="button" id="btnGuardarBiblio" class="btn btn-primary" onclick="guardarBotonBiblioteca()">💾 Guardar en Google Drive</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VISOR PANEL TÉCNICO -->
+<div class="modal-overlay" id="modalVisorBibliotecaOverlay" style="z-index:1150">
+  <div class="modal modal-wide">
+    <div class="modal-header" id="visorBiblioHeader" style="border-radius:8px;padding:0.75rem 1rem">
+      <div>
+        <h3 class="modal-title" id="visorBiblioTitulo">Documento</h3>
+        <div id="visorBiblioSubtitulo" style="font-size:0.8rem;opacity:0.9">Archivo</div>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-low" style="padding:0.35rem 0.7rem;font-size:0.8rem" onclick="descargarDocumentoBibliotecaActual()">⬇️ Descargar</button>
+        <button type="button" class="btn btn-secondary" style="padding:0.35rem 0.7rem;font-size:0.8rem" onclick="editarDocumentoBibliotecaActual()">✏️ Editar</button>
+        <button type="button" class="btn btn-urgent" style="padding:0.35rem 0.7rem;font-size:0.8rem" onclick="eliminarDocumentoBibliotecaActual()">🗑️ Eliminar</button>
+        <button type="button" class="modal-close" onclick="cerrarVisorBiblioteca()">✕</button>
+      </div>
+    </div>
+    <div id="visorBiblioTabs" style="display:none;gap:0.4rem;flex-wrap:wrap"></div>
+    <div id="visorBiblioContenido" style="flex:1;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;background:#F8FAFC"></div>
+  </div>
+</div>
+
+<!-- MODAL AGREGAR ENLACE A GESTIÓN -->
+<div class="modal-overlay" id="modalGestionAddOverlay" style="z-index:1250">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <h3 class="modal-title">📁 Agregar Acceso a Gestión</h3>
+      <button class="modal-close" onclick="document.getElementById('modalGestionAddOverlay').classList.remove('active')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nombre del Acceso *</label>
+      <input type="text" class="form-input" id="gestionNombreInput" placeholder="Ej: Carpeta SIMCE, SIGE...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Enlace (URL) *</label>
+      <input type="url" class="form-input" id="gestionUrlInput" placeholder="https://...">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-urgent" onclick="document.getElementById('modalGestionAddOverlay').classList.remove('active')">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="guardarItemGestion()">➕ Agregar</button>
     </div>
   </div>
 </div>
 
 <script>
-const ADMIN_PASS = '25078';
-let isAdmin = false;
+const API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
+const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqrexVeiBqxvqyaV5xEtuyzpJVPivCrBX/exec";
+const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 
-const defaultEvents = [
-  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',time:'09:00',category:'Dirección',priority:'high',completed:true,summary:''},
-  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',time:'11:30',category:'Profesores',priority:'medium',completed:true,summary:''},
-  {id:3,title:'Primero Lee',date:'2026-12-01',time:'10:00',category:'SLEP',priority:'low',completed:true,summary:''},
-  {id:4,title:'Aniversario del colegio',date:'2026-12-01',time:'15:00',category:'Profesores Jefes',priority:'medium',completed:true,summary:''},
-  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',time:'08:30',category:'UTP',priority:'high',completed:false,summary:''},
-  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',time:'14:00',category:'Profesores',priority:'low',completed:false,summary:''},
-  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',time:'16:30',category:'Dirección',priority:'high',completed:false,summary:''},
-];
+const CLAVE_ADMIN = "25078";
+let esModoAdmin = false;
 
-let events = JSON.parse(localStorage.getItem('agendaCondellEvents')) || defaultEvents;
-let currentPriority = 'medium';
-const todayStr = '2026-12-03';
-let currentMonday = new Date(2026, 10, 30);
+const holidaysChile = {
+  "2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo",
+  "2026-05-01": "Día del Trabajador", "2026-05-21": "Glorias Navales", "2026-06-21": "Pueblos Indígenas",
+  "2026-06-29": "San Pedro y San Pablo", "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen",
+  "2026-09-18": "Independencia Nacional", "2026-09-19": "Glorias del Ejército", "2026-10-12": "Dos Mundos",
+  "2026-10-31": "Iglesias Evangélicas", "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción",
+  "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-03-26": "Viernes Santo",
+  "2027-05-01": "Día del Trabajador", "2027-05-21": "Glorias Navales", "2027-06-21": "Pueblos Indígenas",
+  "2027-06-28": "San Pedro y San Pablo", "2027-07-16": "Virgen del Carmen", "2027-09-17": "Feriado Fiestas Patrias",
+  "2027-09-18": "Independencia Nacional", "2027-09-19": "Glorias del Ejército", "2027-10-11": "Dos Mundos",
+  "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Navidad"
+};
 
-function saveToStorage(){
-  localStorage.setItem('agendaCondellEvents', JSON.stringify(events));
+let tasks = JSON.parse(localStorage.getItem("agenda_carlos_condell_local") || "[]");
+let eventosEliminados = JSON.parse(localStorage.getItem("agenda_carlos_condell_eliminados") || "[]");
+let documentosBiblioteca = JSON.parse(localStorage.getItem("agenda_panel_tecnico_drive_cache") || "[]");
+
+let selectedPriority = "Media";
+let currentEventId = null;
+let isEditing = false;
+let editEventId = null;
+let archivosManualesTemporales = [];
+let iaPendientes = null;
+let eventosDetectadosIA = [];
+let editandoGrupoNombre = null;
+let archivosNuevosBiblio = [];
+let archivosExistentesEnEdicion = [];
+let grupoVisorActual = null;
+let indiceArchivoVisorActual = 0;
+
+/* ===== UTILIDADES DE FECHA Y TEXTO ===== */
+function formatDateKey(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
+}
+function getMonday(d){
+  const date = new Date(d);
+  const day = date.getDay();
+  const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+  return new Date(date.setDate(diff));
+}
+function normalizarTexto(txt){
+  return String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+function parsearFecha(str){
+  if(!str) return null;
+  if(str instanceof Date) return formatDateKey(str);
+  str = String(str).trim();
+  const mIso = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  if(mIso) return `${mIso[1]}-${mIso[2].padStart(2,'0')}-${mIso[3].padStart(2,'0')}`;
+  const mSlash = str.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+  if(mSlash) return `${mSlash[3]}-${mSlash[2].padStart(2,'0')}-${mSlash[1].padStart(2,'0')}`;
+  return null;
+}
+function obtenerFechasRango(ini, fin){
+  const lista = [];
+  if(!ini) return lista;
+  if(!fin || fin < ini) return [ini];
+  let curr = new Date(ini + "T00:00:00");
+  const end = new Date(fin + "T00:00:00");
+  while(curr <= end){
+    lista.push(formatDateKey(curr));
+    curr.setDate(curr.getDate() + 1);
+  }
+  return lista;
 }
 
+let currentMonday = getMonday(new Date());
+let mesCalendarioActual = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), 1);
+const dayNames = ["Lunes","Martes","Miércoles","Jueves","Viernes"];
+const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+/* ===== RELOJ EN VIVO ===== */
+function updateLiveClock(){
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById("clockTime").innerHTML = `${h}:${m}<span class="clock-seconds">:${s}</span>`;
+  const opts = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+  const fStr = now.toLocaleDateString('es-CL', opts);
+  document.getElementById("clockDate").textContent = fStr;
+  document.getElementById("dateDisplay").textContent = "📅 " + fStr.charAt(0).toUpperCase() + fStr.slice(1);
+}
+setInterval(updateLiveClock, 1000);
+updateLiveClock();
+
 /* ===== CONTROL DE MODO LECTURA / ADMIN ===== */
+let pinCallbackActual = null;
+let pinClaveEsperada = "";
+
+function pedirClaveEnModal(titulo, desc, clave, onOk){
+  pinClaveEsperada = clave;
+  pinCallbackActual = onOk;
+  document.getElementById("pinModalTitulo").textContent = titulo;
+  document.getElementById("pinModalDescripcion").textContent = desc;
+  const inp = document.getElementById("pinModalInput");
+  inp.value = "";
+  document.getElementById("pinModalError").style.display = "none";
+  document.getElementById("modalPinOverlay").classList.add("active");
+  setTimeout(()=>inp.focus(), 60);
+}
+function cerrarModalPin(){
+  document.getElementById("modalPinOverlay").classList.remove("active");
+  pinCallbackActual = null;
+}
+function confirmarModalPin(){
+  const inp = document.getElementById("pinModalInput");
+  if(inp.value.trim() === pinClaveEsperada){
+    const cb = pinCallbackActual;
+    cerrarModalPin();
+    if(cb) cb();
+  } else {
+    document.getElementById("pinModalError").style.display = "block";
+    inp.value = "";
+    inp.focus();
+  }
+}
+
 function setReadMode(){
-  isAdmin = false;
-  document.getElementById('btnReadMode').classList.add('active-mode');
-  document.getElementById('btnAdminMode').classList.remove('active-mode');
-  const indicator = document.getElementById('modeIndicator');
-  indicator.className = 'mode-banner read';
-  indicator.textContent = '📖 Modo Lectura';
-  renderCalendar(document.getElementById('searchInput').value);
-  if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
+  esModoAdmin = false;
+  document.getElementById("btnReadMode").classList.add("active-mode");
+  document.getElementById("btnAdminMode").classList.remove("active-mode");
+  const ind = document.getElementById("modeIndicator");
+  ind.className = "mode-banner read";
+  ind.textContent = "📖 Modo Lectura";
+  renderCalendar();
 }
 
 function promptAdminMode(){
-  if(isAdmin) return;
-  document.getElementById('adminPasswordInput').value = '';
-  document.getElementById('adminErrorMsg').textContent = '';
-  openModal('adminLoginModal');
-  setTimeout(()=>document.getElementById('adminPasswordInput').focus(), 100);
+  if(esModoAdmin) return;
+  pedirClaveEnModal("🔐 Acceso Administrador", "Ingresa clave RBD (25078) para editar o eliminar:", CLAVE_ADMIN, ()=>{
+    esModoAdmin = true;
+    document.getElementById("btnAdminMode").classList.add("active-mode");
+    document.getElementById("btnReadMode").classList.remove("active-mode");
+    const ind = document.getElementById("modeIndicator");
+    ind.className = "mode-banner admin";
+    ind.textContent = "🔓 Modo Administrador Activo";
+    renderCalendar();
+  });
 }
 
-function verifyAdminPassword(e){
-  e.preventDefault();
-  const val = document.getElementById('adminPasswordInput').value.trim();
-  if(val === ADMIN_PASS){
-    isAdmin = true;
-    closeModal('adminLoginModal');
-    document.getElementById('btnAdminMode').classList.add('active-mode');
-    document.getElementById('btnReadMode').classList.remove('active-mode');
-    const indicator = document.getElementById('modeIndicator');
-    indicator.className = 'mode-banner admin';
-    indicator.textContent = '🔓 Modo Administrador Activo';
-    renderCalendar(document.getElementById('searchInput').value);
-    if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
-  } else {
-    document.getElementById('adminErrorMsg').textContent = '❌ Clave incorrecta. Intenta nuevamente.';
-  }
+function ejecutarConClaveAdmin(fn){
+  if(esModoAdmin){ fn(); return; }
+  pedirClaveEnModal("🔐 Acceso Administrador", "Ingresa clave RBD (25078) para continuar:", CLAVE_ADMIN, ()=>{
+    esModoAdmin = true;
+    document.getElementById("btnAdminMode").classList.add("active-mode");
+    document.getElementById("btnReadMode").classList.remove("active-mode");
+    const ind = document.getElementById("modeIndicator");
+    ind.className = "mode-banner admin";
+    ind.textContent = "🔓 Modo Administrador Activo";
+    renderCalendar();
+    fn();
+  });
 }
 
-function updateClock(){
-  const now = new Date();
-  const hours = String(now.getHours()).padStart(2,'0');
-  const minutes = String(now.getMinutes()).padStart(2,'0');
-  const seconds = String(now.getSeconds()).padStart(2,'0');
-  
-  document.getElementById('clockTime').innerHTML = 
-    `${hours}:${minutes}<span class="clock-seconds">:${seconds}</span>`;
-  
-  const options = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
-  document.getElementById('clockDate').textContent = now.toLocaleDateString('es-CL',options);
-}
-setInterval(updateClock,1000);
-updateClock();
+/* ===== MENÚ GESTIÓN ===== */
+const GESTION_BASE = [
+  { icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
+  { icon: "📅", nombre: "CRONOGRAMA ESCUELA", url: "https://docs.google.com/spreadsheets/d/1_aqo98x_q2YSwZynTorhcqM7U7P6LZbZFBl0FdO58B8/edit", base: true },
+  { icon: "📓", nombre: "Bitácora ECCC", url: "https://docs.google.com/spreadsheets/d/1Br1o2RDQQzvCXru2vSGlmhib-MXVTpvQCVHAo3o0yEI/edit", base: true },
+  { icon: "📘", nombre: "LECCIONARIOS_A", url: "https://docs.google.com/spreadsheets/d/10K6uzbyuKpRTJsIGi6i23gM4kVPwxGXsWlaS3fWArfo/edit", base: true },
+  { icon: "📘", nombre: "LECCIONARIOS_B", url: "https://docs.google.com/spreadsheets/d/1hpL0fFKeF4bFW2cfw4YkPVibvdpJmd4dZgRW54a5pHA/edit", base: true },
+  { icon: "👥", nombre: "MATRIZ_FUNCIONARIOS", url: "https://docs.google.com/spreadsheets/d/1smiZeDqVvfbL1ilIlMf0toJCkRP0SzdATZFXkbr4l0g/edit", base: true },
+  { icon: "🌐", nombre: "Inicio - Mateonet", url: "https://web.mateonet.cl", base: true }
+];
+let gestionCustom = JSON.parse(localStorage.getItem("agenda_gestion_custom_items_v1") || "[]");
 
-function formatDateISO(dateObj){
-  const y = dateObj.getFullYear();
-  const m = String(dateObj.getMonth()+1).padStart(2,'0');
-  const d = String(dateObj.getDate()).padStart(2,'0');
-  return `${y}-${m}-${d}`;
-}
-
-function getWeekDays(mondayDate){
-  const dayNames = ['Lunes','Martes','Miércoles','Jueves','Viernes'];
-  const monthShort = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-  const days = [];
-  for(let i=0;i<5;i++){
-    const d = new Date(mondayDate);
-    d.setDate(mondayDate.getDate() + i);
-    days.push({
-      name: `${dayNames[i]} ${d.getDate()} ${monthShort[d.getMonth()]}`,
-      date: formatDateISO(d)
-    });
-  }
-  const friday = new Date(mondayDate);
-  friday.setDate(mondayDate.getDate() + 4);
-  document.getElementById('weekRangeTitle').textContent = 
-    `Semana del ${mondayDate.getDate()} ${monthShort[mondayDate.getMonth()]} - ${friday.getDate()} ${monthShort[friday.getMonth()]} ${friday.getFullYear()}`;
-  return days;
+function toggleMenuGestion(e){
+  if(e) e.stopPropagation();
+  const panel = document.getElementById("gestionMenuPanel");
+  const todos = [...GESTION_BASE, ...gestionCustom];
+  panel.innerHTML = todos.map(it => `
+    <a class="gestion-menu-item" href="${it.url}" target="_blank" rel="noopener noreferrer">
+      <span class="gestion-item-label">${it.icon || "🔗"} ${it.nombre}</span>
+      ${!it.base ? `<button class="gestion-item-del" onclick="event.preventDefault();event.stopPropagation();eliminarItemGestion('${it.id}')">✕</button>` : ""}
+    </a>
+  `).join("") + `
+    <hr class="gestion-divider">
+    <button class="btn btn-primary" style="width:100%;font-size:0.82rem;padding:0.4rem" onclick="document.getElementById('gestionMenuPanel').classList.remove('open');document.getElementById('modalGestionAddOverlay').classList.add('active')">➕ Agregar Enlace</button>
+  `;
+  panel.classList.toggle("open");
 }
 
-function changeWeek(offsetDays){
-  currentMonday.setDate(currentMonday.getDate() + offsetDays);
-  renderCalendar(document.getElementById('searchInput').value);
+function guardarItemGestion(){
+  const nombre = document.getElementById("gestionNombreInput").value.trim();
+  let url = document.getElementById("gestionUrlInput").value.trim();
+  if(!nombre || !url) return alert("Completa nombre y enlace.");
+  if(!/^https?:\/\//i.test(url)) url = "https://" + url;
+  gestionCustom.push({ id: "g_" + Date.now(), icon: "🔗", nombre, url, base: false });
+  localStorage.setItem("agenda_gestion_custom_items_v1", JSON.stringify(gestionCustom));
+  document.getElementById("gestionNombreInput").value = "";
+  document.getElementById("gestionUrlInput").value = "";
+  document.getElementById("modalGestionAddOverlay").classList.remove("active");
 }
 
+function eliminarItemGestion(id){
+  gestionCustom = gestionCustom.filter(x => x.id !== id);
+  localStorage.setItem("agenda_gestion_custom_items_v1", JSON.stringify(gestionCustom));
+  toggleMenuGestion();
+}
+
+document.addEventListener("click", e => {
+  const drop = document.getElementById("gestionDropdown");
+  if(drop && !drop.contains(e.target)) document.getElementById("gestionMenuPanel").classList.remove("open");
+});
+
+/* ===== RENDERIZADO SEMANAL ===== */
+function changeWeek(offset){
+  currentMonday.setDate(currentMonday.getDate() + offset);
+  renderCalendar();
+}
 function goToday(){
-  currentMonday = new Date(2026, 10, 30);
-  switchView('semanal', document.querySelector('[data-view="semanal"]'));
-  renderCalendar(document.getElementById('searchInput').value);
+  currentMonday = getMonday(new Date());
+  switchView("semanal", document.querySelector('[data-view="semanal"]'));
+  renderCalendar();
 }
 
-function renderCalendar(filter=''){
-  const grid = document.getElementById('calendarGrid');
-  const days = getWeekDays(currentMonday);
+function renderCalendar(){
+  const grid = document.getElementById("calendarGrid");
+  const todayKey = formatDateKey(new Date());
+  const weekDates = [];
+  for(let i=0; i<5; i++){
+    const d = new Date(currentMonday);
+    d.setDate(currentMonday.getDate() + i);
+    weekDates.push(d);
+  }
 
-  grid.innerHTML = days.map(day=>{
-    const isToday = day.date === todayStr;
-    const dayEvents = events
-      .filter(e=>e.date===day.date && (e.title.toLowerCase().includes(filter.toLowerCase()) || e.category.toLowerCase().includes(filter.toLowerCase())))
-      .sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
-    
-    let eventsHTML = '';
-    if(dayEvents.length===0){
-      eventsHTML = '<div class="no-events">Sin compromisos</div>';
+  document.getElementById("weekRangeTitle").textContent =
+    `Semana del ${weekDates[0].getDate()} ${monthNames[weekDates[0].getMonth()]} - ${weekDates[4].getDate()} ${monthNames[weekDates[4].getMonth()]} ${weekDates[4].getFullYear()}`;
+
+  grid.innerHTML = weekDates.map((d, idx) => {
+    const key = formatDateKey(d);
+    const hol = holidaysChile[key];
+    const isToday = (key === todayKey);
+    const dayTasks = tasks
+      .filter(t => t.date === key && (t.category || "Laboral").toLowerCase() === "laboral")
+      .sort((a,b) => (a.timeMinutos || 9999) - (b.timeMinutos || 9999));
+
+    let cardsHtml = "";
+    if(dayTasks.length === 0){
+      cardsHtml = `<div class="no-events">Sin compromisos</div>`;
     } else {
-      eventsHTML = dayEvents.map(ev=>`
-        <div class="event-card priority-${ev.priority} ${ev.completed?'completed-card':''}" onclick="toggleComplete(${ev.id})" title="Clic para marcar como completado/pendiente">
-          <div class="event-top-row">
-            <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
-            ${isAdmin ? `
+      cardsHtml = dayTasks.map(t => {
+        const prio = t.priority || "Media";
+        const isDone = (t.status === "managed");
+        const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Crono";
+        const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
+
+        return `
+          <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
+            <div class="event-top-row">
+              <div class="event-title">${isDone ? '✓ ' : ''}${t.subject}${clipTag}</div>
               <div class="admin-card-actions" onclick="event.stopPropagation()">
-                <button class="icon-action-btn edit-btn" onclick="openEditEventModal(${ev.id})" title="Modificar evento">✏️</button>
-                <button class="icon-action-btn del-btn" onclick="deleteEvent(${ev.id})" title="Eliminar evento">🗑️</button>
+                <button class="icon-action-btn check-btn ${isDone ? 'done' : ''}" onclick="toggleRealizadoDirecto('${t.id}')" title="Realizado / Pendiente">✓</button>
+                ${esModoAdmin ? `
+                  <button class="icon-action-btn edit-btn" onclick="abrirEdicionPorId('${t.id}')" title="Editar">✏️</button>
+                  <button class="icon-action-btn del-btn" onclick="eliminarPorId('${t.id}')" title="Eliminar">🗑️</button>
+                ` : ""}
               </div>
-            ` : ''}
+            </div>
+            <div class="event-info-row">
+              <span class="event-organizer">👤 ${t.sender || 'General'}</span>
+              <span class="event-time">${horaTag}</span>
+            </div>
           </div>
-          <div class="event-info-row">
-            <span class="event-organizer">👤 ${ev.category}</span>
-            ${ev.time?`<span class="event-time">🕐 ${ev.time}</span>`:''}
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join("");
     }
 
     return `
-      <div class="day-column ${isToday?'today':''}">
-        <div class="day-header ${isToday?'today':''}">
-          <span>${day.name}</span>
-          ${isToday?'<span class="today-badge">HOY</span>':''}
+      <div class="day-column ${isToday ? 'today' : ''} ${hol ? 'is-holiday-col' : ''}">
+        <div class="day-header ${isToday ? 'today' : ''} ${hol ? 'holiday' : ''}">
+          <span>${dayNames[idx]} ${d.getDate()} ${monthNames[d.getMonth()]}</span>
+          ${hol ? `<span class="holiday-badge">${hol}</span>` : (isToday ? `<span class="today-badge">HOY</span>` : "")}
         </div>
-        <div class="events-container">
-          ${eventsHTML}
-        </div>
+        <div class="events-container">${cardsHtml}</div>
       </div>
     `;
-  }).join('');
-}
+  }).join("");
 
-function toggleComplete(id){
-  const ev = events.find(e=>e.id===id);
-  if(ev){
-    ev.completed = !ev.completed;
-    saveToStorage();
-    renderCalendar(document.getElementById('searchInput').value);
-  }
-}
-
-function deleteEvent(id){
-  if(!isAdmin){
-    promptAdminMode();
-    return;
-  }
-  const ev = events.find(e=>e.id===id);
-  if(ev && confirm(`¿Eliminar el compromiso "${ev.title}"?`)){
-    events = events.filter(e=>e.id!==id);
-    saveToStorage();
-    renderCalendar(document.getElementById('searchInput').value);
-    if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
-  }
-}
-
-function openNewEventModal(prefillTitle=''){
-  if(!isAdmin){
-    promptAdminMode();
-    return;
-  }
-  document.getElementById('eventModalTitle').textContent = '➕ Nuevo Evento';
-  document.getElementById('editingEventId').value = '';
-  document.getElementById('eventTitle').value = prefillTitle;
-  document.getElementById('eventDate').value = todayStr;
-  document.getElementById('eventTime').value = '';
-  document.getElementById('eventCategory').value = '';
-  document.getElementById('eventSummary').value = '';
-  setPriorityUI('medium');
-  openModal('eventFormModal');
-}
-
-function openEditEventModal(id){
-  if(!isAdmin){
-    promptAdminMode();
-    return;
-  }
-  const ev = events.find(e=>e.id===id);
-  if(!ev) return;
-  document.getElementById('eventModalTitle').textContent = '✏️ Modificar Evento';
-  document.getElementById('editingEventId').value = ev.id;
-  document.getElementById('eventTitle').value = ev.title;
-  document.getElementById('eventDate').value = ev.date;
-  document.getElementById('eventTime').value = ev.time || '';
-  document.getElementById('eventCategory').value = ev.category || '';
-  document.getElementById('eventSummary').value = ev.summary || '';
-  setPriorityUI(ev.priority || 'medium');
-  openModal('eventFormModal');
-}
-
-function setPriorityUI(p){
-  currentPriority = p;
-  document.querySelectorAll('.priority-option').forEach(o=>{
-    o.classList.remove('selected');
-    if(o.dataset.prio === p) o.classList.add('selected');
-  });
-}
-
-function selectPriority(p,el){
-  setPriorityUI(p);
-}
-
-function saveEvent(e){
-  e.preventDefault();
-  if(!isAdmin){
-    promptAdminMode();
-    return;
-  }
-  const editId = document.getElementById('editingEventId').value;
-  const title = document.getElementById('eventTitle').value;
-  const date = document.getElementById('eventDate').value;
-  const time = document.getElementById('eventTime').value;
-  const category = document.getElementById('eventCategory').value || 'UTP';
-  const summary = document.getElementById('eventSummary').value;
-
-  if(editId){
-    const idx = events.findIndex(ev=>String(ev.id) === String(editId));
-    if(idx !== -1){
-      events[idx] = {
-        ...events[idx],
-        title, date, time, category,
-        priority: currentPriority,
-        summary
-      };
-    }
-  } else {
-    events.push({
-      id: Date.now(),
-      title, date, time, category,
-      priority: currentPriority,
-      summary,
-      completed: false
-    });
-  }
-
-  saveToStorage();
-  closeModal('eventFormModal');
-  renderCalendar(document.getElementById('searchInput').value);
-  if(document.getElementById('view-mensual').classList.contains('active')) renderAllEvents();
-}
-
-function switchView(viewName, btnElement){
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  if(btnElement) btnElement.classList.add('active');
-
-  document.getElementById('view-semanal').style.display = viewName==='semanal' ? 'flex' : 'none';
-  document.querySelectorAll('.secondary-view').forEach(v=>v.classList.remove('active'));
-
-  if(viewName !== 'semanal'){
-    const target = document.getElementById('view-' + viewName);
-    if(target) target.classList.add('active');
-  }
-
-  if(viewName === 'mensual') renderAllEvents();
-  if(viewName === 'tecnico') renderStats();
-  if(viewName === 'bitacora'){
-    document.getElementById('bitacoraText').value = localStorage.getItem('agendaCondellBitacora') || '';
-  }
-}
-
-function renderAllEvents(){
-  const container = document.getElementById('allEventsList');
-  const sorted = [...events].sort((a,b)=>a.date.localeCompare(b.date));
-  container.innerHTML = sorted.map(ev=>`
-    <div class="event-card priority-${ev.priority}" onclick="toggleComplete(${ev.id});renderAllEvents()">
-      <div class="event-top-row">
-        <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
-        ${isAdmin ? `
-          <div class="admin-card-actions" onclick="event.stopPropagation()">
-            <button class="icon-action-btn edit-btn" onclick="openEditEventModal(${ev.id})" title="Modificar">✏️</button>
-            <button class="icon-action-btn del-btn" onclick="deleteEvent(${ev.id})" title="Eliminar">🗑️</button>
-          </div>
-        ` : ''}
-      </div>
-      <div class="event-info-row">
-        <span class="event-organizer">👤 ${ev.category}</span>
-        <span class="event-time">📅 ${ev.date} ${ev.time ? '• ' + ev.time : ''}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderStats(){
-  const total = events.length;
-  const done = events.filter(e=>e.completed).length;
-  const pending = total - done;
-  const urgent = events.filter(e=>e.priority==='high' && !e.completed).length;
-
-  document.getElementById('statsPanel').innerHTML = `
-    <div class="info-box" style="border-color:var(--primary)">
-      <h4>📌 Total Compromisos</h4>
-      <p style="font-size:1.8rem;font-weight:700;color:var(--text)">${total}</p>
-    </div>
-    <div class="info-box" style="border-color:var(--low)">
-      <h4>✅ Completados</h4>
-      <p style="font-size:1.8rem;font-weight:700;color:#059669">${done}</p>
-    </div>
-    <div class="info-box" style="border-color:var(--medium)">
-      <h4>⏳ Pendientes</h4>
-      <p style="font-size:1.8rem;font-weight:700;color:#D97706">${pending}</p>
-    </div>
-    <div class="info-box" style="border-color:var(--urgent)">
-      <h4>🔴 Urgentes Activos</h4>
-      <p style="font-size:1.8rem;font-weight:700;color:var(--urgent)">${urgent}</p>
-    </div>
+  const weekKeys = new Set(weekDates.map(d => formatDateKey(d)));
+  const weekAll = tasks.filter(t => weekKeys.has(t.date) && (t.category || "Laboral").toLowerCase() === "laboral");
+  const doneCount = weekAll.filter(t => t.status === "managed").length;
+  document.getElementById("weekSummaryStrip").innerHTML = `
+    <span style="color:#B45309">⏳ ${weekAll.length - doneCount} pend.</span>
+    <span style="color:#059669">✅ ${doneCount} listos</span>
   `;
 }
 
-function saveBitacora(){
-  if(!isAdmin){
-    promptAdminMode();
+/* ===== SINCRONIZACIÓN CON GOOGLE SHEETS Y CRONOGRAMA ===== */
+async function sincronizarDesdeSheets(){
+  const btn = document.getElementById("btnSync");
+  if(btn) btn.textContent = "⏳ Sync...";
+  try{
+    const vistos = new Set();
+    const remoteTasks = [];
+
+    try{
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      const rawRows = Array.isArray(data) ? data : (data.datos || []);
+      rawRows.forEach((row, idx) => {
+        const filaNum = row.fila || (Array.isArray(row) ? row[0] : (idx + 2));
+        const asunto = String(row.asunto || (Array.isArray(row) ? row[4] : "(Sin asunto)")).trim();
+        const fDoc = row.fechaDoc || (Array.isArray(row) ? row[1] : null);
+        const fValida = parsearFecha(fDoc);
+        if(!fValida) return;
+        const fFinValida = parsearFecha(row.fechaTermino) || fValida;
+
+        const claveUnica = `${fValida}_${normalizarTexto(asunto)}`;
+        if(eventosEliminados.some(e => e.clave === claveUnica || String(e.fila) === String(filaNum))) return;
+        if(vistos.has(claveUnica)) return;
+        vistos.add(claveUnica);
+
+        const horaRaw = String(row.hora || "").match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        const horaFinal = horaRaw ? `${horaRaw[1].padStart(2,'0')}:${horaRaw[2]}` : "";
+        const mins = horaRaw ? (parseInt(horaRaw[1])*60 + parseInt(horaRaw[2])) : 9999;
+        const estado = String(row.estado || (Array.isArray(row) ? row[3] : "")).toLowerCase();
+        const isManaged = (estado === "finalizado" || estado === "gestionado" || estado === "realizado");
+
+        let adjuntos = [];
+        const rawResp = row.respaldos || (Array.isArray(row) ? row[8] : null);
+        if(rawResp){
+          try{ adjuntos = typeof rawResp === "string" ? JSON.parse(rawResp) : rawResp; }
+          catch(e){ adjuntos = [{ url: String(rawResp), nombre: "Documento" }]; }
+        }
+
+        const rango = obtenerFechasRango(fValida, fFinValida);
+        rango.forEach((dia, rIdx) => {
+          remoteTasks.push({
+            id: `remote_${filaNum}_${rIdx}`,
+            groupId: `remote_grp_${filaNum}`,
+            fila: filaNum,
+            date: dia,
+            startDate: fValida,
+            endDate: fFinValida,
+            time: horaFinal,
+            timeMinutos: mins,
+            subject: asunto,
+            sender: row.remitente || (Array.isArray(row) ? row[5] : "General"),
+            detail: row.sintesis || (Array.isArray(row) ? row[6] : ""),
+            accion: row.accionReq || (Array.isArray(row) ? row[7] : ""),
+            priority: row.prioridad || (Array.isArray(row) ? row[2] : "Media"),
+            category: "Laboral",
+            status: isManaged ? "managed" : "pending",
+            respaldos: Array.isArray(adjuntos) ? adjuntos : [adjuntos]
+          });
+        });
+      });
+    }catch(e){ console.warn("Sync principal:", e); }
+
+    // Sincronizar Cronograma Escuela Carlos Condell
+    const eventosCrono = [];
+    try{
+      const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
+      const dataC = await resC.json();
+      const listaC = Array.isArray(dataC) ? dataC : (dataC.datos || dataC.eventos || []);
+      listaC.forEach((item, idx) => {
+        const fVal = parsearFecha(item.fecha);
+        const tit = String(item.titulo || item.actividad || "").trim();
+        if(!fVal || !tit) return;
+        const clave = `${fVal}_${normalizarTexto(tit)}`;
+        if(vistos.has(clave) || eventosEliminados.some(e => e.clave === clave)) return;
+        vistos.add(clave);
+        eventosCrono.push({
+          id: `crono_${idx}`,
+          groupId: `crono_grp_${idx}`,
+          date: fVal,
+          startDate: fVal,
+          endDate: fVal,
+          time: "",
+          timeMinutos: 500,
+          subject: tit,
+          sender: item.responsables || "Cronograma Escolar",
+          detail: item.observaciones || "Actividad programada en Cronograma Escuela.",
+          accion: item.observaciones || "Ejecutar actividad según cronograma.",
+          priority: "Media",
+          category: "Laboral",
+          status: "pending",
+          respaldos: []
+        });
+      });
+    }catch(e){ console.warn("Sync cronograma:", e); }
+
+    const locales = tasks.filter(t => !t.fila && String(t.id).startsWith("local_") && !vistos.has(`${t.date}_${normalizarTexto(t.subject)}`));
+    tasks = [...remoteTasks, ...eventosCrono, ...locales];
+    localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+    renderCalendar();
+  } finally {
+    if(btn) btn.textContent = "🔄 Sincronizar";
+  }
+}
+
+/* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN DE EVENTOS ===== */
+function openDetail(id){
+  currentEventId = id;
+  const t = tasks.find(x => x.id === id);
+  if(!t) return;
+  document.getElementById("dtTitle").textContent = t.subject;
+  document.getElementById("dtSender").textContent = t.sender || "General";
+  document.getElementById("dtDateTime").textContent = `${t.date} | ${t.time ? t.time + ' hrs' : 'Cronograma'}`;
+  document.getElementById("dtDetail").textContent = t.detail || "Sin síntesis.";
+  document.getElementById("dtAccion").textContent = t.accion || "Revisar y gestionar.";
+  document.getElementById("dtPrioBadge").textContent = `Prioridad: ${t.priority || 'Media'}`;
+  document.getElementById("dtStateBadge").textContent = t.status === "managed" ? "✅ Realizado" : "⏳ Pendiente";
+  document.getElementById("btnToggleRealizado").textContent = t.status === "managed" ? "↩ Reabrir" : "✓ Realizado";
+
+  const rCont = document.getElementById("dtRespaldosContainer");
+  const rList = document.getElementById("dtRespaldosList");
+  rList.innerHTML = "";
+  if(t.respaldos && t.respaldos.length > 0){
+    t.respaldos.forEach(f => {
+      const a = document.createElement("a");
+      a.className = "badge-file";
+      a.textContent = `📎 ${f.nombre || 'Documento'}`;
+      a.href = f.url || (f.base64 ? `data:${f.mimeType || 'text/plain'};base64,${f.base64}` : "#");
+      a.target = "_blank";
+      rList.appendChild(a);
+    });
+    rCont.style.display = "flex";
+  } else {
+    rCont.style.display = "none";
+  }
+  document.getElementById("modalDetailOverlay").classList.add("active");
+}
+function closeDetailModal(){ document.getElementById("modalDetailOverlay").classList.remove("active"); }
+
+function selectPriority(p){
+  selectedPriority = p;
+  document.querySelectorAll(".priority-option").forEach(el => el.classList.remove("selected"));
+  document.getElementById("prio" + p).classList.add("selected");
+}
+
+function autoCompletarFechaFin(){
+  const ini = document.getElementById("fFechaInicio").value;
+  const fin = document.getElementById("fFechaFin");
+  if(ini && (!fin.value || fin.value < ini)) fin.value = ini;
+}
+
+function procesarArchivosManuales(input){
+  if(!input.files) return;
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      archivosManualesTemporales.push({
+        nombre: file.name,
+        mimeType: file.type || "application/octet-stream",
+        base64: reader.result.split(",")[1],
+        url: ""
+      });
+      document.getElementById("listaArchivosManuales").innerHTML = archivosManualesTemporales.map(a => `<span class="badge-file">📄 ${a.nombre}</span>`).join("");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function abrirModalNuevo(){
+  ejecutarConClaveAdmin(() => {
+    isEditing = false;
+    editEventId = null;
+    document.getElementById("modalTitleStr").textContent = "➕ Nuevo Evento Laboral";
+    document.getElementById("fAsunto").value = "";
+    const hoy = formatDateKey(new Date());
+    document.getElementById("fFechaInicio").value = hoy;
+    document.getElementById("fFechaFin").value = hoy;
+    document.getElementById("fHora").value = "09:00";
+    document.getElementById("fOrganizador").value = "";
+    document.getElementById("fDetalle").value = "";
+    document.getElementById("fAccion").value = "";
+    archivosManualesTemporales = [];
+    document.getElementById("listaArchivosManuales").innerHTML = "";
+    selectPriority("Media");
+    document.getElementById("modalAssistantOverlay").classList.add("active");
+  });
+}
+function closeModal(){ document.getElementById("modalAssistantOverlay").classList.remove("active"); }
+
+function abrirEdicionPorId(id){
+  currentEventId = id;
+  prepararEdicionActual();
+}
+
+function prepararEdicionActual(){
+  ejecutarConClaveAdmin(() => {
+    const t = tasks.find(x => x.id === currentEventId);
+    if(!t) return;
+    isEditing = true;
+    editEventId = t.id;
+    document.getElementById("modalTitleStr").textContent = "✏️ Editar Evento";
+    document.getElementById("fAsunto").value = t.subject || "";
+    document.getElementById("fFechaInicio").value = t.startDate || t.date || "";
+    document.getElementById("fFechaFin").value = t.endDate || t.date || "";
+    document.getElementById("fHora").value = t.time || "09:00";
+    document.getElementById("fOrganizador").value = t.sender || "";
+    document.getElementById("fDetalle").value = t.detail || "";
+    document.getElementById("fAccion").value = t.accion || "";
+    archivosManualesTemporales = t.respaldos ? [...t.respaldos] : [];
+    document.getElementById("listaArchivosManuales").innerHTML = archivosManualesTemporales.map(a => `<span class="badge-file">📄 ${a.nombre}</span>`).join("");
+    selectPriority(t.priority || "Media");
+    closeDetailModal();
+    document.getElementById("modalAssistantOverlay").classList.add("active");
+  });
+}
+
+async function guardarEventoManual(){
+  const asunto = document.getElementById("fAsunto").value.trim();
+  const fInicio = document.getElementById("fFechaInicio").value;
+  const fTermino = document.getElementById("fFechaFin").value || fInicio;
+  const hora = document.getElementById("fHora").value || "09:00";
+  if(!asunto || !fInicio) return alert("Ingresa asunto y fecha de inicio.");
+
+  const org = document.getElementById("fOrganizador").value.trim() || "General";
+  const sintesis = document.getElementById("fDetalle").value.trim();
+  const accionReq = document.getElementById("fAccion").value.trim();
+  const [hh, mm] = hora.split(":");
+  const mins = parseInt(hh)*60 + parseInt(mm || 0);
+  const dias = obtenerFechasRango(fInicio, fTermino);
+  let filaRemota = "";
+  let grpId = "grp_" + Date.now();
+
+  if(isEditing && editEventId){
+    const orig = tasks.find(x => x.id === editEventId);
+    filaRemota = orig?.fila || "";
+    grpId = orig?.groupId || grpId;
+    tasks = tasks.filter(x => x.id !== editEventId && (!orig?.groupId || x.groupId !== orig.groupId));
+  }
+
+  dias.forEach((dia, idx) => {
+    tasks.push({
+      id: `local_${Date.now()}_${idx}`,
+      groupId: grpId,
+      fila: filaRemota,
+      date: dia,
+      startDate: fInicio,
+      endDate: fTermino,
+      time: hora,
+      timeMinutos: mins,
+      subject: asunto,
+      sender: org,
+      detail: sintesis,
+      accion: accionReq,
+      priority: selectedPriority,
+      category: "Laboral",
+      status: "pending",
+      respaldos: [...archivosManualesTemporales]
+    });
+  });
+
+  localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+  closeModal();
+  renderCalendar();
+
+  try{
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        accion: isEditing ? "editar_evento" : "crear_evento",
+        fila: filaRemota, fechaDoc: fInicio, fechaTermino: fTermino,
+        hora, asunto, remitente: org, prioridad: selectedPriority,
+        sintesis, accionReq, archivos: archivosManualesTemporales
+      })
+    });
+    const resJson = await res.json();
+    if(resJson && resJson.fila_insertada){
+      tasks.forEach(t => { if(t.groupId === grpId) t.fila = resJson.fila_insertada; });
+      localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+    }
+  }catch(e){ console.warn("Guardado remoto:", e); }
+}
+
+function eliminarPorId(id){
+  currentEventId = id;
+  eliminarEventoActual();
+}
+
+function eliminarEventoActual(){
+  ejecutarConClaveAdmin(async () => {
+    const t = tasks.find(x => x.id === currentEventId);
+    if(!t) return;
+    if(!confirm(`¿Eliminar definitivamente "${t.subject}"?`)) return;
+
+    eventosEliminados.push({ clave: `${t.startDate || t.date}_${normalizarTexto(t.subject)}`, fila: t.fila || "" });
+    localStorage.setItem("agenda_carlos_condell_eliminados", JSON.stringify(eventosEliminados));
+
+    tasks = tasks.filter(x => x.id !== t.id && (!t.groupId || x.groupId !== t.groupId));
+    localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+    closeDetailModal();
+    renderCalendar();
+
+    try{
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ accion: "eliminar_evento", fila: t.fila || "", fechaDoc: t.startDate || t.date, asunto: t.subject })
+      });
+    }catch(e){}
+  });
+}
+
+function toggleRealizadoDirecto(id){
+  currentEventId = id;
+  toggleRealizadoActual(false);
+}
+
+function toggleRealizadoActual(reabrir){
+  ejecutarConClaveAdmin(async () => {
+    const t = tasks.find(x => x.id === currentEventId);
+    if(!t) return;
+    const nuevoEstado = t.status === "managed" ? "pending" : "managed";
+    tasks.forEach(item => {
+      if(item.id === t.id || (t.groupId && item.groupId === t.groupId)) item.status = nuevoEstado;
+    });
+    localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+    if(reabrir) openDetail(currentEventId);
+    renderCalendar();
+
+    try{
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "actualizar_estado",
+          fila: t.fila || "", fechaDoc: t.startDate || t.date, asunto: t.subject,
+          nuevo_estado: nuevoEstado === "managed" ? "Realizado" : "Pendiente"
+        })
+      });
+    }catch(e){}
+  });
+}
+
+/* ===== VISTAS SECUNDARIAS (MENSUAL, PANEL TÉCNICO, BITÁCORA) ===== */
+function switchView(viewName, btn){
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+
+  document.getElementById("view-semanal").style.display = viewName === "semanal" ? "flex" : "none";
+  document.querySelectorAll(".secondary-view").forEach(v => v.classList.remove("active"));
+  if(viewName !== "semanal") document.getElementById("view-" + viewName).classList.add("active");
+
+  if(viewName === "mensual") renderizarCalendarioMensual();
+  if(viewName === "tecnico"){
+    renderizarBibliotecaPanelTecnico();
+    sincronizarPanelTecnicoDrive(false);
+  }
+  if(viewName === "bitacora") renderizarBitacora(false);
+}
+
+/* ===== CALENDARIO MENSUAL ===== */
+function cambiarMesCalendario(delta){
+  mesCalendarioActual.setMonth(mesCalendarioActual.getMonth() + delta);
+  renderizarCalendarioMensual();
+}
+function irHoyCalendarioMensual(){
+  mesCalendarioActual = new Date();
+  renderizarCalendarioMensual();
+}
+function renderizarCalendarioMensual(){
+  const grid = document.getElementById("calMensualGrid");
+  const y = mesCalendarioActual.getFullYear();
+  const m = mesCalendarioActual.getMonth();
+  document.getElementById("calMensualTitulo").textContent = `📆 ${mesesLargos[m]} de ${y}`;
+  grid.innerHTML = "";
+
+  const todayKey = formatDateKey(new Date());
+  const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+  const totalDias = new Date(y, m + 1, 0).getDate();
+
+  for(let i=0; i<offset; i++){
+    grid.innerHTML += `<div class="cal-cell empty"></div>`;
+  }
+  for(let dia=1; dia<=totalDias; dia++){
+    const fObj = new Date(y, m, dia);
+    const key = formatDateKey(fObj);
+    const hol = holidaysChile[key];
+    const isRed = fObj.getDay() === 0 || Boolean(hol);
+    const isToday = key === todayKey;
+    const evs = tasks.filter(t => t.date === key);
+
+    const cell = document.createElement("div");
+    cell.className = `cal-cell ${isRed ? 'holiday' : ''} ${isToday ? 'today' : ''}`;
+    cell.onclick = () => {
+      currentMonday = getMonday(fObj);
+      switchView("semanal", document.querySelector('[data-view="semanal"]'));
+      renderCalendar();
+    };
+    cell.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="cal-num">${dia}</span>
+        ${hol ? `<span class="holiday-badge">${hol}</span>` : ""}
+      </div>
+      ${evs.slice(0,2).map(e => `<div class="cal-mini-tag ${e.priority || 'Media'}">${e.subject}</div>`).join("")}
+      ${evs.length > 2 ? `<div style="font-size:0.7rem;font-weight:700;color:var(--primary)">+${evs.length - 2} más</div>` : ""}
+    `;
+    grid.appendChild(cell);
+  }
+}
+
+/* ===== PANEL TÉCNICO (BIBLIOTECA GOOGLE DRIVE A-Z) ===== */
+async function sincronizarPanelTecnicoDrive(alertar){
+  const st = document.getElementById("biblioSyncStatus");
+  if(st) st.textContent = "⏳ Sincronizando con Google Drive...";
+  try{
+    const res = await fetch(PANEL_TECNICO_API_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if(data.status === "ok" && Array.isArray(data.documentos)){
+      documentosBiblioteca = data.documentos;
+      localStorage.setItem("agenda_panel_tecnico_drive_cache", JSON.stringify(documentosBiblioteca));
+      renderizarBibliotecaPanelTecnico();
+    }
+    if(st) st.textContent = `✅ Google Drive (${documentosBiblioteca.length} archivo(s) • A – Z)`;
+  }catch(e){
+    if(st) st.textContent = "⚠️ Mostrando copia local";
+    if(alertar) alert("Error al conectar con Drive: " + e.message);
+  }
+}
+
+function agruparDocumentosPorBoton(){
+  const mapa = new Map();
+  documentosBiblioteca.forEach(doc => {
+    if(String(doc.nombre || "").startsWith("[Gestión] ")) return;
+    const clave = normalizarTexto(doc.nombre || "Documento");
+    if(!mapa.has(clave)) mapa.set(clave, { clave, nombre: doc.nombre, color: doc.color || "#1D4ED8", archivos: [] });
+    mapa.get(clave).archivos.push(doc);
+  });
+  return Array.from(mapa.values()).sort((a,b) => a.nombre.localeCompare(b.nombre, "es"));
+}
+
+function renderizarBibliotecaPanelTecnico(){
+  const grid = document.getElementById("biblioGridContainer");
+  const q = normalizarTexto(document.getElementById("biblioFiltroInput").value);
+  let grupos = agruparDocumentosPorBoton();
+  if(q){
+    grupos = grupos.filter(g => normalizarTexto(g.nombre).includes(q) || g.archivos.some(a => normalizarTexto(a.archivoNombre).includes(q)));
+  }
+  document.getElementById("biblioMatchCount").textContent = `${grupos.length} botón(es)`;
+
+  if(grupos.length === 0){
+    grid.innerHTML = `<div class="no-events">No hay documentos para mostrar.</div>`;
     return;
   }
-  localStorage.setItem('agendaCondellBitacora', document.getElementById('bitacoraText').value);
-  const msg = document.getElementById('bitacoraSavedMsg');
-  msg.textContent = '✓ Bitácora guardada correctamente.';
-  setTimeout(()=>msg.textContent='', 3000);
-}
 
-function openAssistant(){
-  const pending = events.filter(e=>!e.completed);
-  const urgent = pending.filter(e=>e.priority==='high');
-  let html = `<p>Tienes <strong>${pending.length}</strong> compromisos pendientes en total, de los cuales <strong>${urgent.length}</strong> son de prioridad urgente:</p><ul style="margin:0.75rem 0 0 1.2rem">`;
-  pending.forEach(e=>{
-    html += `<li><strong>${e.date}</strong> (${e.time || 'Sin hora'}): ${e.title} — <em>${e.category}</em></li>`;
+  grid.innerHTML = "";
+  let letraActual = "";
+  grupos.forEach(grp => {
+    const letra = normalizarTexto(grp.nombre).charAt(0).toUpperCase() || "#";
+    if(letra !== letraActual){
+      letraActual = letra;
+      grid.innerHTML += `<div class="biblio-alpha-header"><span class="biblio-alpha-badge">${letraActual}</span><div class="biblio-alpha-line"></div></div>`;
+    }
+    const card = document.createElement("button");
+    card.className = "biblio-btn-card";
+    card.style.background = grp.color;
+    card.style.color = "#fff";
+    card.onclick = () => abrirVisorBibliotecaPorGrupo(grp.clave);
+    card.innerHTML = `<span>📄 ${grp.nombre}</span>${grp.archivos.length > 1 ? `<span class="biblio-badge-count">${grp.archivos.length} archivos</span>` : ""}`;
+    grid.appendChild(card);
   });
-  html += '</ul>';
-  document.getElementById('assistantContent').innerHTML = html;
-  openModal('assistantModal');
 }
 
-function exportBackup(){
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(events, null, 2));
-  const a = document.createElement('a');
-  a.setAttribute("href", dataStr);
-  a.setAttribute("download", `respaldo_agenda_condell_${todayStr}.json`);
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+function abrirVisorBibliotecaPorGrupo(clave){
+  const grp = agruparDocumentosPorBoton().find(g => g.clave === clave);
+  if(!grp) return;
+  grupoVisorActual = grp;
+  indiceArchivoVisorActual = 0;
+  const header = document.getElementById("visorBiblioHeader");
+  header.style.background = grp.color;
+  header.style.color = "#fff";
+  document.getElementById("visorBiblioTitulo").textContent = `📄 ${grp.nombre}`;
+  renderizarVisorContenido();
+  document.getElementById("modalVisorBibliotecaOverlay").classList.add("active");
 }
 
-function openModal(id){document.getElementById(id).classList.add('active')}
-function closeModal(id){document.getElementById(id).classList.remove('active')}
+function renderizarVisorContenido(){
+  const doc = grupoVisorActual.archivos[indiceArchivoVisorActual];
+  document.getElementById("visorBiblioSubtitulo").textContent = `Archivo ${indiceArchivoVisorActual + 1} de ${grupoVisorActual.archivos.length}: ${doc.archivoNombre}`;
+  const tabs = document.getElementById("visorBiblioTabs");
+  if(grupoVisorActual.archivos.length > 1){
+    tabs.style.display = "flex";
+    tabs.innerHTML = grupoVisorActual.archivos.map((a, i) => `
+      <button class="btn ${i === indiceArchivoVisorActual ? 'btn-primary' : 'btn-secondary'}" style="padding:0.3rem 0.6rem;font-size:0.78rem" onclick="indiceArchivoVisorActual=${i};renderizarVisorContenido()">${i+1}. ${a.archivoNombre}</button>
+    `).join("");
+  } else {
+    tabs.style.display = "none";
+  }
+  const cont = document.getElementById("visorBiblioContenido");
+  cont.innerHTML = doc.urlVer
+    ? `<iframe src="${doc.urlVer}" style="width:100%;height:100%;border:none" allow="autoplay"></iframe>`
+    : `<div class="no-events">Usa el botón Descargar para abrir ${doc.archivoNombre}</div>`;
+}
 
-document.getElementById('searchInput').addEventListener('input',e=>{
-  renderCalendar(e.target.value);
+function cerrarVisorBiblioteca(){
+  document.getElementById("modalVisorBibliotecaOverlay").classList.remove("active");
+  document.getElementById("visorBiblioContenido").innerHTML = "";
+}
+function descargarDocumentoBibliotecaActual(){
+  const doc = grupoVisorActual?.archivos[indiceArchivoVisorActual];
+  if(doc?.urlDescargar) window.open(doc.urlDescargar, "_blank");
+}
+
+function abrirEditorBiblioteca(grp = null){
+  ejecutarConClaveAdmin(() => {
+    editandoGrupoNombre = grp ? grp.clave : null;
+    archivosNuevosBiblio = [];
+    archivosExistentesEnEdicion = grp ? [...grp.archivos] : [];
+    document.getElementById("editorBiblioTitulo").textContent = grp ? "✏️ Editar Botón" : "➕ Subir Documento a Panel Técnico";
+    document.getElementById("biblioNombreInput").value = grp ? grp.nombre : "";
+    document.getElementById("biblioColorCustom").value = grp ? grp.color : "#1D4ED8";
+    document.getElementById("biblioColaArchivosNuevos").innerHTML = "";
+    const boxEx = document.getElementById("biblioListaExistentesBox");
+    if(archivosExistentesEnEdicion.length > 0){
+      boxEx.style.display = "block";
+      document.getElementById("biblioListaExistentes").innerHTML = archivosExistentesEnEdicion.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
+    } else {
+      boxEx.style.display = "none";
+    }
+    document.getElementById("modalEditorBibliotecaOverlay").classList.add("active");
+  });
+}
+function cerrarEditorBiblioteca(){ document.getElementById("modalEditorBibliotecaOverlay").classList.remove("active"); }
+function editarDocumentoBibliotecaActual(){ if(grupoVisorActual) abrirEditorBiblioteca(grupoVisorActual); }
+
+function agregarArchivosAColaBiblio(input){
+  if(!input.files) return;
+  Array.from(input.files).forEach(f => archivosNuevosBiblio.push(f));
+  document.getElementById("biblioColaArchivosNuevos").innerHTML = archivosNuevosBiblio.map(f => `<div class="badge-file">📄 ${f.name}</div>`).join("");
+}
+
+async function guardarBotonBiblioteca(){
+  const nombre = document.getElementById("biblioNombreInput").value.trim();
+  const color = document.getElementById("biblioColorCustom").value;
+  if(!nombre) return alert("Escribe un nombre para el botón.");
+  if(!editandoGrupoNombre && archivosNuevosBiblio.length === 0) return alert("Selecciona al menos un archivo.");
+
+  const btn = document.getElementById("btnGuardarBiblio");
+  btn.disabled = true;
+  btn.textContent = "⏳ Subiendo a Drive...";
+
+  try{
+    for(let i=0; i<archivosNuevosBiblio.length; i++){
+      const file = archivosNuevosBiblio[i];
+      const base64 = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result.split(",")[1]);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+      await fetch(PANEL_TECNICO_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "guardar_boton",
+          id: `biblio_${Date.now()}_${i}`,
+          nombre, color,
+          archivoNombre: file.name,
+          archivoTipo: file.type || "application/octet-stream",
+          base64
+        })
+      });
+    }
+    cerrarEditorBiblioteca();
+    await sincronizarPanelTecnicoDrive(false);
+  }catch(e){
+    alert("Error al guardar en Drive: " + e.message);
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "💾 Guardar en Google Drive";
+  }
+}
+
+function eliminarDocumentoBibliotecaActual(){
+  if(!grupoVisorActual) return;
+  ejecutarConClaveAdmin(async () => {
+    if(!confirm(`¿Eliminar "${grupoVisorActual.nombre}" de Google Drive?`)) return;
+    const ids = grupoVisorActual.archivos.map(a => a.id);
+    cerrarVisorBiblioteca();
+    for(const id of ids){
+      await fetch(PANEL_TECNICO_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ accion: "eliminar_boton", id })
+      });
+    }
+    await sincronizarPanelTecnicoDrive(false);
+  });
+}
+
+/* ===== ASISTENTE AIA (OCR LOCAL + GROQ) ===== */
+function abrirModalIA(){
+  iaPendientes = null;
+  eventosDetectadosIA = [];
+  document.getElementById("iaArchivoInfo").style.display = "none";
+  document.getElementById("iaEstado").style.display = "none";
+  document.getElementById("iaContenedorResultados").style.display = "none";
+  document.getElementById("btnAnalizarSeguroIA").disabled = true;
+  document.getElementById("modalIAOverlay").classList.add("active");
+}
+function cerrarModalIA(){ document.getElementById("modalIAOverlay").classList.remove("active"); }
+
+function procesarArchivoSeleccionado(input){
+  if(input.files && input.files.length > 0){
+    const blobs = Array.from(input.files);
+    iaPendientes = { blobs, nombres: blobs.map(b => b.name) };
+    const info = document.getElementById("iaArchivoInfo");
+    info.style.display = "block";
+    info.textContent = "📎 Listo: " + iaPendientes.nombres.join(", ");
+    document.getElementById("btnAnalizarSeguroIA").disabled = false;
+  }
+}
+
+async function pegarCapturaIA(){
+  try{
+    const items = await navigator.clipboard.read();
+    for(const item of items){
+      const imgType = item.types.find(t => t.startsWith("image/"));
+      if(imgType){
+        const blob = await item.getType(imgType);
+        iaPendientes = { blobs: [blob], nombres: ["Captura_pegada.jpg"] };
+        const info = document.getElementById("iaArchivoInfo");
+        info.style.display = "block";
+        info.textContent = "📎 Captura lista para analizar.";
+        document.getElementById("btnAnalizarSeguroIA").disabled = false;
+        return;
+      }
+    }
+    alert("Copia una imagen primero (Win + Shift + S) y presiona Ctrl + V.");
+  }catch(e){
+    alert("Presiona Ctrl + V directamente sobre esta ventana.");
+  }
+}
+
+window.addEventListener("paste", e => {
+  if(!document.getElementById("modalIAOverlay").classList.contains("active")) return;
+  const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+  for(const item of items){
+    if(item.type.includes("image")){
+      const blob = item.getAsFile();
+      iaPendientes = { blobs: [blob], nombres: ["Captura_pegada.jpg"] };
+      const info = document.getElementById("iaArchivoInfo");
+      info.style.display = "block";
+      info.textContent = "📎 Captura lista para analizar.";
+      document.getElementById("btnAnalizarSeguroIA").disabled = false;
+      break;
+    }
+  }
 });
 
-function toggleFocus(){
-  const container = document.getElementById('mainContainer');
-  const sidebar = document.getElementById('sidebarPanel');
-  const headerRight = document.querySelector('.header-right');
-  const isFocus = container.classList.toggle('focus-active');
-  sidebar.style.display = isFocus ? 'none' : 'flex';
-  headerRight.style.display = isFocus ? 'none' : 'flex';
+function cargarScriptExterno(url){
+  return new Promise((res, rej) => {
+    if(document.querySelector(`script[src="${url}"]`)) return res();
+    const s = document.createElement("script");
+    s.src = url; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
 }
 
-document.querySelectorAll('.modal-overlay').forEach(overlay=>{
-  overlay.addEventListener('click',e=>{
-    if(e.target===overlay) overlay.classList.remove('active');
+async function analizarPendientesIA(){
+  if(!iaPendientes) return;
+  const btn = document.getElementById("btnAnalizarSeguroIA");
+  const st = document.getElementById("iaEstado");
+  btn.disabled = true;
+  st.style.display = "block";
+  st.textContent = "⏳ Extrayendo texto localmente...";
+
+  try{
+    const partes = [];
+    for(let i=0; i<iaPendientes.blobs.length; i++){
+      const b = iaPendientes.blobs[i];
+      const nom = iaPendientes.nombres[i];
+      if(b.type === "application/pdf" || nom.endsWith(".pdf")){
+        await cargarScriptExterno("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const pdf = await window.pdfjsLib.getDocument({ data: await b.arrayBuffer() }).promise;
+        let txt = "";
+        for(let p=1; p<=Math.min(pdf.numPages, 15); p++){
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          txt += " " + content.items.map(it => it.str).join(" ");
+        }
+        partes.push({ text: `PDF (${nom}):\n${txt}` });
+      } else {
+        await cargarScriptExterno("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+        const urlObj = URL.createObjectURL(b);
+        const worker = await window.Tesseract.createWorker("spa");
+        const ret = await worker.recognize(urlObj);
+        await worker.terminate();
+        URL.revokeObjectURL(urlObj);
+        partes.push({ text: `Imagen (${nom}):\n${ret.data.text}` });
+      }
+    }
+
+    st.textContent = "⚡ Analizando compromiso con Groq...";
+    const resp = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ accion: "analizar_con_gemini", acceso: "25078", partes })
+    });
+    const data = await resp.json();
+    eventosDetectadosIA = data.eventos || [];
+    const lista = document.getElementById("iaListaEventos");
+    lista.innerHTML = eventosDetectadosIA.map((ev, idx) => `
+      <div class="ia-card">
+        <b>📌 Propuesta ${idx + 1}</b>
+        <input class="form-input" value="${ev.asunto || ''}" onchange="eventosDetectadosIA[${idx}].asunto=this.value">
+        <div class="grid-2">
+          <input type="date" class="form-input" value="${ev.fecha || formatDateKey(new Date())}" onchange="eventosDetectadosIA[${idx}].fecha=this.value">
+          <input type="time" class="form-input" value="${ev.hora || '09:00'}" onchange="eventosDetectadosIA[${idx}].hora=this.value">
+        </div>
+        <input class="form-input" value="${ev.organizador || 'General'}" onchange="eventosDetectadosIA[${idx}].organizador=this.value">
+      </div>
+    `).join("") || "<div class='no-events'>No se detectaron eventos accionables.</div>";
+
+    document.getElementById("iaContenedorResultados").style.display = "flex";
+    st.textContent = "✅ Análisis completado.";
+  }catch(e){
+    st.textContent = "❌ Error: " + e.message;
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function guardarEventosDetectadosIA(){
+  for(const ev of eventosDetectadosIA){
+    const fKey = parsearFecha(ev.fecha) || formatDateKey(new Date());
+    const hora = ev.hora || "09:00";
+    const [hh, mm] = hora.split(":");
+    tasks.push({
+      id: "local_ia_" + Date.now() + Math.random(),
+      date: fKey, startDate: fKey, endDate: fKey,
+      time: hora, timeMinutos: parseInt(hh)*60 + parseInt(mm || 0),
+      subject: ev.asunto || "Compromiso IA",
+      sender: ev.organizador || "General",
+      detail: ev.sintesis || "",
+      accion: ev.accion || "Gestionar",
+      priority: ev.prioridad || "Media",
+      category: "Laboral",
+      status: "pending",
+      respaldos: []
+    });
+    await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        accion: "crear_evento", fechaDoc: fKey, fechaTermino: fKey,
+        hora, asunto: ev.asunto, remitente: ev.organizador || "General",
+        prioridad: ev.prioridad || "Media", sintesis: ev.sintesis || "", accionReq: ev.accion || ""
+      })
+    });
+  }
+  localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+  cerrarModalIA();
+  renderCalendar();
+}
+
+/* ===== BITÁCORA, BÚSQUEDA Y RESPALDO ===== */
+function renderizarBitacora(soloDup){
+  const q = normalizarTexto(document.getElementById("bitacoraSearch").value);
+  let list = tasks.filter(t => !q || normalizarTexto(`${t.subject} ${t.sender}`).includes(q));
+  if(soloDup){
+    const count = {};
+    tasks.forEach(t => { const k = `${t.date}_${normalizarTexto(t.subject)}`; count[k] = (count[k] || 0) + 1; });
+    list = list.filter(t => count[`${t.date}_${normalizarTexto(t.subject)}`] > 1);
+  }
+  list.sort((a,b) => a.date.localeCompare(b.date));
+  document.getElementById("bitacoraTotal").textContent = `${list.length} compromiso(s)`;
+  document.getElementById("bitacoraListContainer").innerHTML = list.map(t => `
+    <div class="bitacora-row" onclick="openDetail('${t.id}')">
+      <div>
+        <div style="font-weight:700">${t.subject}</div>
+        <div style="font-size:0.8rem;color:var(--text-light)">${t.date} ${t.time ? '• ' + t.time : ''} • ${t.sender || 'General'}</div>
+      </div>
+      <span>${t.status === 'managed' ? '✅' : '⏳'}</span>
+    </div>
+  `).join("") || `<div class="no-events">Sin registros.</div>`;
+}
+
+function ejecutarBusqueda(){
+  const q = normalizarTexto(document.getElementById("searchInput").value);
+  const box = document.getElementById("searchResultsBox");
+  if(!q){ box.style.display = "none"; return; }
+  const matches = tasks.filter(t => normalizarTexto(`${t.subject} ${t.sender} ${t.detail}`).includes(q));
+  box.innerHTML = matches.slice(0,10).map(m => `
+    <div class="search-item" onclick="openDetail('${m.id}');document.getElementById('searchResultsBox').style.display='none'">
+      <div style="font-weight:700">${m.subject}</div>
+      <div style="font-size:0.75rem;color:var(--text-light)">${m.date} • ${m.sender || 'General'}</div>
+    </div>
+  `).join("") || `<div class="search-item">Sin coincidencias</div>`;
+  box.style.display = "block";
+}
+
+function descargarRespaldoJSON(){
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks, null, 2));
+  const a = document.createElement("a");
+  a.href = dataStr;
+  a.download = `respaldo_agenda_condell_${formatDateKey(new Date())}.json`;
+  a.click();
+}
+
+function toggleFocus(){
+  const cont = document.getElementById("mainContainer");
+  const side = document.getElementById("sidebarPanel");
+  const headR = document.querySelector(".header-right");
+  const isF = cont.classList.toggle("focus-active");
+  side.style.display = isF ? "none" : "flex";
+  headR.style.display = isF ? "none" : "flex";
+}
+
+document.querySelectorAll(".modal-overlay").forEach(ov => {
+  ov.addEventListener("click", e => {
+    if(e.target === ov){
+      if(ov.id === "modalVisorBibliotecaOverlay") cerrarVisorBiblioteca();
+      else ov.classList.remove("active");
+    }
   });
 });
 
 renderCalendar();
+sincronizarDesdeSheets();
 </script>
-
 </body>
 </html>
