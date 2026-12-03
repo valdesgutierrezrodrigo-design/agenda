@@ -1,555 +1,936 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda Carlos Condell - San Bernardo</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Carlos Condell - San Bernardo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-        :root {
-            --primary: #4A90E2;
-            --primary-light: #E8F1FB;
-            --secondary: #7B68EE;
-            --success: #5CB85C;
-            --warning: #F0AD4E;
-            --danger: #D9534F;
-            --bg-main: #F8F9FA;
-            --bg-card: #FFFFFF;
-            --text-primary: #2C3E50;
-            --text-secondary: #7F8C8D;
-            --border: #E1E8ED;
-            --shadow: 0 2px 8px rgba(0,0,0,0.08);
-            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
-            --radius: 12px;
-            --transition: all 0.3s ease;
-        }
+:root{
+  --primary:#4A90E2;
+  --primary-dark:#357ABD;
+  --secondary:#7B68EE;
+  --bg:#F0F4F8;
+  --card:#FFFFFF;
+  --text:#1E293B;
+  --text-light:#64748B;
+  --border:#CBD5E1;
+  --urgent:#EF4444;
+  --medium:#F59E0B;
+  --low:#10B981;
+  --urgent-bg:#FEE2E2;
+  --medium-bg:#FEF3C7;
+  --low-bg:#D1FAE5;
+  --shadow:0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-lg:0 10px 25px -5px rgba(0,0,0,0.15);
+  --radius:12px;
+}
 
-        body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-main);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
 
-        /* Header simplificado */
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1.5rem 2rem;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+/* ===== HEADER ===== */
+.header{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  padding:1.2rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  z-index:10;
+}
 
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+.header-left{display:flex;align-items:center;gap:1rem}
+.logo-icon{
+  width:44px;height:44px;
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  backdrop-filter:blur(10px);
+}
+.header-title h1{color:#fff;font-size:1.3rem;font-weight:600}
+.header-title p{color:rgba(255,255,255,0.85);font-size:0.8rem}
 
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+.header-right{display:flex;gap:0.75rem}
 
-        .logo-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
+/* ===== BOTONES CON BORDES ===== */
+.btn{
+  padding:0.55rem 1.2rem;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:0.88rem;
+  font-weight:600;
+  transition:all 0.25s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  text-decoration:none;
+  font-family:inherit;
+}
 
-        .logo-text h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.2rem;
-        }
+/* Botón bordeado primario */
+.btn-bordered{
+  background:transparent;
+  color:#fff;
+  border:2px solid rgba(255,255,255,0.6);
+  backdrop-filter:blur(10px);
+}
+.btn-bordered:hover{
+  background:rgba(255,255,255,0.2);
+  border-color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
 
-        .logo-text p {
-            font-size: 0.85rem;
-            opacity: 0.9;
-        }
+/* Botón bordeado claro */
+.btn-bordered-light{
+  background:#fff;
+  color:var(--primary);
+  border:2px solid var(--primary);
+}
+.btn-bordered-light:hover{
+  background:var(--primary);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(74,144,226,0.4);
+}
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+/* Botón bordeado secundario */
+.btn-bordered-secondary{
+  background:#fff;
+  color:var(--secondary);
+  border:2px solid var(--secondary);
+}
+.btn-bordered-secondary:hover{
+  background:var(--secondary);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(123,104,238,0.4);
+}
 
-        .btn {
-            padding: 0.6rem 1.2rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+/* Botón bordeado urgente */
+.btn-bordered-urgent{
+  background:#fff;
+  color:var(--urgent);
+  border:2px solid var(--urgent);
+}
+.btn-bordered-urgent:hover{
+  background:var(--urgent);
+  color:#fff;
+  transform:translateY(-2px);
+}
 
-        .btn-primary {
-            background: white;
-            color: var(--primary);
-        }
+/* Botón bordeado medio */
+.btn-bordered-medium{
+  background:#fff;
+  color:var(--medium);
+  border:2px solid var(--medium);
+}
+.btn-bordered-medium:hover{
+  background:var(--medium);
+  color:#fff;
+  transform:translateY(-2px);
+}
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
+/* Botón bordeado bajo */
+.btn-bordered-low{
+  background:#fff;
+  color:var(--low);
+  border:2px solid var(--low);
+}
+.btn-bordered-low:hover{
+  background:var(--low);
+  color:#fff;
+  transform:translateY(-2px);
+}
 
-        .btn-secondary {
-            background: rgba(255,255,255,0.2);
-            color: white;
-        }
+/* ===== LAYOUT ===== */
+.container{
+  max-width:1440px;
+  margin:2rem auto;
+  padding:0 2rem;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:2rem;
+  align-items:start;
+}
 
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.3);
-        }
+/* ===== SIDEBAR ===== */
+.sidebar{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:1.5rem;
+}
 
-        /* Layout principal */
-        .container {
-            max-width: 1400px;
-            margin: 2rem auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 2rem;
-        }
+.stats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.75rem;
+  margin-bottom:1.5rem;
+}
+.stat-card{
+  background:var(--bg);
+  padding:1rem;
+  border-radius:10px;
+  text-align:center;
+  border:2px solid var(--border);
+  transition:all 0.25s;
+}
+.stat-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.stat-number{font-size:1.6rem;font-weight:700;color:var(--primary)}
+.stat-label{font-size:0.72rem;color:var(--text-light);margin-top:0.2rem;font-weight:500}
 
-        /* Sidebar mejorada */
-        .sidebar {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            height: fit-content;
-            position: sticky;
-            top: 100px;
-        }
+.sidebar-section{margin-bottom:1.5rem}
+.sidebar-title{
+  font-size:0.7rem;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:var(--text-light);
+  margin-bottom:0.75rem;
+  font-weight:700;
+}
 
-        .sidebar-section {
-            margin-bottom: 2rem;
-        }
+.nav-item{
+  display:flex;align-items:center;gap:0.7rem;
+  padding:0.7rem 1rem;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-bottom:0.3rem;
+  color:var(--text);
+  text-decoration:none;
+  font-size:0.9rem;
+  font-weight:500;
+  border:2px solid transparent;
+}
+.nav-item:hover{background:var(--bg);border-color:var(--border)}
+.nav-item.active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary-dark);
+}
+.nav-icon{width:20px;text-align:center;font-size:1rem}
 
-        .sidebar-title {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
+.search-input{
+  width:100%;
+  padding:0.7rem 1rem;
+  border:2px solid var(--border);
+  border-radius:8px;
+  font-size:0.88rem;
+  font-family:inherit;
+  transition:all 0.2s;
+  background:var(--bg);
+}
+.search-input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(74,144,226,0.15);
+  background:#fff;
+}
 
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: var(--transition);
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
-            text-decoration: none;
-        }
+/* ===== MAIN CONTENT CON LUZ DESLIZANTE ===== */
+.main-wrapper{
+  position:relative;
+  padding:3px;
+  border-radius:calc(var(--radius) + 3px);
+  background:transparent;
+  overflow:hidden;
+}
 
-        .nav-item:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
+/* Efecto de luz deslizante */
+.main-wrapper::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 60deg,
+    rgba(102,126,234,0.6) 80deg,
+    rgba(118,75,162,0.9) 90deg,
+    rgba(102,126,234,0.6) 100deg,
+    transparent 120deg,
+    transparent 360deg
+  );
+  animation:rotateLight 4s linear infinite;
+  z-index:0;
+}
 
-        .nav-item.active {
-            background: var(--primary);
-            color: white;
-        }
+@keyframes rotateLight{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
 
-        .nav-icon {
-            width: 20px;
-            text-align: center;
-        }
+.main-content{
+  position:relative;
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:2rem;
+  z-index:1;
+  box-shadow:var(--shadow);
+}
 
-        /* Stats cards */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
+.calendar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:2rem;
+  padding-bottom:1rem;
+  border-bottom:2px solid var(--border);
+}
+.calendar-title{font-size:1.4rem;font-weight:700;color:var(--text)}
 
-        .stat-card {
-            background: var(--bg-main);
-            padding: 1rem;
-            border-radius: 8px;
-            text-align: center;
-        }
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1rem;
+}
 
-        .stat-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
+.day-column{
+  background:var(--bg);
+  border-radius:10px;
+  padding:1rem;
+  min-height:380px;
+  border:2px solid var(--border);
+  transition:all 0.25s;
+}
+.day-column:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.day-column.today{
+  border-color:var(--primary);
+  background:linear-gradient(135deg,#EBF4FF 0%,#F0F4FF 100%);
+  box-shadow:0 0 0 3px rgba(74,144,226,0.15);
+}
 
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: 0.25rem;
-        }
+.day-header{
+  font-weight:700;
+  font-size:0.9rem;
+  margin-bottom:1rem;
+  padding-bottom:0.6rem;
+  border-bottom:2px solid var(--border);
+  color:var(--text);
+}
+.day-header.today{
+  color:var(--primary);
+  border-bottom-color:var(--primary);
+}
 
-        /* Calendar view */
-        .main-content {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 2rem;
-            box-shadow: var(--shadow);
-        }
+/* ===== EVENTOS CON PRIORIDAD ===== */
+.event-card{
+  background:#fff;
+  border-radius:8px;
+  padding:0.85rem;
+  margin-bottom:0.75rem;
+  border-left:5px solid var(--primary);
+  box-shadow:0 2px 4px rgba(0,0,0,0.06);
+  transition:all 0.25s;
+  cursor:pointer;
+  position:relative;
+  border-top:2px solid var(--border);
+  border-right:2px solid var(--border);
+  border-bottom:2px solid var(--border);
+}
 
-        .calendar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--border);
-        }
+.event-card:hover{
+  transform:translateX(4px);
+  box-shadow:var(--shadow-lg);
+}
 
-        .calendar-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
+/* Prioridad ALTA - Rojo */
+.event-card.priority-high{
+  border-left-color:var(--urgent);
+  background:linear-gradient(135deg,#fff 0%,var(--urgent-bg) 100%);
+}
+.event-card.priority-high .event-tag{
+  background:var(--urgent);
+  color:#fff;
+}
+.event-card.priority-high .priority-indicator{
+  background:var(--urgent);
+  color:#fff;
+}
 
-        .calendar-nav {
-            display: flex;
-            gap: 0.5rem;
-        }
+/* Prioridad MEDIA - Amarillo */
+.event-card.priority-medium{
+  border-left-color:var(--medium);
+  background:linear-gradient(135deg,#fff 0%,var(--medium-bg) 100%);
+}
+.event-card.priority-medium .event-tag{
+  background:var(--medium);
+  color:#fff;
+}
+.event-card.priority-medium .priority-indicator{
+  background:var(--medium);
+  color:#fff;
+}
 
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 1rem;
-        }
+/* Prioridad BAJA - Verde */
+.event-card.priority-low{
+  border-left-color:var(--low);
+  background:linear-gradient(135deg,#fff 0%,var(--low-bg) 100%);
+}
+.event-card.priority-low .event-tag{
+  background:var(--low);
+  color:#fff;
+}
+.event-card.priority-low .priority-indicator{
+  background:var(--low);
+  color:#fff;
+}
 
-        .day-column {
-            background: var(--bg-main);
-            border-radius: 8px;
-            padding: 1rem;
-            min-height: 400px;
-        }
+.event-title{
+  font-weight:600;
+  font-size:0.88rem;
+  margin-bottom:0.5rem;
+  color:var(--text);
+  line-height:1.4;
+}
 
-        .day-header {
-            font-weight: 600;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border);
-        }
+.event-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.5rem;
+  flex-wrap:wrap;
+}
 
-        .day-header.today {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
+.event-tag{
+  display:inline-block;
+  padding:0.2rem 0.6rem;
+  border-radius:4px;
+  font-size:0.7rem;
+  font-weight:600;
+  background:var(--primary);
+  color:#fff;
+}
 
-        .event-card {
-            background: white;
-            border-radius: 8px;
-            padding: 0.75rem;
-            margin-bottom: 0.75rem;
-            border-left: 4px solid var(--primary);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            transition: var(--transition);
-            cursor: pointer;
-        }
+.priority-indicator{
+  display:inline-flex;
+  align-items:center;
+  gap:0.3rem;
+  padding:0.2rem 0.5rem;
+  border-radius:4px;
+  font-size:0.68rem;
+  font-weight:600;
+}
 
-        .event-card:hover {
-            transform: translateX(4px);
-            box-shadow: var(--shadow-hover);
-        }
+.event-status{
+  font-size:0.72rem;
+  color:var(--text-light);
+  display:flex;
+  align-items:center;
+  gap:0.3rem;
+}
 
-        .event-card.completed {
-            opacity: 0.6;
-            border-left-color: var(--success);
-        }
+.no-events{
+  color:var(--text-light);
+  text-align:center;
+  margin-top:2rem;
+  font-size:0.85rem;
+  font-style:italic;
+}
 
-        .event-card.high-priority {
-            border-left-color: var(--danger);
-        }
+/* ===== LEGENDA DE PRIORIDADES ===== */
+.priority-legend{
+  display:flex;
+  gap:1rem;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+  padding:1rem;
+  background:var(--bg);
+  border-radius:10px;
+  border:2px solid var(--border);
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:0.82rem;
+  font-weight:500;
+}
+.legend-dot{
+  width:12px;height:12px;
+  border-radius:50%;
+  border:2px solid;
+}
+.legend-dot.high{background:var(--urgent);border-color:#DC2626}
+.legend-dot.medium{background:var(--medium);border-color:#D97706}
+.legend-dot.low{background:var(--low);border-color:#059669}
 
-        .event-card.medium-priority {
-            border-left-color: var(--warning);
-        }
+/* ===== FOCUS BUTTON ===== */
+.focus-btn{
+  position:fixed;
+  bottom:2rem;right:2rem;
+  width:56px;height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  border:3px solid rgba(255,255,255,0.5);
+  cursor:pointer;
+  box-shadow:var(--shadow-lg);
+  font-size:1.4rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;
+  z-index:100;
+}
+.focus-btn:hover{transform:scale(1.1) rotate(15deg)}
 
-        .event-title {
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-bottom: 0.25rem;
-        }
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .container{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .calendar-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .calendar-grid{grid-template-columns:1fr}
+  .header{flex-direction:column;gap:1rem}
+  .container{padding:0 1rem}
+}
 
-        .event-meta {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.event-card{animation:fadeInUp 0.4s ease backwards}
+.event-card:nth-child(1){animation-delay:0.05s}
+.event-card:nth-child(2){animation-delay:0.1s}
+.event-card:nth-child(3){animation-delay:0.15s}
+.event-card:nth-child(4){animation-delay:0.2s}
 
-        .event-tag {
-            display: inline-block;
-            padding: 0.15rem 0.5rem;
-            background: var(--primary-light);
-            color: var(--primary);
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 500;
-        }
+/* ===== MODAL ===== */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(4px);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+.modal-overlay.active{display:flex}
+.modal{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:2rem;
+  max-width:500px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  animation:fadeInUp 0.3s ease;
+}
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  border-bottom:2px solid var(--border);
+}
+.modal-title{font-size:1.2rem;font-weight:700}
+.modal-close{
+  background:none;border:none;
+  font-size:1.5rem;cursor:pointer;
+  color:var(--text-light);
+  width:32px;height:32px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.modal-close:hover{background:var(--bg);color:var(--text)}
 
-        /* Focus mode button */
-        .focus-mode-btn {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: var(--secondary);
-            color: white;
-            border: none;
-            cursor: pointer;
-            box-shadow: var(--shadow-hover);
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
+.form-group{margin-bottom:1rem}
+.form-label{
+  display:block;
+  font-size:0.82rem;
+  font-weight:600;
+  margin-bottom:0.4rem;
+  color:var(--text);
+}
+.form-input,.form-select,.form-textarea{
+  width:100%;
+  padding:0.65rem 0.9rem;
+  border:2px solid var(--border);
+  border-radius:8px;
+  font-size:0.88rem;
+  font-family:inherit;
+  transition:all 0.2s;
+  background:#fff;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(74,144,226,0.15);
+}
+.form-textarea{resize:vertical;min-height:80px}
 
-        .focus-mode-btn:hover {
-            transform: scale(1.1);
-        }
+.priority-selector{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0.5rem;
+}
+.priority-option{
+  padding:0.6rem;
+  border:2px solid var(--border);
+  border-radius:8px;
+  text-align:center;
+  cursor:pointer;
+  font-size:0.82rem;
+  font-weight:600;
+  transition:all 0.2s;
+  background:#fff;
+}
+.priority-option:hover{transform:translateY(-2px)}
+.priority-option.selected.high{border-color:var(--urgent);background:var(--urgent-bg);color:var(--urgent)}
+.priority-option.selected.medium{border-color:var(--medium);background:var(--medium-bg);color:var(--medium)}
+.priority-option.selected.low{border-color:var(--low);background:var(--low-bg);color:var(--low)}
 
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-            
-            .sidebar {
-                position: static;
-            }
-            
-            .calendar-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+.modal-actions{
+  display:flex;
+  gap:0.75rem;
+  justify-content:flex-end;
+  margin-top:1.5rem;
+}
 
-        @media (max-width: 768px) {
-            .calendar-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-
-        /* Animaciones suaves */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .event-card {
-            animation: fadeIn 0.3s ease;
-        }
-
-        /* Modo enfoque */
-        body.focus-mode .sidebar,
-        body.focus-mode .header-actions {
-            display: none;
-        }
-
-        body.focus-mode .container {
-            grid-template-columns: 1fr;
-        }
-    </style>
+/* ===== BADGE HOY ===== */
+.today-badge{
+  display:inline-block;
+  background:var(--primary);
+  color:#fff;
+  padding:0.15rem 0.5rem;
+  border-radius:4px;
+  font-size:0.7rem;
+  font-weight:600;
+  margin-left:0.5rem;
+}
+</style>
 </head>
 <body>
-    <header class="header">
-        <div class="header-content">
-            <div class="logo-section">
-                <div class="logo-icon">📅</div>
-                <div class="logo-text">
-                    <h1>Agenda Carlos Condell</h1>
-                    <p>San Bernardo • RBD 25078</p>
-                </div>
-            </div>
-            <div class="header-actions">
-                <button class="btn btn-secondary">📁 Gestión</button>
-                <button class="btn btn-primary">📅 Calendario</button>
-            </div>
-        </div>
-    </header>
 
-    <div class="container">
-        <aside class="sidebar">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">5</div>
-                    <div class="stat-label">Pendientes</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">0</div>
-                    <div class="stat-label">Completados</div>
-                </div>
-            </div>
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-icon">📅</div>
+    <div class="header-title">
+      <h1>Agenda Carlos Condell</h1>
+      <p>San Bernardo • RBD 25078</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-bordered" onclick="openModal('gestionModal')">📁 Gestión ▾</button>
+    <button class="btn btn-bordered" id="dateDisplay">📅 Miércoles, 3 Dic 2026</button>
+  </div>
+</header>
 
-            <div class="sidebar-section">
-                <div class="sidebar-title">Navegación</div>
-                <a href="#" class="nav-item active">
-                    <span class="nav-icon">📅</span>
-                    <span>Vista Semanal</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">📆</span>
-                    <span>Calendario Mensual</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">🏫</span>
-                    <span>Intranet Docente</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">📊</span>
-                    <span>Panel Técnico</span>
-                </a>
-                <a href="#" class="nav-item">
-                    <span class="nav-icon">📋</span>
-                    <span>Bitácora</span>
-                </a>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Acciones Rápidas</div>
-                <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;">
-                    ➕ Nuevo Evento
-                </button>
-                <button class="btn btn-secondary" style="width: 100%;">
-                    ✨ Asistente IA
-                </button>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Buscar</div>
-                <input type="text" placeholder="Buscar compromiso..." 
-                       style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); 
-                              border-radius: 8px; font-size: 0.9rem;">
-            </div>
-        </aside>
-
-        <main class="main-content">
-            <div class="calendar-header">
-                <h2 class="calendar-title">Semana del 30 Nov - 4 Dic 2026</h2>
-                <div class="calendar-nav">
-                    <button class="btn btn-secondary">◀ Ant</button>
-                    <button class="btn btn-primary">Hoy</button>
-                    <button class="btn btn-secondary">Sig ▶</button>
-                </div>
-            </div>
-
-            <div class="calendar-grid">
-                <div class="day-column">
-                    <div class="day-header">Lunes 30 Nov</div>
-                    <div class="event-card">
-                        <div class="event-title">Reporte Director Evaluación Docente 2026</div>
-                        <div class="event-meta">
-                            <span class="event-tag">Dirección</span>
-                            <span>✓ Completado</span>
-                        </div>
-                    </div>
-                    <div class="event-card">
-                        <div class="event-title">Calificación 5 y 3</div>
-                        <div class="event-meta">
-                            <span class="event-tag">Profesores</span>
-                            <span>✓ Completado</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="day-column">
-                    <div class="day-header">Martes 1 Dic</div>
-                    <div class="event-card">
-                        <div class="event-title">Primero Lee</div>
-                        <div class="event-meta">
-                            <span class="event-tag">SLEP</span>
-                            <span>✓ Completado</span>
-                        </div>
-                    </div>
-                    <div class="event-card">
-                        <div class="event-title">Aniversario del colegio</div>
-                        <div class="event-meta">
-                            <span class="event-tag">Profesores Jefes</span>
-                            <span>✓ Completado</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="day-column">
-                    <div class="day-header">Miércoles 2 Dic</div>
-                    <p style="color: var(--text-secondary); text-align: center; margin-top: 2rem;">
-                        Sin compromisos
-                    </p>
-                </div>
-
-                <div class="day-column">
-                    <div class="day-header today">Jueves 3 Dic • Hoy</div>
-                    <p style="color: var(--text-secondary); text-align: center; margin-top: 2rem;">
-                        Sin compromisos
-                    </p>
-                </div>
-
-                <div class="day-column">
-                    <div class="day-header">Viernes 4 Dic</div>
-                    <div class="event-card">
-                        <div class="event-title">Calificación 5 y 3</div>
-                        <div class="event-meta">
-                            <span class="event-tag">Profesores</span>
-                            <span>✓ Completado</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
+<!-- CONTAINER -->
+<div class="container">
+  
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="pendingCount">5</div>
+        <div class="stat-label">Pendientes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="completedCount">3</div>
+        <div class="stat-label">Completados</div>
+      </div>
     </div>
 
-    <button class="focus-mode-btn" onclick="toggleFocusMode()" title="Modo Enfoque">
-        🎯
-    </button>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navegación</div>
+      <a href="#" class="nav-item active">📅 Vista Semanal</a>
+      <a href="#" class="nav-item">📆 Calendario Mensual</a>
+      <a href="#" class="nav-item">🏫 Intranet Docente</a>
+      <a href="#" class="nav-item">📊 Panel Técnico</a>
+      <a href="#" class="nav-item">📋 Bitácora</a>
+    </div>
 
-    <script>
-        function toggleFocusMode() {
-            document.body.classList.toggle('focus-mode');
-        }
+    <div class="sidebar-section">
+      <div class="sidebar-title">Acciones Rápidas</div>
+      <button class="btn btn-bordered-light" style="width:100%;margin-bottom:0.5rem" onclick="openModal('newEventModal')">
+        ➕ Nuevo Evento
+      </button>
+      <button class="btn btn-bordered-secondary" style="width:100%">
+        ✨ Asistente AIA
+      </button>
+    </div>
 
-        // Animación de entrada suave
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.event-card');
-            cards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.1}s`;
-            });
-        });
-    </script>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Buscar</div>
+      <input type="text" class="search-input" placeholder="🔍 Buscar compromiso..." id="searchInput">
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrapper">
+    <main class="main-content">
+      
+      <div class="calendar-header">
+        <h2 class="calendar-title">Semana del 30 Nov - 4 Dic 2026</h2>
+        <div style="display:flex;gap:0.5rem">
+          <button class="btn btn-bordered-secondary">◀ Ant</button>
+          <button class="btn btn-bordered-light">Hoy</button>
+          <button class="btn btn-bordered-secondary">Sig ▶</button>
+        </div>
+      </div>
+
+      <!-- Leyenda de prioridades -->
+      <div class="priority-legend">
+        <div class="legend-item">
+          <div class="legend-dot high"></div>
+          <span>🔴 Urgente</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot medium"></div>
+          <span>🟡 Intermedio</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot low"></div>
+          <span>🟢 Sin urgencia</span>
+        </div>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="calendar-grid" id="calendarGrid">
+        <!-- Se llena dinámicamente -->
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- BOTÓN FOCUS -->
+<button class="focus-btn" onclick="toggleFocus()" title="Modo Enfoque">🎯</button>
+
+<!-- MODAL NUEVO EVENTO -->
+<div class="modal-overlay" id="newEventModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">➕ Nuevo Evento</h3>
+      <button class="modal-close" onclick="closeModal('newEventModal')">✕</button>
+    </div>
+    <form onsubmit="saveEvent(event)">
+      <div class="form-group">
+        <label class="form-label">Asunto *</label>
+        <input type="text" class="form-input" id="eventTitle" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fecha *</label>
+        <input type="date" class="form-input" id="eventDate" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Hora</label>
+        <input type="time" class="form-input" id="eventTime">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Organizador / Categoría</label>
+        <input type="text" class="form-input" id="eventCategory" placeholder="Ej: Dirección, Profesores...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prioridad *</label>
+        <div class="priority-selector">
+          <div class="priority-option high" onclick="selectPriority('high',this)">🔴 Urgente</div>
+          <div class="priority-option medium selected medium" onclick="selectPriority('medium',this)">🟡 Intermedio</div>
+          <div class="priority-option low" onclick="selectPriority('low',this)">🟢 Baja</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Síntesis</label>
+        <textarea class="form-textarea" id="eventSummary"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Acción requerida</label>
+        <textarea class="form-textarea" id="eventAction"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-bordered-secondary" onclick="closeModal('newEventModal')">Cancelar</button>
+        <button type="submit" class="btn btn-bordered-light">💾 Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL GESTIÓN -->
+<div class="modal-overlay" id="gestionModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">📁 Gestión</h3>
+      <button class="modal-close" onclick="closeModal('gestionModal')">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <button class="btn btn-bordered-light" style="width:100%">🏫 Intranet Docente</button>
+      <button class="btn btn-bordered-secondary" style="width:100%">📊 Panel Técnico</button>
+      <button class="btn btn-bordered-medium" style="width:100%">📋 Bitácora General</button>
+      <button class="btn btn-bordered-low" style="width:100%">💾 Guardar Respaldo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATOS DE EJEMPLO =====
+const events = [
+  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',category:'Dirección',priority:'high',completed:true},
+  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',category:'Profesores',priority:'medium',completed:true},
+  {id:3,title:'Primero Lee',date:'2026-12-01',category:'SLEP',priority:'low',completed:true},
+  {id:4,title:'Aniversario del colegio',date:'2026-12-01',category:'Profesores Jefes',priority:'medium',completed:true},
+  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',category:'UTP',priority:'high',completed:false},
+  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',category:'Profesores',priority:'low',completed:false},
+  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',category:'Dirección',priority:'high',completed:false},
+];
+
+let currentPriority = 'medium';
+const today = '2026-12-03';
+
+// ===== RENDER CALENDARIO =====
+function renderCalendar(filter=''){
+  const grid = document.getElementById('calendarGrid');
+  const days = [
+    {name:'Lunes 30 Nov',date:'2026-11-30'},
+    {name:'Martes 1 Dic',date:'2026-12-01'},
+    {name:'Miércoles 2 Dic',date:'2026-12-02'},
+    {name:'Jueves 3 Dic',date:'2026-12-03'},
+    {name:'Viernes 4 Dic',date:'2026-12-04'},
+  ];
+
+  grid.innerHTML = days.map(day=>{
+    const isToday = day.date === today;
+    const dayEvents = events.filter(e=>e.date===day.date && e.title.toLowerCase().includes(filter.toLowerCase()));
+    
+    let eventsHTML = '';
+    if(dayEvents.length===0){
+      eventsHTML = '<div class="no-events">Sin compromisos</div>';
+    } else {
+      eventsHTML = dayEvents.map(ev=>`
+        <div class="event-card priority-${ev.priority}" onclick="toggleComplete(${ev.id})">
+          <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+          <div class="event-meta">
+            <span class="event-tag">${ev.category}</span>
+            <span class="priority-indicator">${getPriorityLabel(ev.priority)}</span>
+            <span class="event-status">${ev.completed?'✓ Completado':'⏳ Pendiente'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    return `
+      <div class="day-column ${isToday?'today':''}">
+        <div class="day-header ${isToday?'today':''}">
+          ${day.name}
+          ${isToday?'<span class="today-badge">HOY</span>':''}
+        </div>
+        ${eventsHTML}
+      </div>
+    `;
+  }).join('');
+
+  updateStats();
+}
+
+function getPriorityLabel(p){
+  return {high:'🔴 Urgente',medium:'🟡 Medio',low:'🟢 Baja'}[p];
+}
+
+// ===== TOGGLE COMPLETADO =====
+function toggleComplete(id){
+  const ev = events.find(e=>e.id===id);
+  if(ev){
+    ev.completed = !ev.completed;
+    renderCalendar(document.getElementById('searchInput').value);
+  }
+}
+
+// ===== ACTUALIZAR STATS =====
+function updateStats(){
+  const pending = events.filter(e=>!e.completed).length;
+  const completed = events.filter(e=>e.completed).length;
+  document.getElementById('pendingCount').textContent = pending;
+  document.getElementById('completedCount').textContent = completed;
+}
+
+// ===== SELECCIONAR PRIORIDAD =====
+function selectPriority(p,el){
+  currentPriority = p;
+  document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ===== GUARDAR EVENTO =====
+function saveEvent(e){
+  e.preventDefault();
+  const newEvent = {
+    id: Date.now(),
+    title: document.getElementById('eventTitle').value,
+    date: document.getElementById('eventDate').value,
+    category: document.getElementById('eventCategory').value || 'General',
+    priority: currentPriority,
+    completed: false,
+  };
+  events.push(newEvent);
+  closeModal('newEventModal');
+  renderCalendar();
+  e.target.reset();
+  document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
+  document.querySelector('.priority-option.medium').classList.add('selected');
+}
+
+// ===== MODALES =====
+function openModal(id){document.getElementById(id).classList.add('active')}
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+
+// ===== BÚSQUEDA =====
+document.getElementById('searchInput').addEventListener('input',e=>{
+  renderCalendar(e.target.value);
+});
+
+// ===== FOCUS MODE =====
+function toggleFocus(){
+  document.body.classList.toggle('focus-mode');
+  const sidebar = document.querySelector('.sidebar');
+  const headerRight = document.querySelector('.header-right');
+  if(document.body.classList.contains('focus-mode')){
+    sidebar.style.display='none';
+    headerRight.style.display='none';
+    document.querySelector('.container').style.gridTemplateColumns='1fr';
+  } else {
+    sidebar.style.display='block';
+    headerRight.style.display='flex';
+    document.querySelector('.container').style.gridTemplateColumns='260px 1fr';
+  }
+}
+
+// ===== CERRAR MODAL AL CLICK FUERA =====
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',e=>{
+    if(e.target===overlay) overlay.classList.remove('active');
+  });
+});
+
+// ===== INIT =====
+renderCalendar();
+
+// Actualizar fecha en header
+const now = new Date();
+const options = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+document.getElementById('dateDisplay').textContent = '📅 ' + now.toLocaleDateString('es-CL',options);
+</script>
+
 </body>
 </html>
