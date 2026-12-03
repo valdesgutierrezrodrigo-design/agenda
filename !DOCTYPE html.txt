@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Carlos Condell - San Bernardo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --primary:#4A90E2;
+  --primary-dark:#357ABD;
+  --secondary:#7B68EE;
+  --bg:#F0F4F8;
+  --card:#FFFFFF;
+  --text:#1E293B;
+  --text-light:#64748B;
+  --border:#CBD5E1;
+  --urgent:#EF4444;
+  --medium:#F59E0B;
+  --low:#10B981;
+  --urgent-bg:#FEE2E2;
+  --medium-bg:#FEF3C7;
+  --low-bg:#D1FAE5;
+  --shadow:0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-lg:0 10px 25px -5px rgba(0,0,0,0.15);
+  --radius:12px;
+}
+
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  font-size:14px;
+}
+
+/* ===== HEADER ===== */
+.header{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  padding:1.1rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  z-index:10;
+}
+
+.header-left{display:flex;align-items:center;gap:1rem}
+.logo-icon{
+  width:44px;height:44px;
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+  backdrop-filter:blur(10px);
+  border:2px solid rgba(255,255,255,0.6);
+}
+.header-title h1{color:#fff;font-size:1.3rem;font-weight:700}
+.header-title p{color:rgba(255,255,255,0.9);font-size:0.85rem}
+
+.header-right{display:flex;gap:0.75rem}
+
+/* ===== BOTONES CON BORDES DE COLOR ===== */
+.btn{
+  padding:0.55rem 1.1rem;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:0.88rem;
+  font-weight:600;
+  transition:all 0.25s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5rem;
+  text-decoration:none;
+  font-family:inherit;
+  border:2px solid;
+}
+
+.btn-header{
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  border:2px solid #FDE047;
+  backdrop-filter:blur(10px);
+}
+.btn-header.date-btn{
+  border-color:#7DD3FC;
+}
+.btn-header:hover{
+  background:rgba(255,255,255,0.25);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-primary{
+  background:#fff;
+  color:var(--primary);
+  border:2px solid var(--primary);
+}
+.btn-primary:hover{
+  background:var(--primary);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(74,144,226,0.35);
+}
+
+.btn-secondary{
+  background:#fff;
+  color:var(--secondary);
+  border:2px solid var(--secondary);
+}
+.btn-secondary:hover{
+  background:var(--secondary);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(123,104,238,0.35);
+}
+
+.btn-urgent{
+  background:#fff;
+  color:var(--urgent);
+  border:2px solid var(--urgent);
+}
+.btn-urgent:hover{
+  background:var(--urgent);
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.btn-medium{
+  background:#fff;
+  color:#D97706;
+  border:2px solid var(--medium);
+}
+.btn-medium:hover{
+  background:var(--medium);
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.btn-low{
+  background:#fff;
+  color:#059669;
+  border:2px solid var(--low);
+}
+.btn-low:hover{
+  background:var(--low);
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  max-width:1440px;
+  margin:1.75rem auto;
+  padding:0 2rem;
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:1.75rem;
+  align-items:start;
+}
+
+.container.focus-active{
+  grid-template-columns:1fr;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:1.4rem;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:1.5rem;
+  border:2px solid var(--border);
+}
+
+/* Reloj digital ajustado para no desbordar */
+.clock-card{
+  background:linear-gradient(135deg,#1E293B 0%,#334155 100%);
+  border-radius:12px;
+  padding:1.25rem 0.75rem;
+  text-align:center;
+  margin-bottom:1.4rem;
+  border:2px solid #4A90E2;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.25);
+}
+.clock-time{
+  font-size:2.2rem;
+  font-weight:700;
+  color:#fff;
+  font-family:'Courier New',monospace;
+  letter-spacing:1px;
+  text-shadow:0 0 10px rgba(74,144,226,0.5);
+}
+.clock-seconds{
+  font-size:1.1rem;
+  color:#38BDF8;
+  font-weight:600;
+}
+.clock-date{
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.8);
+  margin-top:0.4rem;
+  font-weight:500;
+  text-transform:capitalize;
+}
+
+.sidebar-section{margin-bottom:1.4rem}
+.sidebar-title{
+  font-size:0.72rem;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:var(--text-light);
+  margin-bottom:0.7rem;
+  font-weight:700;
+}
+
+/* Botones de navegación con bordes de color */
+.nav-item{
+  display:flex;align-items:center;gap:0.7rem;
+  padding:0.65rem 0.9rem;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all 0.2s;
+  margin-bottom:0.45rem;
+  color:var(--text);
+  text-decoration:none;
+  font-size:0.9rem;
+  font-weight:600;
+  background:#fff;
+  border:2px solid var(--border);
+  width:100%;
+  text-align:left;
+  font-family:inherit;
+}
+.nav-item[data-view="semanal"]{border-color:#93C5FD;}
+.nav-item[data-view="mensual"]{border-color:#C4B5FD;}
+.nav-item[data-view="intranet"]{border-color:#6EE7B7;}
+.nav-item[data-view="tecnico"]{border-color:#FCD34D;}
+.nav-item[data-view="bitacora"]{border-color:#FCA5A5;}
+
+.nav-item:hover{
+  background:var(--bg);
+  transform:translateX(3px);
+}
+.nav-item.active{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary-dark);
+  box-shadow:0 3px 8px rgba(74,144,226,0.3);
+}
+
+.search-input{
+  width:100%;
+  padding:0.65rem 0.9rem;
+  border:2px solid #94A3B8;
+  border-radius:8px;
+  font-size:0.88rem;
+  font-family:inherit;
+  transition:all 0.2s;
+  background:var(--bg);
+}
+.search-input:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(74,144,226,0.15);
+  background:#fff;
+}
+
+/* ===== MAIN CONTENT CON LUZ DESLIZANTE MÁS LENTA (14s) ===== */
+.main-wrapper{
+  position:relative;
+  padding:4px;
+  border-radius:calc(var(--radius) + 4px);
+  background:transparent;
+  overflow:hidden;
+}
+
+.main-wrapper::before{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 40deg,
+    rgba(239,68,68,0.85) 60deg,
+    rgba(245,158,11,0.9) 80deg,
+    rgba(16,185,129,0.9) 100deg,
+    rgba(74,144,226,0.9) 120deg,
+    rgba(123,104,238,0.9) 140deg,
+    rgba(236,72,153,0.85) 160deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  animation:rotateLight 14s linear infinite;
+  z-index:0;
+  filter:brightness(1.15) saturate(1.3);
+}
+
+.main-wrapper::after{
+  content:'';
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    transparent 40deg,
+    rgba(236,72,153,0.6) 60deg,
+    rgba(16,185,129,0.6) 80deg,
+    rgba(245,158,11,0.6) 100deg,
+    rgba(239,68,68,0.6) 120deg,
+    rgba(123,104,238,0.6) 140deg,
+    rgba(74,144,226,0.6) 160deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  animation:rotateLight 14s linear infinite reverse;
+  z-index:0;
+  filter:brightness(1.1) saturate(1.2);
+}
+
+@keyframes rotateLight{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+.main-content{
+  position:relative;
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:1.75rem;
+  z-index:1;
+  box-shadow:var(--shadow);
+}
+
+.calendar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  border-bottom:2px solid var(--border);
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.calendar-title{font-size:1.35rem;font-weight:700;color:var(--text)}
+
+/* ===== CALENDAR GRID SIMÉTRICO Y MEJOR DISTRIBUIDO ===== */
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1rem;
+  align-items:stretch;
+}
+
+.day-column{
+  background:#F8FAFC;
+  border-radius:10px;
+  padding:0.9rem;
+  border:2px solid var(--border);
+  transition:all 0.25s;
+  display:flex;
+  flex-direction:column;
+  min-height:460px;
+}
+.day-column:hover{border-color:#94A3B8;box-shadow:var(--shadow)}
+.day-column.today{
+  border-color:var(--primary);
+  background:linear-gradient(180deg,#EBF4FF 0%,#F8FAFC 100%);
+  box-shadow:0 0 0 3px rgba(74,144,226,0.12);
+}
+
+.day-header{
+  font-weight:700;
+  font-size:0.92rem;
+  margin-bottom:0.9rem;
+  padding-bottom:0.6rem;
+  border-bottom:2px solid var(--border);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.day-header.today{
+  color:var(--primary-dark);
+  border-bottom-color:var(--primary);
+}
+
+/* Distribución limpia sin estirar tarjetas vacías */
+.events-container{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:0.75rem;
+}
+
+/* ===== EVENTOS ===== */
+.event-card{
+  background:#fff;
+  border-radius:8px;
+  padding:0.85rem;
+  border-left:5px solid var(--primary);
+  box-shadow:0 2px 5px rgba(0,0,0,0.05);
+  transition:all 0.2s;
+  cursor:pointer;
+  border-top:1px solid var(--border);
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:0.35rem;
+}
+
+.event-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-lg);
+}
+
+.event-card.completed-card{
+  opacity:0.78;
+}
+
+.event-card.priority-high{
+  border-left-color:var(--urgent);
+  background:linear-gradient(135deg,#fff 40%,var(--urgent-bg) 100%);
+}
+.event-card.priority-medium{
+  border-left-color:var(--medium);
+  background:linear-gradient(135deg,#fff 40%,var(--medium-bg) 100%);
+}
+.event-card.priority-low{
+  border-left-color:var(--low);
+  background:linear-gradient(135deg,#fff 40%,var(--low-bg) 100%);
+}
+
+.event-title{
+  font-weight:700;
+  font-size:0.92rem;
+  color:var(--text);
+  line-height:1.35;
+}
+
+.event-organizer{
+  font-size:0.8rem;
+  color:var(--text-light);
+  display:flex;
+  align-items:center;
+  gap:0.3rem;
+  font-weight:600;
+}
+
+.event-time{
+  font-size:0.8rem;
+  color:var(--primary-dark);
+  font-weight:700;
+  font-family:'Courier New',monospace;
+}
+
+.event-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.4rem;
+  padding-top:0.45rem;
+  margin-top:0.2rem;
+  border-top:1px dashed rgba(0,0,0,0.1);
+}
+
+.priority-indicator{
+  font-size:0.72rem;
+  font-weight:700;
+}
+
+.event-status{
+  font-size:0.72rem;
+  color:var(--text-light);
+  font-weight:600;
+}
+
+.no-events{
+  color:var(--text-light);
+  text-align:center;
+  margin:auto 0;
+  padding:2rem 0.5rem;
+  font-size:0.85rem;
+  font-style:italic;
+  border:2px dashed #E2E8F0;
+  border-radius:8px;
+}
+
+/* Vistas secundarias */
+.secondary-view{
+  display:none;
+}
+.secondary-view.active{
+  display:block;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1rem;
+}
+.info-box{
+  background:#F8FAFC;
+  border:2px solid var(--border);
+  border-radius:10px;
+  padding:1.2rem;
+}
+.info-box h4{margin-bottom:0.5rem;color:var(--primary-dark);font-size:1rem}
+.info-box p{color:var(--text-light);font-size:0.88rem;line-height:1.5;margin-bottom:0.8rem}
+
+/* ===== FOCUS BUTTON ===== */
+.focus-btn{
+  position:fixed;
+  bottom:1.75rem;right:1.75rem;
+  width:54px;height:54px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  border:3px solid #FDE047;
+  cursor:pointer;
+  box-shadow:var(--shadow-lg);
+  font-size:1.35rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;
+  z-index:100;
+}
+.focus-btn:hover{transform:scale(1.1) rotate(15deg)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .container{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .calendar-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .calendar-grid{grid-template-columns:1fr}
+  .header{flex-direction:column;gap:1rem;text-align:center}
+  .container{padding:0 1rem}
+}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,0.55);
+  backdrop-filter:blur(4px);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:1.5rem;
+}
+.modal-overlay.active{display:flex}
+.modal{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:1.75rem;
+  max-width:500px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  border:2px solid var(--primary);
+}
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.25rem;
+  padding-bottom:0.75rem;
+  border-bottom:2px solid var(--border);
+}
+.modal-title{font-size:1.15rem;font-weight:700}
+.modal-close{
+  background:#fff;
+  border:2px solid var(--border);
+  font-size:1.1rem;cursor:pointer;
+  color:var(--text-light);
+  width:32px;height:32px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.modal-close:hover{
+  background:var(--urgent-bg);
+  color:var(--urgent);
+  border-color:var(--urgent);
+}
+
+.form-group{margin-bottom:0.9rem}
+.form-label{
+  display:block;
+  font-size:0.85rem;
+  font-weight:600;
+  margin-bottom:0.35rem;
+  color:var(--text);
+}
+.form-input,.form-select,.form-textarea{
+  width:100%;
+  padding:0.6rem 0.85rem;
+  border:2px solid var(--border);
+  border-radius:8px;
+  font-size:0.88rem;
+  font-family:inherit;
+  background:#fff;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+.form-textarea{resize:vertical;min-height:75px}
+
+.priority-selector{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0.5rem;
+}
+.priority-option{
+  padding:0.6rem;
+  border:2px solid var(--border);
+  border-radius:8px;
+  text-align:center;
+  cursor:pointer;
+  font-size:0.82rem;
+  font-weight:700;
+  transition:all 0.2s;
+  background:#fff;
+}
+.priority-option.high{border-color:#FCA5A5;}
+.priority-option.medium{border-color:#FCD34D;}
+.priority-option.low{border-color:#6EE7B7;}
+
+.priority-option.selected.high{border-color:var(--urgent);background:var(--urgent-bg);color:var(--urgent)}
+.priority-option.selected.medium{border-color:var(--medium);background:var(--medium-bg);color:#B45309}
+.priority-option.selected.low{border-color:var(--low);background:var(--low-bg);color:#047857}
+
+.modal-actions{
+  display:flex;
+  gap:0.75rem;
+  justify-content:flex-end;
+  margin-top:1.25rem;
+}
+
+.today-badge{
+  background:var(--primary);
+  color:#fff;
+  padding:0.15rem 0.45rem;
+  border-radius:4px;
+  font-size:0.68rem;
+  font-weight:700;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo-icon">📅</div>
+    <div class="header-title">
+      <h1>Agenda Carlos Condell</h1>
+      <p>San Bernardo • RBD 25078</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-header" onclick="openModal('gestionModal')">📁 Gestión ▾</button>
+    <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Jueves, 3 Dic 2026</button>
+  </div>
+</header>
+
+<div class="container" id="mainContainer">
+  
+  <aside class="sidebar" id="sidebarPanel">
+    <div class="clock-card">
+      <div class="clock-time" id="clockTime">00:00<span class="clock-seconds">:00</span></div>
+      <div class="clock-date" id="clockDate">Jueves, 3 de diciembre de 2026</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navegación</div>
+      <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)">📅 Vista Semanal</button>
+      <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Resumen Mensual</button>
+      <button class="nav-item" data-view="intranet" onclick="switchView('intranet', this)">🏫 Intranet Docente</button>
+      <button class="nav-item" data-view="tecnico" onclick="switchView('tecnico', this)">📊 Panel Técnico</button>
+      <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Acciones Rápidas</div>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:0.5rem" onclick="openNewEventModal()">
+        ➕ Nuevo Evento
+      </button>
+      <button class="btn btn-secondary" style="width:100%" onclick="openAssistant()">
+        ✨ Asistente AIA
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Buscar</div>
+      <input type="text" class="search-input" placeholder="🔍 Buscar compromiso..." id="searchInput">
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <main class="main-content">
+      
+      <!-- VISTA SEMANAL -->
+      <div id="view-semanal">
+        <div class="calendar-header">
+          <h2 class="calendar-title" id="weekRangeTitle">Semana del 30 Nov - 4 Dic 2026</h2>
+          <div style="display:flex;gap:0.5rem">
+            <button class="btn btn-secondary" onclick="changeWeek(-7)">◀ Ant</button>
+            <button class="btn btn-primary" onclick="goToday()">Hoy</button>
+            <button class="btn btn-secondary" onclick="changeWeek(7)">Sig ▶</button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <!-- VISTA RESUMEN MENSUAL -->
+      <div id="view-mensual" class="secondary-view">
+        <div class="calendar-header">
+          <h2 class="calendar-title">📆 Todos los Compromisos Registrados</h2>
+          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
+        </div>
+        <div id="allEventsList" class="info-grid"></div>
+      </div>
+
+      <!-- VISTA INTRANET DOCENTE -->
+      <div id="view-intranet" class="secondary-view">
+        <div class="calendar-header">
+          <h2 class="calendar-title">🏫 Intranet Docente • UTP</h2>
+          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
+        </div>
+        <div class="info-grid">
+          <div class="info-box" style="border-color:var(--primary)">
+            <h4>📚 Planificaciones y Guías</h4>
+            <p>Recepción de planificaciones semanales, guías de comprensión lectora y material de evaluación.</p>
+            <button class="btn btn-primary" onclick="openNewEventModal('Revisión Planificaciones UTP')">Agendar Revisión</button>
+          </div>
+          <div class="info-box" style="border-color:var(--low)">
+            <h4>🖨️ Solicitudes de Multicopiado</h4>
+            <p>Control de impresión de pruebas y guías focalizadas por curso.</p>
+            <button class="btn btn-low" onclick="openNewEventModal('Entrega Material Multicopiado')">Registrar Entrega</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA PANEL TÉCNICO -->
+      <div id="view-tecnico" class="secondary-view">
+        <div class="calendar-header">
+          <h2 class="calendar-title">📊 Panel Técnico Pedagógico</h2>
+          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
+        </div>
+        <div class="info-grid" id="statsPanel"></div>
+      </div>
+
+      <!-- VISTA BITÁCORA -->
+      <div id="view-bitacora" class="secondary-view">
+        <div class="calendar-header">
+          <h2 class="calendar-title">📋 Bitácora de Gestión UTP</h2>
+          <button class="btn btn-primary" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Volver a Semana</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Anotación rápida de jornada:</label>
+          <textarea class="form-textarea" id="bitacoraText" placeholder="Escribe acuerdos de reunión, seguimiento docente o novedades del día..."></textarea>
+        </div>
+        <button class="btn btn-low" onclick="saveBitacora()">💾 Guardar en Bitácora</button>
+        <div id="bitacoraSavedMsg" style="margin-top:0.75rem;color:#059669;font-weight:600"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<button class="focus-btn" onclick="toggleFocus()" title="Alternar Modo Enfoque">🎯</button>
+
+<!-- MODAL NUEVO EVENTO -->
+<div class="modal-overlay" id="newEventModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">➕ Nuevo Evento</h3>
+      <button class="modal-close" onclick="closeModal('newEventModal')">✕</button>
+    </div>
+    <form onsubmit="saveEvent(event)">
+      <div class="form-group">
+        <label class="form-label">Asunto *</label>
+        <input type="text" class="form-input" id="eventTitle" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fecha *</label>
+        <input type="date" class="form-input" id="eventDate" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Hora</label>
+        <input type="time" class="form-input" id="eventTime">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Organizador / Categoría</label>
+        <input type="text" class="form-input" id="eventCategory" placeholder="Ej: Dirección, UTP, Profesores...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Prioridad *</label>
+        <div class="priority-selector">
+          <div class="priority-option high" onclick="selectPriority('high',this)">🔴 Urgente</div>
+          <div class="priority-option medium selected" onclick="selectPriority('medium',this)">🟡 Intermedio</div>
+          <div class="priority-option low" onclick="selectPriority('low',this)">🟢 Baja</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Síntesis</label>
+        <textarea class="form-textarea" id="eventSummary"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-urgent" onclick="closeModal('newEventModal')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">💾 Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL GESTIÓN -->
+<div class="modal-overlay" id="gestionModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">📁 Gestión Rápida</h3>
+      <button class="modal-close" onclick="closeModal('gestionModal')">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem">
+      <button class="btn btn-primary" style="width:100%" onclick="closeModal('gestionModal');switchView('intranet', document.querySelector('[data-view=intranet]'))">🏫 Ir a Intranet Docente</button>
+      <button class="btn btn-secondary" style="width:100%" onclick="closeModal('gestionModal');switchView('tecnico', document.querySelector('[data-view=tecnico]'))">📊 Ver Panel Técnico</button>
+      <button class="btn btn-medium" style="width:100%" onclick="closeModal('gestionModal');switchView('bitacora', document.querySelector('[data-view=bitacora]'))">📋 Abrir Bitácora General</button>
+      <button class="btn btn-low" style="width:100%" onclick="exportBackup()">💾 Descargar Respaldo (JSON)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASISTENTE AIA -->
+<div class="modal-overlay" id="assistantModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">✨ Asistente AIA • Resumen Ejecutivo</h3>
+      <button class="modal-close" onclick="closeModal('assistantModal')">✕</button>
+    </div>
+    <div id="assistantContent" style="line-height:1.6;font-size:0.92rem"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('assistantModal')">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const defaultEvents = [
+  {id:1,title:'Reporte Director Evaluación Docente 2026',date:'2026-11-30',time:'09:00',category:'Dirección',priority:'high',completed:true},
+  {id:2,title:'Calificación 5 y 3',date:'2026-11-30',time:'11:30',category:'Profesores',priority:'medium',completed:true},
+  {id:3,title:'Primero Lee',date:'2026-12-01',time:'10:00',category:'SLEP',priority:'low',completed:true},
+  {id:4,title:'Aniversario del colegio',date:'2026-12-01',time:'15:00',category:'Profesores Jefes',priority:'medium',completed:true},
+  {id:5,title:'Reunión UTP urgente',date:'2026-12-03',time:'08:30',category:'UTP',priority:'high',completed:false},
+  {id:6,title:'Calificación 5 y 3',date:'2026-12-04',time:'14:00',category:'Profesores',priority:'low',completed:false},
+  {id:7,title:'Entrega de notas pendientes',date:'2026-12-04',time:'16:30',category:'Dirección',priority:'high',completed:false},
+];
+
+let events = JSON.parse(localStorage.getItem('agendaCondellEvents')) || defaultEvents;
+let currentPriority = 'medium';
+const todayStr = '2026-12-03';
+let currentMonday = new Date(2026, 10, 30); // Lunes 30 Nov 2026
+
+function saveToStorage(){
+  localStorage.setItem('agendaCondellEvents', JSON.stringify(events));
+}
+
+function updateClock(){
+  const now = new Date();
+  const hours = String(now.getHours()).padStart(2,'0');
+  const minutes = String(now.getMinutes()).padStart(2,'0');
+  const seconds = String(now.getSeconds()).padStart(2,'0');
+  
+  document.getElementById('clockTime').innerHTML = 
+    `${hours}:${minutes}<span class="clock-seconds">:${seconds}</span>`;
+  
+  const options = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+  document.getElementById('clockDate').textContent = now.toLocaleDateString('es-CL',options);
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function formatDateISO(dateObj){
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth()+1).padStart(2,'0');
+  const d = String(dateObj.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+
+function getWeekDays(mondayDate){
+  const dayNames = ['Lunes','Martes','Miércoles','Jueves','Viernes'];
+  const monthShort = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const days = [];
+  for(let i=0;i<5;i++){
+    const d = new Date(mondayDate);
+    d.setDate(mondayDate.getDate() + i);
+    days.push({
+      name: `${dayNames[i]} ${d.getDate()} ${monthShort[d.getMonth()]}`,
+      date: formatDateISO(d)
+    });
+  }
+  const friday = new Date(mondayDate);
+  friday.setDate(mondayDate.getDate() + 4);
+  document.getElementById('weekRangeTitle').textContent = 
+    `Semana del ${mondayDate.getDate()} ${monthShort[mondayDate.getMonth()]} - ${friday.getDate()} ${monthShort[friday.getMonth()]} ${friday.getFullYear()}`;
+  return days;
+}
+
+function changeWeek(offsetDays){
+  currentMonday.setDate(currentMonday.getDate() + offsetDays);
+  renderCalendar(document.getElementById('searchInput').value);
+}
+
+function goToday(){
+  currentMonday = new Date(2026, 10, 30);
+  switchView('semanal', document.querySelector('[data-view="semanal"]'));
+  renderCalendar(document.getElementById('searchInput').value);
+}
+
+function renderCalendar(filter=''){
+  const grid = document.getElementById('calendarGrid');
+  const days = getWeekDays(currentMonday);
+
+  grid.innerHTML = days.map(day=>{
+    const isToday = day.date === todayStr;
+    const dayEvents = events
+      .filter(e=>e.date===day.date && (e.title.toLowerCase().includes(filter.toLowerCase()) || e.category.toLowerCase().includes(filter.toLowerCase())))
+      .sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    
+    let eventsHTML = '';
+    if(dayEvents.length===0){
+      eventsHTML = '<div class="no-events">Sin compromisos</div>';
+    } else {
+      eventsHTML = dayEvents.map(ev=>`
+        <div class="event-card priority-${ev.priority} ${ev.completed?'completed-card':''}" onclick="toggleComplete(${ev.id})" title="Haz clic para cambiar estado">
+          <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+          <div class="event-organizer">👤 ${ev.category}</div>
+          ${ev.time?`<div class="event-time">🕐 ${ev.time} hrs</div>`:''}
+          <div class="event-meta">
+            <span class="priority-indicator">${getPriorityLabel(ev.priority)}</span>
+            <span class="event-status">${ev.completed?'✓ Listo':'⏳ Pendiente'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    return `
+      <div class="day-column ${isToday?'today':''}">
+        <div class="day-header ${isToday?'today':''}">
+          <span>${day.name}</span>
+          ${isToday?'<span class="today-badge">HOY</span>':''}
+        </div>
+        <div class="events-container">
+          ${eventsHTML}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function getPriorityLabel(p){
+  return {high:'🔴 Urgente',medium:'🟡 Medio',low:'🟢 Baja'}[p];
+}
+
+function toggleComplete(id){
+  const ev = events.find(e=>e.id===id);
+  if(ev){
+    ev.completed = !ev.completed;
+    saveToStorage();
+    renderCalendar(document.getElementById('searchInput').value);
+  }
+}
+
+function switchView(viewName, btnElement){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(btnElement) btnElement.classList.add('active');
+
+  document.getElementById('view-semanal').style.display = viewName==='semanal' ? 'block' : 'none';
+  document.querySelectorAll('.secondary-view').forEach(v=>v.classList.remove('active'));
+
+  if(viewName !== 'semanal'){
+    const target = document.getElementById('view-' + viewName);
+    if(target) target.classList.add('active');
+  }
+
+  if(viewName === 'mensual') renderAllEvents();
+  if(viewName === 'tecnico') renderStats();
+  if(viewName === 'bitacora'){
+    document.getElementById('bitacoraText').value = localStorage.getItem('agendaCondellBitacora') || '';
+  }
+}
+
+function renderAllEvents(){
+  const container = document.getElementById('allEventsList');
+  const sorted = [...events].sort((a,b)=>a.date.localeCompare(b.date));
+  container.innerHTML = sorted.map(ev=>`
+    <div class="event-card priority-${ev.priority}" onclick="toggleComplete(${ev.id});renderAllEvents()">
+      <div class="event-time">📅 ${ev.date} ${ev.time ? '• ' + ev.time + ' hrs' : ''}</div>
+      <div class="event-title">${ev.completed?'✓ ':''}${ev.title}</div>
+      <div class="event-organizer">👤 ${ev.category}</div>
+      <div class="event-meta">
+        <span class="priority-indicator">${getPriorityLabel(ev.priority)}</span>
+        <span class="event-status">${ev.completed?'✓ Completado':'⏳ Pendiente'}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderStats(){
+  const total = events.length;
+  const done = events.filter(e=>e.completed).length;
+  const pending = total - done;
+  const urgent = events.filter(e=>e.priority==='high' && !e.completed).length;
+
+  document.getElementById('statsPanel').innerHTML = `
+    <div class="info-box" style="border-color:var(--primary)">
+      <h4>📌 Total Compromisos</h4>
+      <p style="font-size:1.8rem;font-weight:700;color:var(--text)">${total}</p>
+    </div>
+    <div class="info-box" style="border-color:var(--low)">
+      <h4>✅ Completados</h4>
+      <p style="font-size:1.8rem;font-weight:700;color:#059669">${done}</p>
+    </div>
+    <div class="info-box" style="border-color:var(--medium)">
+      <h4>⏳ Pendientes</h4>
+      <p style="font-size:1.8rem;font-weight:700;color:#D97706">${pending}</p>
+    </div>
+    <div class="info-box" style="border-color:var(--urgent)">
+      <h4>🔴 Urgentes Activos</h4>
+      <p style="font-size:1.8rem;font-weight:700;color:var(--urgent)">${urgent}</p>
+    </div>
+  `;
+}
+
+function saveBitacora(){
+  localStorage.setItem('agendaCondellBitacora', document.getElementById('bitacoraText').value);
+  const msg = document.getElementById('bitacoraSavedMsg');
+  msg.textContent = '✓ Bitácora guardada correctamente.';
+  setTimeout(()=>msg.textContent='', 3000);
+}
+
+function openAssistant(){
+  const pending = events.filter(e=>!e.completed);
+  const urgent = pending.filter(e=>e.priority==='high');
+  let html = `<p>Tienes <strong>${pending.length}</strong> compromisos pendientes en total, de los cuales <strong>${urgent.length}</strong> son de prioridad urgente:</p><ul style="margin:0.75rem 0 0 1.2rem">`;
+  pending.forEach(e=>{
+    html += `<li><strong>${e.date}</strong> (${e.time || 'Sin hora'}): ${e.title} — <em>${e.category}</em></li>`;
+  });
+  html += '</ul>';
+  document.getElementById('assistantContent').innerHTML = html;
+  openModal('assistantModal');
+}
+
+function exportBackup(){
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(events, null, 2));
+  const a = document.createElement('a');
+  a.setAttribute("href", dataStr);
+  a.setAttribute("download", `respaldo_agenda_condell_${todayStr}.json`);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function openNewEventModal(prefillTitle=''){
+  document.getElementById('eventTitle').value = prefillTitle;
+  document.getElementById('eventDate').value = todayStr;
+  openModal('newEventModal');
+}
+
+function selectPriority(p,el){
+  currentPriority = p;
+  document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function saveEvent(e){
+  e.preventDefault();
+  const newEvent = {
+    id: Date.now(),
+    title: document.getElementById('eventTitle').value,
+    date: document.getElementById('eventDate').value,
+    time: document.getElementById('eventTime').value,
+    category: document.getElementById('eventCategory').value || 'UTP',
+    priority: currentPriority,
+    completed: false,
+  };
+  events.push(newEvent);
+  saveToStorage();
+  closeModal('newEventModal');
+  renderCalendar(document.getElementById('searchInput').value);
+  e.target.reset();
+  document.querySelectorAll('.priority-option').forEach(o=>o.classList.remove('selected'));
+  document.querySelector('.priority-option.medium').classList.add('selected');
+}
+
+function openModal(id){document.getElementById(id).classList.add('active')}
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+
+document.getElementById('searchInput').addEventListener('input',e=>{
+  renderCalendar(e.target.value);
+});
+
+function toggleFocus(){
+  const container = document.getElementById('mainContainer');
+  const sidebar = document.getElementById('sidebarPanel');
+  const headerRight = document.querySelector('.header-right');
+  const isFocus = container.classList.toggle('focus-active');
+  sidebar.style.display = isFocus ? 'none' : 'block';
+  headerRight.style.display = isFocus ? 'none' : 'flex';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+  overlay.addEventListener('click',e=>{
+    if(e.target===overlay) overlay.classList.remove('active');
+  });
+});
+
+renderCalendar();
+</script>
+
+</body>
+</html>
