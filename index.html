@@ -1,1307 +1,555 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agenda Carlos Condell - San Bernardo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-outer: #02154E;
-      --navy-insignia: #02154E;
-      --navy-insignia-mid: #062574;
-      --gold-insignia: #FACC15;
-      --gold-insignia-dark: #EAB308;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Carlos Condell - San Bernardo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      --bg-inner: linear-gradient(160deg, #E0F2FE 0%, #BAE6FD 55%, #E0F2FE 100%);
-      --bg-column: #F0F9FF;
-      --surface-card: #FFFFFF;
-      --surface-subtle: #E0F2FE;
-      --border-subtle: #7DD3FC;
-      --border-medium: #38BDF8;
-      --border-btn: #0284C7;
-      --text-main: #02154E;
-      --text-muted: #0369A1;
+        :root {
+            --primary: #4A90E2;
+            --primary-light: #E8F1FB;
+            --secondary: #7B68EE;
+            --success: #5CB85C;
+            --warning: #F0AD4E;
+            --danger: #D9534F;
+            --bg-main: #F8F9FA;
+            --bg-card: #FFFFFF;
+            --text-primary: #2C3E50;
+            --text-secondary: #7F8C8D;
+            --border: #E1E8ED;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
 
-      --accent: #0284C7;
-      --accent-dark: #02154E;
-      --luz-amarilla: #F59E0B;
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-      --prio-alta-elec: #EF4444;
-      --prio-alta-badge: #FEE2E2;
-      --prio-alta-text: #B91C1C;
+        /* Header simplificado */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-      --prio-media-elec: #F59E0B;
-      --prio-media-badge: #FEF3C7;
-      --prio-media-text: #B45309;
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-      --prio-baja-elec: #10B981;
-      --prio-baja-badge: #D1FAE5;
-      --prio-baja-text: #047857;
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
 
-      --today-glow: 0 8px 24px rgba(2, 21, 78, 0.22);
-      --radius-md: 16px;
-      --radius-lg: 20px;
-      --shadow-sm: 0 2px 8px rgba(2, 21, 78, 0.08);
-      --shadow-lg: 0 20px 45px rgba(2, 21, 78, 0.30);
-    }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #38BDF8; border-radius: 99px; }
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
 
-    body {
-      background: var(--navy-insignia);
-      height: 100vh; padding: 10px; color: var(--text-main); display: flex; overflow: hidden;
-    }
+        .logo-text p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
 
-    /* MARCO PERIMETRAL AZUL INSIGNIA CON LUZ DORADA Y BLANCA */
-    .agenda-luz-shell {
-      position: relative; width: 100%; height: 100%; border-radius: 22px; padding: 7px;
-      background: var(--navy-insignia);
-      overflow: hidden;
-      box-shadow: 0 0 32px rgba(250, 204, 21, 0.35), inset 0 0 0 1.5px rgba(250, 204, 21, 0.35);
-      display: flex;
-    }
-    .agenda-luz-shell::before {
-      content: ""; position: absolute; inset: -130%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 110deg,
-        rgba(234, 179, 8, 0.35) 160deg,
-        #EAB308 210deg,
-        #FACC15 255deg,
-        #FFFFFF 295deg,
-        #FACC15 330deg,
-        transparent 360deg
-      );
-      animation: recorrerPerimetro 4.8s linear infinite, pulsarLuzInsignia 3.2s ease-in-out infinite;
-      z-index: 0;
-    }
-    @keyframes recorrerPerimetro { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes pulsarLuzInsignia {
-      0%, 100% { filter: brightness(1.15) contrast(1.15); }
-      50%      { filter: brightness(1.40) contrast(1.25); }
-    }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
 
-    .agenda-inner-app {
-      position: relative; z-index: 1; width: 100%; height: 100%;
-      background: var(--bg-inner);
-      border-radius: 15px; padding: 12px 16px; display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 0 0 2px var(--navy-insignia);
-    }
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-    /* ENCABEZADO AZUL MARINO INSIGNIA */
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      background: linear-gradient(135deg, #02154E 0%, #062574 60%, #0A3496 100%);
-      padding: 10px 18px; border-radius: var(--radius-md); border: 1.5px solid rgba(250, 204, 21, 0.65);
-      box-shadow: 0 8px 22px rgba(2, 21, 78, 0.32); flex-shrink: 0; margin-bottom: 12px; min-height: 58px; z-index: 50;
-      color: #FFFFFF;
-    }
-    .header-right-group { display: flex; align-items: center; gap: 10px; }
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
 
-    /* BOTONES CON BORDES RESALTADOS */
-    .btn-action-side {
-      background: #FFFFFF !important;
-      color: #02154E !important;
-      border: 1.5px solid #0284C7 !important;
-      box-shadow: 0 2px 6px rgba(2, 21, 78, 0.14);
-      transition: all 0.18s ease !important;
-    }
-    .btn-action-side:hover:not(:disabled) {
-      border-color: #EAB308 !important;
-      background: #E0F2FE !important;
-      color: #02154E !important;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.45) !important;
-      transform: translateY(-1px);
-    }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
 
-    .btn-gestion-menu, .btn-toggle-sidebar {
-      background: rgba(255, 255, 255, 0.14) !important;
-      color: #FFFFFF !important;
-      border: 1.5px solid rgba(250, 204, 21, 0.65) !important;
-      backdrop-filter: blur(8px);
-      transition: all 0.18s ease !important;
-    }
-    .btn-gestion-menu:hover, .btn-toggle-sidebar:hover {
-      background: rgba(250, 204, 21, 0.22) !important;
-      border-color: #FACC15 !important;
-      transform: translateY(-1px);
-    }
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
 
-    .btn-side-nuevo {
-      border: 2px solid #02154E !important;
-      background: linear-gradient(135deg, #02154E 0%, #072B82 100%) !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(2, 21, 78, 0.32) !important;
-      font-weight: 700 !important;
-    }
-    .btn-side-nuevo:hover:not(:disabled) {
-      background: linear-gradient(135deg, #062574 0%, #0A3496 100%) !important;
-      color: #FACC15 !important;
-      border-color: #FACC15 !important;
-    }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+        }
 
-    .btn-side-intranet {
-      border: 2px solid #D97706 !important;
-      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
-      color: #78350F !important;
-      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.22) !important;
-      font-weight: 800 !important;
-    }
-    .btn-side-intranet:hover:not(:disabled) { background: #FDE047 !important; color: #451A03 !important; }
+        /* Layout principal */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
 
-    .btn-toggle-sidebar {
-      width: 36px; height: 36px; border-radius: 10px; font-size: 11.5pt; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+        /* Sidebar mejorada */
+        .sidebar {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
 
-    .brand-block { display: flex; align-items: center; gap: 12px; }
-    .brand-emblem {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); color: #02154E;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 13pt;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-    .brand-title { font-size: 14.5pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; }
-    .brand-meta { font-size: 8.6pt; color: #E0F2FE; display: flex; align-items: center; gap: 7px; }
-    .badge-rbd {
-      background: rgba(250, 204, 21, 0.18); color: #FACC15;
-      border: 1px solid rgba(250, 204, 21, 0.85); padding: 1px 9px; border-radius: 999px; font-weight: 800; font-size: 8pt;
-    }
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
 
-    .time-module {
-      display: flex; align-items: center; background: rgba(255, 255, 255, 0.10); border-radius: 999px;
-      padding: 4px 10px 4px 15px; gap: 11px; border: 1.5px solid rgba(250, 204, 21, 0.55);
-    }
-    .date-display-text { color: #FFFFFF; font-size: 9pt; font-weight: 600; white-space: nowrap; }
-    .flip-clock-container { display: flex; align-items: center; gap: 3px; }
-    .flip-card {
-      background: #FFFFFF; color: #02154E; font-size: 10.5pt; font-weight: 800;
-      padding: 3px 7px; border-radius: 7px; min-width: 30px; text-align: center;
-    }
-    .flip-colon { color: #FACC15; font-weight: 800; }
+        .sidebar-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
 
-    /* MENÚ GESTIÓN */
-    .gestion-dropdown { position: relative; }
-    .btn-gestion-menu {
-      height: 36px; padding: 0 14px; border-radius: 999px; font-size: 9pt; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-    }
-    .gestion-menu-panel {
-      position: absolute; top: calc(100% + 8px); right: 0; width: 272px; max-height: 75vh;
-      overflow-y: auto; background: #F0F9FF; border: 1.5px solid #02154E;
-      border-radius: 14px; box-shadow: var(--shadow-lg); padding: 6px; display: none; flex-direction: column; gap: 3px; z-index: 200;
-    }
-    .gestion-menu-panel.open { display: flex; }
-    .gestion-menu-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 11px; border-radius: 9px; color: var(--text-main); text-decoration: none; font-size: 8.8pt; font-weight: 600;
-    }
-    .gestion-menu-item:hover { background: #BAE6FD; color: #02154E; }
-    .gestion-item-label { display: flex; align-items: center; gap: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .gestion-item-del { border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 2px 5px; border-radius: 5px; }
-    .gestion-item-del:hover { background: var(--prio-alta-badge); color: var(--prio-alta-text); }
-    .gestion-menu-divider { border: 0; border-top: 1px solid #BAE6FD; margin: 4px 2px; }
-    .btn-gestion-add-item {
-      width: 100%; padding: 8px 11px; border-radius: 9px; border: 1.5px dashed #02154E;
-      background: #E0F2FE; color: #02154E; font-size: 8.6pt; font-weight: 700; cursor: pointer;
-    }
-    .gestion-type-tabs { display: flex; gap: 8px; }
-    .gestion-tab-btn { flex: 1; height: 36px; border-radius: 10px; border: 1.5px solid #7DD3FC; background: #E0F2FE; color: #02154E; font-weight: 700; cursor: pointer; }
-    .gestion-tab-btn.active { border-color: #02154E; color: #FFFFFF; background: #02154E; }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
 
-    /* WORKSPACE Y BARRA LATERAL */
-    .main-workspace { flex: 1; display: flex; gap: 14px; min-height: 0; width: 100%; }
-    .main-workspace.sidebar-collapsed { gap: 0; }
+        .nav-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
 
-    .sidebar-actions {
-      width: 238px; flex-shrink: 0; background: #F0F9FF;
-      border: 1.5px solid #7DD3FC; border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; transition: all 0.25s ease;
-    }
-    .sidebar-actions.is-collapsed { width: 0; padding: 0; border-width: 0; opacity: 0; pointer-events: none; overflow: hidden; }
-    .sidebar-separator { border: 0; border-top: 1px solid #BAE6FD; margin: 2px 0; }
-    .sidebar-section-title { font-size: 7.2pt; font-weight: 800; text-transform: uppercase; color: #02154E; letter-spacing: 0.06em; padding-left: 3px; }
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
 
-    .btn-action-side {
-      width: 100%; min-height: 34px !important; border-radius: 11px; font-size: 8.6pt !important; font-weight: 600 !important;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: flex-start; gap: 9px; padding: 4px 10px !important; white-space: nowrap;
-    }
-    .btn-icon-lg {
-      width: 22px; height: 22px; border-radius: 7px; background: #E0F2FE;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .btn-side-nuevo .btn-icon-lg { background: rgba(250, 204, 21, 0.22); color: #FACC15; }
-    .btn-side-intranet .btn-icon-lg { background: rgba(255, 255, 255, 0.55); }
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
 
-    .mode-badge-side {
-      width: 100%; min-height: 34px; display: inline-flex; align-items: center; justify-content: center;
-      gap: 7px; border-radius: 11px; font-size: 8.6pt; font-weight: 700; cursor: pointer;
-      border: 1.5px solid #7DD3FC;
-    }
-    .mode-badge-side.admin { background: var(--prio-baja-badge); color: var(--prio-baja-text); border-color: var(--prio-baja-elec); }
-    .mode-badge-side.readonly { background: #E0F2FE; color: #02154E; }
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
 
-    .sidebar-nav-dates {
-      display: flex; flex-direction: column; gap: 6px; background: #E0F2FE;
-      border: 1.5px solid #7DD3FC; padding: 8px; border-radius: 12px;
-    }
-    .date-label-side { font-size: 8.8pt; font-weight: 800; color: #02154E; text-align: center; }
-    .nav-arrow-group { display: flex; gap: 5px; }
-    .nav-arrow-group button { flex: 1; min-height: 28px !important; font-size: 7.8pt !important; padding: 0 !important; justify-content: center !important; }
+        .stat-card {
+            background: var(--bg-main);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
 
-    .week-summary-strip {
-      display: flex; justify-content: space-between; background: #FFFFFF;
-      border: 1px solid #7DD3FC; border-radius: 10px; padding: 5px 10px; font-size: 7.8pt; font-weight: 700;
-    }
-    .summary-pill-pending { color: #B45309; }
-    .summary-pill-done { color: #047857; }
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
 
-    .search-wrapper-side { position: relative; width: 100%; }
-    .search-input-side {
-      width: 100%; height: 34px; padding: 0 10px 0 30px; font-size: 8.5pt; color: #02154E;
-      border: 1.5px solid #0284C7; border-radius: 10px; background: #FFFFFF; outline: none;
-    }
-    .search-input-side:focus { border-color: #EAB308; box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25); }
-    .search-icon-side { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 8.6pt; color: #0284C7; }
-    .search-results-side {
-      position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; background: #FFFFFF;
-      border: 1.5px solid #02154E; border-radius: 12px; max-height: 240px; overflow-y: auto; box-shadow: var(--shadow-lg); z-index: 60; display: none;
-    }
-    .search-item { padding: 8px 11px; border-bottom: 1px solid #E0F2FE; cursor: pointer; display: flex; flex-direction: column; }
-    .search-item:hover { background: #E0F2FE; }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
 
-    /* PLANIFICADOR SEMANAL */
-    main#plannerSection { flex: 1; display: flex; min-height: 0; min-width: 0; overflow-x: auto; overflow-y: auto; }
-    .week-container { display: grid; grid-template-columns: repeat(5, minmax(185px, 1fr)); gap: 11px; width: 100%; min-width: 940px; height: 100%; }
+        /* Calendar view */
+        .main-content {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
 
-    .day-column {
-      background: #F0F9FF; border-radius: var(--radius-md); padding: 9px;
-      display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden;
-      border: 1.5px solid #7DD3FC; box-shadow: var(--shadow-sm);
-    }
-    .day-column.is-today {
-      border: 2px solid #02154E !important;
-      box-shadow: var(--today-glow) !important;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
-    }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
 
-    .day-header {
-      padding: 8px 11px; border-radius: 11px; background: #E0F2FE; border: 1px solid #7DD3FC;
-      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
-    }
-    .day-column.is-today .day-header:not(.is-holiday) {
-      background: linear-gradient(135deg, #02154E 0%, #072B82 100%); border-color: transparent;
-    }
-    .day-column.is-today .day-header:not(.is-holiday) .day-name,
-    .day-column.is-today .day-header:not(.is-holiday) .day-number { color: #FFFFFF !important; }
+        .calendar-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
 
-    .day-name { font-size: 10pt; font-weight: 800; color: #02154E; }
-    .day-number { font-size: 8.5pt; font-weight: 600; color: #0369A1; }
-    .day-header.is-holiday { background: var(--prio-alta-badge) !important; border-color: var(--prio-alta-elec) !important; }
-    .text-red { color: var(--prio-alta-text) !important; font-weight: 700; }
-    .badge-tag { font-size: 7.3pt; padding: 2px 7px; border-radius: 999px; background: var(--prio-alta-badge); color: var(--prio-alta-text); font-weight: 700; }
-    .badge-today { background: #FACC15 !important; color: #02154E !important; font-weight: 800 !important; font-size: 7.3pt; padding: 2px 8px; border-radius: 999px; }
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
 
-    .cards-container { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
 
-    .task-card {
-      width: 100%; background: #FFFFFF; padding: 11px 12px;
-      border-radius: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
-      border: 1px solid #BAE6FD; border-left: 5px solid #02154E;
-      box-shadow: 0 3px 10px rgba(2, 21, 78, 0.06); transition: all 0.16s ease;
-    }
-    .task-card:hover { transform: translateY(-2px); border-color: #02154E; box-shadow: 0 6px 16px rgba(2, 21, 78, 0.18); }
-    .task-card.prio-alta { border-left-color: var(--prio-alta-elec) !important; }
-    .task-card.prio-media { border-left-color: var(--prio-media-elec) !important; }
-    .task-card.prio-baja { border-left-color: var(--prio-baja-elec) !important; }
-    .task-card.is-done { opacity: 0.50; background: #F0F9FF; }
-    .task-card.is-done .card-title { text-decoration: line-through; color: #64748B !important; }
+        .day-column {
+            background: var(--bg-main);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 400px;
+        }
 
-    .card-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
-    .card-meta-left { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
-    .card-time { font-size: 7.4pt; font-weight: 700; background: #E0F2FE; color: #02154E; padding: 2px 7px; border-radius: 6px; }
-    .prio-alta .card-time { background: var(--prio-alta-badge); color: var(--prio-alta-text); }
-    .prio-media .card-time { background: var(--prio-media-badge); color: var(--prio-media-text); }
-    .prio-baja .card-time { background: var(--prio-baja-badge); color: var(--prio-baja-text); }
+        .day-header {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
 
-    .card-sender { font-size: 7.8pt; color: #0369A1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-files-badge { font-size: 7.3pt; font-weight: 700; color: #02154E; background: #E0F2FE; padding: 1px 6px; border-radius: 5px; }
+        .day-header.today {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
 
-    .btn-quick-check {
-      width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #38BDF8; background: #FFFFFF;
-      color: #02154E; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-    }
-    .btn-quick-check:hover { border-color: var(--prio-baja-elec); color: var(--prio-baja-text); background: var(--prio-baja-badge); }
-    .btn-quick-check.done { background: #10B981; border-color: #10B981; color: #FFFFFF; }
-    .card-title { font-size: 9.5pt; font-weight: 700; color: #02154E; line-height: 1.38; }
-    .empty-text { font-size: 8.5pt; color: #0369A1; text-align: center; margin-top: 28px; opacity: 0.75; }
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
 
-    /* MODALES EN CELESTE CLARITO CON BORDE AZUL INSIGNIA */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(2, 21, 78, 0.65); display: none;
-      align-items: center; justify-content: center; padding: 10px; z-index: 1000; backdrop-filter: blur(5px); overflow: auto;
-    }
-    .modal-assistant, .modal-detail-card, .bitacora-modal, .cal-mensual-modal {
-      background: #F0F9FF; color: var(--text-main); border-radius: var(--radius-lg); padding: 20px;
-      display: flex; flex-direction: column; gap: 11px; box-shadow: var(--shadow-lg); border: 2px solid #02154E; overflow: auto;
-    }
-    .modal-assistant { width: 760px; max-width: 98vw; height: 85vh; }
-    .modal-detail-card { max-width: 610px; width: 100%; max-height: 88vh; }
-    .bitacora-modal { max-width: 690px; width: 100%; max-height: 86vh; }
-    .cal-mensual-modal { width: 940px; max-width: 97vw; height: 90vh; }
+        .event-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-hover);
+        }
 
-    .modal-assistant label, .modal-label { font-size: 8.8pt; color: #02154E; font-weight: 700; display: block; margin-bottom: 4px; }
-    .modal-assistant input, .modal-assistant textarea, .modal-assistant select, .modal-box {
-      width: 100%; background: #FFFFFF; color: #02154E;
-      border: 1.5px solid #7DD3FC; border-radius: 10px; padding: 9px 12px; font-size: 9.8pt; outline: none;
-    }
-    .modal-assistant input:focus, .modal-assistant textarea:focus, .modal-assistant select:focus { border-color: #02154E; }
+        .event-card.completed {
+            opacity: 0.6;
+            border-left-color: var(--success);
+        }
 
-    .btn-prio { background: #FFFFFF !important; color: #02154E !important; border: 1.5px solid #7DD3FC !important; border-radius: 10px; height: 36px !important; cursor: pointer; font-weight: 700 !important; flex: 1; }
-    .btn-prio.selected-alta { border-color: var(--prio-alta-elec) !important; background: var(--prio-alta-badge) !important; color: var(--prio-alta-text) !important; }
-    .btn-prio.selected-media { border-color: var(--prio-media-elec) !important; background: var(--prio-media-badge) !important; color: var(--prio-media-text) !important; }
-    .btn-prio.selected-baja { border-color: var(--prio-baja-elec) !important; background: var(--prio-baja-badge) !important; color: var(--prio-baja-text) !important; }
+        .event-card.high-priority {
+            border-left-color: var(--danger);
+        }
 
-    .checkbox-container { display: flex; align-items: center; gap: 8px; }
-    .checkbox-container input { width: 16px; height: 16px; }
-    .aviso-duplicado { background: var(--prio-alta-badge); border: 1px solid var(--prio-alta-elec); color: var(--prio-alta-text); padding: 8px; border-radius: 9px; font-size: 8.8pt; display: none; margin-top: 4px; }
-    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .ia-results-list, .bitacora-list, .biblio-grid { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; padding: 8px; background: #E0F2FE; border-radius: 12px; border: 1px solid #7DD3FC; }
-    .ia-item-card, .bitacora-item, .upload-box { background: #FFFFFF; border: 1px solid #7DD3FC; padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .bitacora-item { flex-direction: row; justify-content: space-between; align-items: center; cursor: pointer; }
-    .bitacora-item:hover { border-color: #02154E; background: #F0F9FF; }
-    .badge-file { display: inline-flex; align-items: center; gap: 5px; background: #E0F2FE; border: 1px solid #02154E; color: #02154E; padding: 5px 11px; border-radius: 8px; font-size: 8.6pt; font-weight: 700; text-decoration: none; }
+        .event-card.medium-priority {
+            border-left-color: var(--warning);
+        }
 
-    /* INTRANET DOCENTE */
-    .intra-card-row { background: #FFFFFF; border: 1px solid #7DD3FC; border-radius: 11px; padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .intra-pill { font-size: 7.8pt; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
-    .intra-pill-pend { background: var(--prio-media-badge); color: var(--prio-media-text); border: 1px solid var(--prio-media-elec); }
-    .intra-pill-ok { background: var(--prio-baja-badge); color: var(--prio-baja-text); border: 1px solid var(--prio-baja-elec); }
+        .event-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
 
-    /* CALENDARIO MENSUAL */
-    .cal-mensual-nav, .cal-wd-pill { background: #E0F2FE; color: #02154E; border: 1px solid #7DD3FC; border-radius: 10px; padding: 7px 12px; }
-    .cal-mensual-nav { display: flex; justify-content: space-between; align-items: center; }
-    .cal-mensual-mes-titulo { font-size: 13pt; font-weight: 800; color: #02154E; }
-    .cal-mensual-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
-    .cal-wd-pill { text-align: center; font-weight: 800; font-size: 8.8pt; }
-    .cal-wd-pill.is-sunday-hdr { background: var(--prio-alta-badge); color: var(--prio-alta-text); border-color: #FCA5A5; }
-    .cal-mensual-grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: minmax(78px, 1fr); gap: 7px; flex: 1; overflow-y: auto; }
-    .cal-day-cell { background: #FFFFFF; border: 1px solid #7DD3FC; border-radius: 11px; padding: 6px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
-    .cal-day-cell:hover { border-color: #02154E; background: #E0F2FE; }
-    .cal-day-cell.is-empty { opacity: 0.45; background: #E0F2FE; cursor: default; }
-    .cal-day-cell.is-today-cell { border: 2px solid #02154E !important; background: #E0F2FE; }
-    .cal-day-cell.is-red-day { background: #FFF1F2; border-color: var(--prio-alta-elec); }
-    .cal-day-top { display: flex; justify-content: space-between; align-items: center; }
-    .cal-day-num { font-weight: 800; color: #02154E; }
-    .cal-day-num.red-num { color: var(--prio-alta-text); }
-    .cal-holiday-tag { font-size: 6.8pt; background: var(--prio-alta-badge); color: var(--prio-alta-text); padding: 1px 5px; border-radius: 99px; font-weight: 700; }
-    .cal-mini-ev { font-size: 7.4pt; background: #E0F2FE; color: #02154E; border-left: 3px solid var(--prio-media-elec); padding: 2px 5px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-    .cal-mini-ev.alta { border-left-color: var(--prio-alta-elec); background: #FEE2E2; }
-    .cal-mini-ev.baja { border-left-color: var(--prio-baja-elec); background: #D1FAE5; }
+        .event-meta {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-    /* Panel Técnico */
-    .biblio-search-bar { display: flex; align-items: center; gap: 8px; }
-    .biblio-search-wrap { position: relative; flex: 1; }
-    .biblio-search-wrap input { padding-left: 32px !important; }
-    .biblio-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); }
-    .biblio-clear-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: #BAE6FD; color: #02154E; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; display: none; align-items: center; justify-content: center; }
-    .biblio-count-pill { font-size: 8.2pt; font-weight: 700; color: #02154E; background: #BAE6FD; padding: 5px 11px; border-radius: 999px; }
-    .biblio-btn-card { width: 100%; border-radius: 11px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1.5px solid rgba(0,0,0,0.12); font-weight: 700; text-align: left; }
-    .biblio-btn-badge { font-size: 7.5pt; background: rgba(0,0,0,0.22); padding: 2px 8px; border-radius: 99px; }
-    .biblio-file-row { display: flex; justify-content: space-between; align-items: center; background: #F0F9FF; border: 1px solid #7DD3FC; padding: 6px 9px; border-radius: 8px; font-size: 8.5pt; }
-    .color-swatches-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-    .color-swatch-opt { width: 29px; height: 29px; border-radius: 8px; cursor: pointer; border: 2px solid rgba(0,0,0,0.15); }
-    .color-swatch-opt.active { outline: 2.5px solid #02154E; }
-  </style>
+        .event-tag {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Focus mode button */
+        .focus-mode-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .focus-mode-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animaciones suaves */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-card {
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Modo enfoque */
+        body.focus-mode .sidebar,
+        body.focus-mode .header-actions {
+            display: none;
+        }
+
+        body.focus-mode .container {
+            grid-template-columns: 1fr;
+        }
+    </style>
 </head>
 <body>
-  <div class="agenda-luz-shell">
-    <div class="agenda-inner-app">
-      <header>
-        <div class="brand-block">
-          <button type="button" id="btnToggleSidebar" class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Contraer o expandir barra lateral">☰</button>
-          <div class="brand-emblem">⚓</div>
-          <div>
-            <div class="brand-title">Agenda Carlos Condell</div>
-            <div class="brand-meta">
-              <span>San Bernardo</span><span>•</span><span>RBD <span class="badge-rbd">25078</span></span>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">📅</div>
+                <div class="logo-text">
+                    <h1>Agenda Carlos Condell</h1>
+                    <p>San Bernardo • RBD 25078</p>
+                </div>
             </div>
-          </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary">📁 Gestión</button>
+                <button class="btn btn-primary">📅 Calendario</button>
+            </div>
         </div>
-        <div class="header-right-group">
-          <div class="gestion-dropdown" id="gestionDropdown">
-            <button type="button" class="btn-gestion-menu" onclick="toggleMenuGestion(event)">📁 Gestión ▾</button>
-            <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
-          </div>
-          <div class="time-module">
-            <span class="date-display-text" id="full-date-subtitle">Miércoles, 2 de diciembre de 2026</span>
-            <div class="flip-clock-container">
-              <div class="flip-card" id="fc-hour">00</div><div class="flip-colon">:</div>
-              <div class="flip-card" id="fc-minute">00</div><div class="flip-colon">:</div>
-              <div class="flip-card" id="fc-second">00</div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Pendientes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Completados</div>
+                </div>
             </div>
-          </div>
-        </div>
-      </header>
 
-      <div class="main-workspace" id="mainWorkspace">
-        <aside class="sidebar-actions" id="sidebarActions">
-          <span class="sidebar-section-title">Seguridad</span>
-          <div id="modeBadge" class="mode-badge-side readonly" onclick="alternarModoEdicion()">🔒 Solo lectura</div>
-          <hr class="sidebar-separator">
-
-          <span class="sidebar-section-title">Navegación semanal</span>
-          <div class="sidebar-nav-dates">
-            <div class="date-label-side" id="dateLabel">Semana</div>
-            <div class="nav-arrow-group">
-              <button class="btn-action-side" id="btnPrev">◀ Ant</button>
-              <button class="btn-action-side" id="btnToday">Hoy</button>
-              <button class="btn-action-side" id="btnNext">Sig ▶</button>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Navegación</div>
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📅</span>
+                    <span>Vista Semanal</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📆</span>
+                    <span>Calendario Mensual</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🏫</span>
+                    <span>Intranet Docente</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Panel Técnico</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span>Bitácora</span>
+                </a>
             </div>
-            <button type="button" class="btn-action-side" style="min-height:28px !important; font-size:8pt !important; justify-content:center !important;" onclick="abrirModalCalendarioMensual()">
-              <span class="btn-icon-lg">📅</span> Calendario mensual
-            </button>
-            <div class="week-summary-strip" id="weekSummaryStrip">
-              <span class="summary-pill-pending">⏳ 0 pend.</span>
-              <span class="summary-pill-done">✅ 0 listos</span>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Acciones Rápidas</div>
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;">
+                    ➕ Nuevo Evento
+                </button>
+                <button class="btn btn-secondary" style="width: 100%;">
+                    ✨ Asistente IA
+                </button>
             </div>
-          </div>
-          <hr class="sidebar-separator">
 
-          <span class="sidebar-section-title">Gestión de eventos</span>
-          <button class="btn-action-side btn-side-nuevo" id="btnNuevoManual" onclick="abrirModalNuevo()"><span class="btn-icon-lg">＋</span> Nuevo evento</button>
-          <button class="btn-action-side" id="btnIANav" onclick="abrirModalIA()"><span class="btn-icon-lg">✨</span> Asistente AIA</button>
-          <button class="btn-action-side" id="btnSync" onclick="sincronizarDesdeSheets()"><span class="btn-icon-lg">🔄</span> Sincronizar</button>
-          <hr class="sidebar-separator">
-
-          <span class="sidebar-section-title">Módulos y herramientas</span>
-          <button class="btn-action-side btn-side-intranet" id="btnIntranetNav" onclick="abrirModalIntranet()"><span class="btn-icon-lg">🏫</span> Intranet Docente</button>
-          <button class="btn-action-side" id="btnPanelTecnico" onclick="abrirModalPanelTecnico()"><span class="btn-icon-lg">📊</span> Panel Técnico</button>
-          <button class="btn-action-side" onclick="abrirModalBitacora()"><span class="btn-icon-lg">📋</span> Bitácora general</button>
-          <button class="btn-action-side" id="btnRespaldoNav" onclick="abrirModalRespaldo()"><span class="btn-icon-lg">💾</span> Guardar respaldo</button>
-
-          <div style="margin-top:auto; padding-top:4px;">
-            <span class="sidebar-section-title">Buscar compromiso</span>
-            <div class="search-wrapper-side">
-              <span class="search-icon-side">🔍</span>
-              <input type="text" id="globalSearchInput" class="search-input-side" placeholder="Buscar..." oninput="ejecutarBusqueda()" onfocus="ejecutarBusqueda()">
-              <div id="searchResults" class="search-results-side"></div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Buscar</div>
+                <input type="text" placeholder="Buscar compromiso..." 
+                       style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); 
+                              border-radius: 8px; font-size: 0.9rem;">
             </div>
-          </div>
         </aside>
 
-        <main id="plannerSection">
-          <div class="week-container" id="daysGrid">
-            <div class="day-column"><div class="day-header"><span class="day-name">Lunes</span></div><div class="cards-container"><span class="empty-text">Cargando...</span></div></div>
-            <div class="day-column"><div class="day-header"><span class="day-name">Martes</span></div><div class="cards-container"><span class="empty-text">Cargando...</span></div></div>
-            <div class="day-column"><div class="day-header"><span class="day-name">Miércoles</span></div><div class="cards-container"><span class="empty-text">Cargando...</span></div></div>
-            <div class="day-column"><div class="day-header"><span class="day-name">Jueves</span></div><div class="cards-container"><span class="empty-text">Cargando...</span></div></div>
-            <div class="day-column"><div class="day-header"><span class="day-name">Viernes</span></div><div class="cards-container"><span class="empty-text">Cargando...</span></div></div>
-          </div>
+        <main class="main-content">
+            <div class="calendar-header">
+                <h2 class="calendar-title">Semana del 30 Nov - 4 Dic 2026</h2>
+                <div class="calendar-nav">
+                    <button class="btn btn-secondary">◀ Ant</button>
+                    <button class="btn btn-primary">Hoy</button>
+                    <button class="btn btn-secondary">Sig ▶</button>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="day-column">
+                    <div class="day-header">Lunes 30 Nov</div>
+                    <div class="event-card">
+                        <div class="event-title">Reporte Director Evaluación Docente 2026</div>
+                        <div class="event-meta">
+                            <span class="event-tag">Dirección</span>
+                            <span>✓ Completado</span>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-title">Calificación 5 y 3</div>
+                        <div class="event-meta">
+                            <span class="event-tag">Profesores</span>
+                            <span>✓ Completado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-column">
+                    <div class="day-header">Martes 1 Dic</div>
+                    <div class="event-card">
+                        <div class="event-title">Primero Lee</div>
+                        <div class="event-meta">
+                            <span class="event-tag">SLEP</span>
+                            <span>✓ Completado</span>
+                        </div>
+                    </div>
+                    <div class="event-card">
+                        <div class="event-title">Aniversario del colegio</div>
+                        <div class="event-meta">
+                            <span class="event-tag">Profesores Jefes</span>
+                            <span>✓ Completado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-column">
+                    <div class="day-header">Miércoles 2 Dic</div>
+                    <p style="color: var(--text-secondary); text-align: center; margin-top: 2rem;">
+                        Sin compromisos
+                    </p>
+                </div>
+
+                <div class="day-column">
+                    <div class="day-header today">Jueves 3 Dic • Hoy</div>
+                    <p style="color: var(--text-secondary); text-align: center; margin-top: 2rem;">
+                        Sin compromisos
+                    </p>
+                </div>
+
+                <div class="day-column">
+                    <div class="day-header">Viernes 4 Dic</div>
+                    <div class="event-card">
+                        <div class="event-title">Calificación 5 y 3</div>
+                        <div class="event-meta">
+                            <span class="event-tag">Profesores</span>
+                            <span>✓ Completado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </main>
-      </div>
     </div>
-  </div>
 
-  <!-- MODAL INTRANET DOCENTE -->
-  <div class="modal-overlay" id="modalIntranetOverlay">
-    <div class="modal-assistant" style="width:880px; max-width:97vw; height:88vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:10px; gap:8px; flex-wrap:wrap;">
-        <div>
-          <span style="font-weight:800; font-size:13.5pt; color:#02154E;">🏫 Intranet Docente — Carlos Condell</span>
-          <div id="intraHeaderSub" style="font-size:8.5pt; color:#B45309; font-weight:700; margin-top:2px;">Ingreso con RUT para Planificaciones y Material de Impresión</div>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button type="button" id="btnIntraAdmin" class="btn-action-side" style="width:auto; min-height:32px !important;" onclick="abrirVistaAdminIntranet()">🛡️ Vista UTP</button>
-          <button type="button" id="btnIntraSalir" class="btn-action-side" style="width:auto; min-height:32px !important; display:none;" onclick="cerrarSesionIntranet()">🚪 Salir</button>
-          <button type="button" class="btn-action-side" style="width:auto; min-height:32px !important;" onclick="cerrarModalIntranet()">✕</button>
-        </div>
-      </div>
+    <button class="focus-mode-btn" onclick="toggleFocusMode()" title="Modo Enfoque">
+        🎯
+    </button>
 
-      <div id="intraLoginView" style="margin:auto; width:100%; max-width:420px; display:flex; flex-direction:column; gap:12px; background:#FFFFFF; padding:24px; border-radius:16px; border:1.5px solid #02154E;">
-        <h3 style="font-size:12.5pt; color:#02154E; text-align:center;">Acceso Docente</h3>
-        <p style="font-size:9pt; color:#0369A1; text-align:center;">Ingresa tu RUT (con o sin puntos/guion) para subir tus planificaciones o solicitar impresiones.</p>
-        <div>
-          <label>RUT del docente</label>
-          <input type="text" id="intraRutInput" placeholder="Ej: 12.345.678-9" onkeydown="if(event.key==='Enter') ingresarIntranetRut()" style="text-align:center; font-size:11.5pt; font-weight:700;">
-        </div>
-        <div id="intraLoginError" style="display:none; color:var(--prio-alta-text); background:var(--prio-alta-badge); padding:8px; border-radius:9px; font-size:8.8pt; text-align:center;"></div>
-        <button type="button" id="btnIntraLogin" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:42px !important;" onclick="ingresarIntranetRut()">Ingresar con RUT</button>
-      </div>
-
-      <div id="intraDocenteView" style="display:none; flex:1; flex-direction:column; gap:10px; min-height:0;">
-        <div class="gestion-type-tabs">
-          <button type="button" id="tabIntraPlan" class="gestion-tab-btn active" onclick="cambiarTabIntranet('plan')">📘 Mis Planificaciones</button>
-          <button type="button" id="tabIntraImp" class="gestion-tab-btn" onclick="cambiarTabIntranet('imp')">🖨️ Material para Impresión</button>
-        </div>
-
-        <div id="intraPanelPlan" style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">
-          <div class="upload-box">
-            <div class="grid-3col">
-              <div><label>Curso *</label><input type="text" id="planCurso" placeholder="Ej: 4° Básico A"></div>
-              <div><label>Asignatura *</label><input type="text" id="planAsig" placeholder="Ej: Lenguaje / Matemática"></div>
-              <div><label>Mes o Unidad *</label><input type="text" id="planMes" placeholder="Ej: Marzo - Unidad 1"></div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
-              <input type="file" id="planArchivo" style="display:none;" onchange="document.getElementById('planArchivoLbl').textContent = this.files[0]?.name || 'Ningún archivo'">
-              <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('planArchivo').click()">📎 Seleccionar archivo...</button>
-              <span id="planArchivoLbl" style="font-size:8.8pt; color:#0369A1; flex:1;">Ningún archivo seleccionado</span>
-              <button type="button" id="btnSubirPlan" class="btn-action-side btn-side-nuevo" style="width:auto;" onclick="enviarPlanificacion()">⬆️ Subir Planificación</button>
-            </div>
-          </div>
-          <label style="margin:0;">Historial de mis planificaciones enviadas</label>
-          <div class="bitacora-list" id="intraListaPlan"><span class="empty-text">Cargando...</span></div>
-        </div>
-
-        <div id="intraPanelImp" style="display:none; flex-direction:column; gap:10px; flex:1; min-height:0;">
-          <div class="upload-box">
-            <div class="grid-3col">
-              <div><label>Curso *</label><input type="text" id="impCurso" placeholder="Ej: 4° Básico A"></div>
-              <div><label>Cantidad de copias *</label><input type="number" id="impCopias" min="1" value="35"></div>
-              <div><label>Fecha requerida *</label><input type="date" id="impFecha"></div>
-            </div>
-            <div><label>Observaciones</label><input type="text" id="impObs" placeholder="Ej: doble cara, tamaño oficio, corcheteado..."></div>
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
-              <input type="file" id="impArchivo" style="display:none;" onchange="document.getElementById('impArchivoLbl').textContent = this.files[0]?.name || 'Ningún archivo'">
-              <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('impArchivo').click()">📎 Seleccionar material...</button>
-              <span id="impArchivoLbl" style="font-size:8.8pt; color:#0369A1; flex:1;">Ningún archivo seleccionado</span>
-              <button type="button" id="btnSubirImp" class="btn-action-side btn-side-nuevo" style="width:auto;" onclick="enviarImpresion()">🖨️ Enviar a Impresión</button>
-            </div>
-          </div>
-          <label style="margin:0;">Mis solicitudes de impresión</label>
-          <div class="bitacora-list" id="intraListaImp"><span class="empty-text">Cargando...</span></div>
-        </div>
-      </div>
-
-      <div id="intraAdminView" style="display:none; flex:1; flex-direction:column; gap:10px; min-height:0;">
-        <div class="gestion-type-tabs">
-          <button type="button" id="tabAdminImp" class="gestion-tab-btn active" onclick="cambiarTabAdminIntranet('imp')">🖨️ Cola de Impresiones (Todos)</button>
-          <button type="button" id="tabAdminPlan" class="gestion-tab-btn" onclick="cambiarTabAdminIntranet('plan')">📘 Todas las Planificaciones</button>
-        </div>
-        <div class="bitacora-list" id="intraAdminList"><span class="empty-text">Cargando registros...</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PANEL TÉCNICO -->
-  <div class="modal-overlay" id="modalPanelTecnicoOverlay">
-    <div class="modal-assistant" style="width:840px; max-width:96vw; height:84vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:10px; gap:8px; flex-wrap:wrap;">
-        <div>
-          <span style="font-weight:800; font-size:13.5pt; color:#02154E;">📊 Panel Técnico</span>
-          <div id="biblioSyncStatus" style="font-size:8.5pt; color:#0284C7; font-weight:600; margin-top:2px;">Biblioteca documental en Google Drive (A – Z)</div>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button type="button" class="btn-action-side" style="width:auto; min-height:33px !important;" onclick="sincronizarPanelTecnicoDrive()">🔄 Actualizar</button>
-          <button type="button" class="btn-action-side btn-side-nuevo" style="width:auto; min-height:33px !important;" onclick="abrirEditorBiblioteca()">＋ Nuevo botón</button>
-          <button type="button" class="btn-action-side" style="width:auto; min-height:33px !important;" onclick="cerrarModalPanelTecnico()">✕</button>
-        </div>
-      </div>
-      <div class="biblio-search-bar">
-        <div class="biblio-search-wrap">
-          <span class="biblio-search-icon">🔍</span>
-          <input type="text" id="biblioFiltroInput" placeholder="Buscar por nombre, archivo, palabra clave..." oninput="renderizarBibliotecaPanelTecnico()">
-          <button type="button" id="btnLimpiarFiltroBiblio" class="biblio-clear-btn" onclick="limpiarFiltroBiblioteca()">✕</button>
-        </div>
-        <span id="biblioMatchCount" class="biblio-count-pill">0 botón(es)</span>
-      </div>
-      <div class="biblio-grid" id="biblioGridContainer"><span class="empty-text">⏳ Conectando con Google Drive...</span></div>
-    </div>
-  </div>
-
-  <!-- MODAL EDITOR PANEL TÉCNICO -->
-  <div class="modal-overlay" id="modalEditorBibliotecaOverlay" style="z-index: 1200;">
-    <div class="modal-assistant" style="width:520px; height:auto; max-height:92vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:8px;">
-        <span id="editorBiblioTitulo" style="font-weight:800; font-size:12.5pt; color:#02154E;">＋ Subir documento(s) a Panel Técnico</span>
-        <button type="button" class="btn-action-side" style="width:auto; min-height:30px !important;" onclick="cerrarEditorBiblioteca()">✕</button>
-      </div>
-      <div><label>Nombre del botón *</label><input type="text" id="biblioNombreInput" placeholder="Ej: PEI, PME, Actas UTP..."></div>
-      <div><label>Palabras clave (opcional)</label><input type="text" id="biblioCriteriosInput" placeholder="Ej: convivencia, protocolos, 2027..."></div>
-      <div>
-        <label>Color del botón *</label>
-        <div class="color-swatches-grid" id="biblioColorSwatches">
-          <div class="color-swatch-opt active" data-color="#02154E" style="background:#02154E;" onclick="seleccionarColorBiblio('#02154E', this)"></div>
-          <div class="color-swatch-opt" data-color="#0284C7" style="background:#0284C7;" onclick="seleccionarColorBiblio('#0284C7', this)"></div>
-          <div class="color-swatch-opt" data-color="#059669" style="background:#059669;" onclick="seleccionarColorBiblio('#059669', this)"></div>
-          <div class="color-swatch-opt" data-color="#DC2626" style="background:#DC2626;" onclick="seleccionarColorBiblio('#DC2626', this)"></div>
-          <div class="color-swatch-opt" data-color="#D97706" style="background:#D97706;" onclick="seleccionarColorBiblio('#D97706', this)"></div>
-          <input type="color" id="biblioColorCustom" value="#02154E" onchange="seleccionarColorBiblio(this.value, null)" style="width:36px; height:32px; padding:2px; cursor:pointer;">
-        </div>
-      </div>
-      <div class="upload-box">
-        <label style="margin:0;">📎 Subir archivo(s) a Google Drive *</label>
-        <input type="file" id="biblioArchivoInput" multiple onchange="agregarArchivosAColaBiblio(this)" style="display:none;">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('biblioArchivoInput').click()">📁 Seleccionar archivo(s)...</button>
-          <span id="biblioArchivoNombreLabel" style="font-size:8.8pt; color:#0369A1;">Ningún archivo seleccionado</span>
-        </div>
-        <div id="biblioColaArchivosNuevos" style="display:flex; flex-direction:column; gap:4px; max-height:120px; overflow-y:auto;"></div>
-      </div>
-      <button type="button" id="btnGuardarBiblio" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" onclick="guardarBotonBiblioteca()">Guardar en Google Drive</button>
-    </div>
-  </div>
-
-  <!-- MODAL VISOR PANEL TÉCNICO -->
-  <div class="modal-overlay" id="modalVisorBibliotecaOverlay" style="z-index: 1150;">
-    <div class="modal-assistant" style="width:94vw; max-width:1100px; height:92vh; padding:14px 18px;">
-      <div id="visorBiblioHeader" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; background:#02154E; color:#FFF; flex-wrap:wrap;">
-        <div><div id="visorBiblioTitulo" style="font-size:13.5pt; font-weight:800;">Documento</div><div id="visorBiblioSubtitulo" style="font-size:8.5pt;">Archivo</div></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-action-side btn-side-nuevo" style="width:auto;" onclick="descargarDocumentoBibliotecaActual()">⬇️ Descargar</button>
-          <button type="button" class="btn-action-side" style="width:auto;" onclick="editarDocumentoBibliotecaActual()">✏️ Editar</button>
-          <button type="button" class="btn-action-side" style="width:auto; color:#B91C1C !important; border-color:#EF4444 !important;" onclick="eliminarDocumentoBibliotecaActual()">🗑️ Eliminar</button>
-          <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarVisorBiblioteca()">✕ Cerrar</button>
-        </div>
-      </div>
-      <div id="visorBiblioTabs" style="display:none; gap:6px; overflow-x:auto;"></div>
-      <div id="visorBiblioContenido" style="flex:1; min-height:0; border:1px solid #7DD3FC; border-radius:12px; background:#FFFFFF; overflow:hidden; display:flex; align-items:center; justify-content:center;"></div>
-    </div>
-  </div>
-
-  <!-- MODAL CALENDARIO MENSUAL -->
-  <div class="modal-overlay" id="modalCalendarioMensualOverlay">
-    <div class="cal-mensual-modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-weight:800; font-size:13.5pt; color:#02154E;">📅 Calendario anual y festivos de Chile</span>
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalCalendarioMensual()">✕ Cerrar</button>
-      </div>
-      <div class="cal-mensual-nav">
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cambiarMesCalendario(-1)">◀ Anterior</button>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="cal-mensual-mes-titulo" id="calMensualTitulo">Diciembre de 2026</span>
-          <button type="button" class="btn-action-side" style="width:auto; min-height:28px !important;" onclick="irHoyCalendarioMensual()">Hoy</button>
-          <button type="button" class="btn-action-side" style="width:auto; min-height:28px !important;" onclick="irAnioCalendarioMensual(2026)">2026</button>
-          <button type="button" class="btn-action-side" style="width:auto; min-height:28px !important;" onclick="irAnioCalendarioMensual(2027)">2027</button>
-        </div>
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cambiarMesCalendario(1)">Siguiente ▶</button>
-      </div>
-      <div class="cal-mensual-weekdays">
-        <div class="cal-wd-pill">Lun</div><div class="cal-wd-pill">Mar</div><div class="cal-wd-pill">Mié</div>
-        <div class="cal-wd-pill">Jue</div><div class="cal-wd-pill">Vie</div><div class="cal-wd-pill">Sáb</div><div class="cal-wd-pill is-sunday-hdr">Dom</div>
-      </div>
-      <div class="cal-mensual-grid" id="calMensualGrid"></div>
-    </div>
-  </div>
-
-  <!-- MODAL PIN -->
-  <div class="modal-overlay" id="modalPinOverlay" style="z-index: 2500;">
-    <div class="modal-assistant" style="height:auto; min-height:190px; width:380px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="pinModalTitulo" style="font-weight:800; font-size:12pt; color:#02154E;">🔒 Acceso protegido</span>
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalPin()">✕</button>
-      </div>
-      <p id="pinModalDescripcion" style="font-size:9.5pt; color:#0369A1;">Ingresa tu clave de acceso:</p>
-      <input type="password" id="pinModalInput" placeholder="••••" autocomplete="off" onkeydown="if(event.key==='Enter') confirmarModalPin()" style="font-size:14pt; text-align:center; letter-spacing:4px; font-weight:700;">
-      <div id="pinModalError" style="display:none; color:var(--prio-alta-text); background:var(--prio-alta-badge); padding:6px; border-radius:9px; font-size:9pt; text-align:center;">Clave incorrecta.</div>
-      <button type="button" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:38px !important;" onclick="confirmarModalPin()">Ingresar</button>
-    </div>
-  </div>
-
-  <!-- MODAL AGREGAR A GESTIÓN -->
-  <div class="modal-overlay" id="modalGestionAddOverlay" style="z-index: 1250;">
-    <div class="modal-assistant" style="width:480px; height:auto; max-height:90vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:8px;">
-        <span style="font-weight:800; font-size:12.5pt; color:#02154E;">📁 Agregar acceso a Gestión</span>
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalAgregarGestion()">✕</button>
-      </div>
-      <div class="gestion-type-tabs">
-        <button type="button" id="tabGestionEnlace" class="gestion-tab-btn active" onclick="cambiarTipoGestion('enlace')">🔗 Enlace web</button>
-        <button type="button" id="tabGestionArchivo" class="gestion-tab-btn" onclick="cambiarTipoGestion('archivo')">📎 Subir archivo</button>
-      </div>
-      <div><label>Nombre *</label><input type="text" id="gestionNombreInput" placeholder="Ej: Carpeta SIMCE..."></div>
-      <div id="gestionCampoEnlace"><label>URL *</label><input type="url" id="gestionUrlInput" placeholder="https://..."></div>
-      <div id="gestionCampoArchivo" class="upload-box" style="display:none;">
-        <input type="file" id="gestionFileInput" onchange="preseleccionarArchivoGestion(this)" style="display:none;">
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('gestionFileInput').click()">📁 Elegir archivo...</button>
-        <span id="gestionFileNombreLabel" style="font-size:8.6pt; color:#0369A1;">Ningún archivo seleccionado</span>
-      </div>
-      <button type="button" id="btnGuardarItemGestion" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" onclick="guardarItemGestion()">＋ Agregar al menú Gestión</button>
-      <div id="gestionCustomListBox" style="display:none;" class="upload-box"><div id="gestionCustomListItems" style="display:flex; flex-direction:column; gap:5px;"></div></div>
-    </div>
-  </div>
-
-  <!-- MODAL RESPALDO -->
-  <div class="modal-overlay" id="modalRespaldoOverlay">
-    <div class="modal-assistant" style="height:auto; min-height:190px; width:460px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-weight:800; font-size:12.5pt; color:#02154E;">💾 Respaldo institucional</span>
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalRespaldo()">✕</button>
-      </div>
-      <p style="font-size:9.6pt; color:#0369A1;">Descarga una copia completa de la agenda laboral en formato JSON.</p>
-      <button type="button" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" onclick="descargarRespaldoJSON()">⬇️ Descargar copia (.json)</button>
-    </div>
-  </div>
-
-  <!-- MODAL BITÁCORA -->
-  <div class="modal-overlay" id="modalBitacoraOverlay">
-    <div class="bitacora-modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><h3 style="font-size:12.5pt; font-weight:800; color:#02154E;">📋 Bitácora institucional</h3><span id="bitacoraTotal" style="font-size:8.8pt; color:#0284C7; font-weight:700;">0 eventos</span></div>
-        <button class="btn-action-side" style="width:auto;" onclick="cerrarModalBitacora()">✕</button>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-action-side" style="flex:1; justify-content:center;" onclick="renderizarBitacora()">Todos</button>
-        <button type="button" class="btn-action-side" style="flex:1; justify-content:center; border-color:var(--prio-alta-elec) !important; color:var(--prio-alta-text) !important;" onclick="filtrarSoloDuplicados()">⚠️ Duplicados</button>
-      </div>
-      <input type="text" id="bitacoraSearch" class="search-input-side" style="width:100%; height:38px; padding-left:12px;" placeholder="Filtrar por asunto..." oninput="renderizarBitacora()">
-      <div class="bitacora-list" id="bitacoraListContainer"></div>
-    </div>
-  </div>
-
-  <!-- MODAL DETALLE -->
-  <div class="modal-overlay" id="modalDetailOverlay">
-    <div class="modal-detail-card">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-        <div>
-          <span id="dtPrioBadge" class="badge-tag">-</span>
-          <span id="dtStateBadge" class="badge-tag" style="margin-left:6px; background:#E0F2FE; color:#0369A1;">-</span>
-          <h3 id="dtTitle" style="font-size:12.8pt; font-weight:800; margin-top:7px; color:#02154E;">-</h3>
-        </div>
-        <button class="btn-action-side" style="width:auto;" onclick="closeDetailModal()">✕</button>
-      </div>
-      <div class="grid-2col">
-        <div class="modal-field"><span class="modal-label">Organización</span><div id="dtSender" class="modal-box">-</div></div>
-        <div class="modal-field"><span class="modal-label">Fecha y hora</span><div id="dtDateTime" class="modal-box">-</div></div>
-      </div>
-      <div class="modal-field"><span class="modal-label">Síntesis</span><div id="dtDetail" class="modal-box">-</div></div>
-      <div class="modal-field"><span class="modal-label">Acción requerida</span><div id="dtAccion" class="modal-box" style="border-left:4px solid #02154E;">-</div></div>
-      <div class="modal-field" id="dtRespaldosContainer"><span class="modal-label">Adjuntos</span><div id="dtRespaldosList" style="display:flex; gap:8px; flex-wrap:wrap;"></div></div>
-      <div id="detailActionFooter" style="display:flex; justify-content:space-between; padding-top:12px; border-top:1px solid #BAE6FD; gap:8px; flex-wrap:wrap;">
-        <button class="btn-action-side" style="width:auto; color:var(--prio-alta-text) !important; border-color:var(--prio-alta-elec) !important;" onclick="eliminarEventoActual()">🗑️ Eliminar</button>
-        <button class="btn-action-side" style="width:auto;" onclick="prepararEdicionActual()">✏️ Editar</button>
-        <button class="btn-action-side btn-side-nuevo" style="width:auto;" id="btnToggleRealizado" onclick="toggleRealizadoActual()">✓ Realizado</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL NUEVO / EDITAR EVENTO -->
-  <div class="modal-overlay" id="modalAssistantOverlay">
-    <div class="modal-assistant" id="modalNuevoEventoBox">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="modalTitleStr" style="font-weight:800; font-size:12.5pt; color:#02154E;">Nuevo evento laboral</span>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-action-side" style="width:auto;" onclick="limpiarFormularioManual()">Limpiar</button>
-          <button type="button" class="btn-action-side" style="width:auto;" onclick="closeModal()">✕</button>
-        </div>
-      </div>
-      <div><label>Asunto *</label><input type="text" id="fAsunto" oninput="verificarDuplicadoEnFormulario()"><div id="avisoDuplicadoManual" class="aviso-duplicado">⚠️ Ya existe un evento similar en esta fecha.</div></div>
-      <div><label>Hora *</label><input type="time" id="fHora" required></div>
-      <div class="grid-2col">
-        <div><label>Fecha inicio *</label><input type="date" id="fFechaInicio" onchange="autoCompletarFechaFin(); verificarDuplicadoEnFormulario();"></div>
-        <div><label>Fecha término</label><input type="date" id="fFechaFin"></div>
-      </div>
-      <div class="checkbox-container"><input type="checkbox" id="fRepetirAnual"><label for="fRepetirAnual" style="margin:0;">🔁 Repetir anualmente</label></div>
-      <div><label>Organizador</label><input type="text" id="fOrganizador" placeholder="Dirección, UTP, SLEP..."></div>
-      <div>
-        <label>Prioridad</label>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn-prio" id="prioAlta" onclick="selectPriority('Alta')">Alta (rojo)</button>
-          <button type="button" class="btn-prio selected-media" id="prioMedia" onclick="selectPriority('Media')">Media (amarillo)</button>
-          <button type="button" class="btn-prio" id="prioBaja" onclick="selectPriority('Baja')">Baja (verde)</button>
-        </div>
-      </div>
-      <div><label>Síntesis</label><textarea id="fDetalle" rows="2"></textarea></div>
-      <div><label>Acción requerida</label><textarea id="fAccion" rows="2"></textarea></div>
-      <div class="upload-box">
-        <input type="file" id="fArchivos" multiple accept="image/*,application/pdf" onchange="procesarArchivosManuales(this)" style="display:none;">
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="document.getElementById('fArchivos').click()">➕ Adjuntar PDF o imagen</button>
-        <div id="listaArchivosManuales" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
-      </div>
-      <button type="button" id="btnGuardarEvento" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:42px !important;" onclick="guardarEventoManual()">Guardar evento</button>
-    </div>
-  </div>
-
-  <!-- MODAL IA -->
-  <div class="modal-overlay" id="modalIAOverlay">
-    <div class="modal-assistant" style="width:780px; height:85vh;">
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #7DD3FC; padding-bottom:10px;">
-        <span style="font-weight:800; font-size:12.5pt; color:#02154E;">✨ Asistente AIA (OCR Local + Groq)</span>
-        <button type="button" class="btn-action-side" style="width:auto;" onclick="cerrarModalIA()">✕</button>
-      </div>
-      <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none;" onchange="procesarArchivoSeleccionado(this)">
-      <div style="display:flex; gap:10px;">
-        <button type="button" id="btnCargarIA" class="btn-action-side" style="flex:1; justify-content:center;">📁 1. Cargar documento</button>
-        <button type="button" id="btnPegarIA" class="btn-action-side" style="flex:1; justify-content:center;">📋 1. Pegar captura (Ctrl+V)</button>
-      </div>
-      <button type="button" id="btnAnalizarSeguroIA" class="btn-action-side btn-side-nuevo" style="justify-content:center; min-height:40px !important;" disabled onclick="analizarPendientesIA()">⚡ 2. Analizar documento ahora</button>
-      <div id="iaArchivoInfo" style="font-size:9pt; color:#0369A1; background:#E0F2FE; padding:7px; border-radius:9px; display:none; border:1px solid #0284C7;"></div>
-      <div id="iaEstado" style="font-size:9pt; color:#02154E; text-align:center; padding:7px; display:none; background:#FFFFFF; border-radius:9px;"></div>
-      <div id="iaContenedorResultados" style="display:none; flex:1; flex-direction:column; min-height:240px;">
-        <div class="ia-results-list" id="iaListaEventos"></div>
-        <button type="button" id="btnAgendarTodoIA" class="btn-action-side btn-side-nuevo" style="width:100%; margin-top:6px; justify-content:center; min-height:42px !important;" onclick="guardarEventosDetectadosIA()">Agendar propuesta y subir respaldo</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SCRIPT PRINCIPAL -->
-  <script>
-    const PROTO = "https" + "://";
-    const API_URL = PROTO + ["script", "google", "com"].join(".") + "/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
-    const CRONOGRAMA_API_URL = PROTO + ["script", "google", "com"].join(".") + "/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqrexVeiBqxvqyaV5xEtuyzpJVPivCrBX/exec";
-    const PANEL_TECNICO_API_URL = PROTO + ["script", "google", "com"].join(".") + "/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
-    const INTRANET_API_URL = "https://script.google.com/macros/s/AKfycbx0vy6_DmfC3xQu9icolkHHojgLXnc-XJzk3axeeSkoX-x4WWExRrT1wfBDhSmtn9nc/exec";
-    const CLAVE_ADMIN = "25078";
-    let esModoAdmin = false;
-
-    function aplicarEstadoSidebar(colapsada) {
-      const s = document.getElementById("sidebarActions"), w = document.getElementById("mainWorkspace"), b = document.getElementById("btnToggleSidebar");
-      if (!s || !w || !b) return;
-      s.classList.toggle("is-collapsed", colapsada); w.classList.toggle("sidebar-collapsed", colapsada); b.textContent = colapsada ? "☰" : "◀";
-    }
-    function toggleSidebar() {
-      const s = document.getElementById("sidebarActions"); if (!s) return;
-      const n = !s.classList.contains("is-collapsed"); aplicarEstadoSidebar(n);
-      try { localStorage.setItem("agenda_sidebar_collapsed", n ? "1" : "0"); } catch (e) {}
-    }
-
-    const STORAGE_GESTION_KEY = "agenda_gestion_custom_items_v1";
-    const GESTION_ITEMS_BASE = [
-      { id: "base_1", icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
-      { id: "base_2", icon: "📅", nombre: "CRONOGRAMA ESCUELA", url: "https://docs.google.com/spreadsheets/d/1_aqo98x_q2YSwZynTorhcqM7U7P6LZbZFBI0FdO58B8/edit", base: true },
-      { id: "base_3", icon: "📓", nombre: "Bitácora ECCC", url: "https://docs.google.com/spreadsheets/d/1Br1o2RDQQzvCXru2vSGlmhib-MXVTpvQCVHAo3o0yEI/edit", base: true },
-      { id: "base_4", icon: "📘", nombre: "LECCIONARIOS_A", url: "https://docs.google.com/spreadsheets/d/10K6uzbyuKpRTJsIGi6i23gM4kVPwxGXsWlaS3fWArfo/edit", base: true },
-      { id: "base_5", icon: "📘", nombre: "LECCIONARIOS_B", url: "https://docs.google.com/spreadsheets/d/1hpL0fFKeF4bFW2cfw4YkPVibvdpJmd4dZgRW54a5pHA/edit", base: true },
-      { id: "base_6", icon: "👥", nombre: "MATRIZ_FUNCIONARIOS", url: "https://docs.google.com/spreadsheets/d/1smiZeDqVvfbL1ilIlMf0toJCkRP0SzdATZFXkbr4l0g/edit", base: true },
-      { id: "base_7", icon: "🌐", nombre: "Inicio - Mateonet", url: "https://web.mateonet.cl", base: true }
-    ];
-    let gestionCustomItems = [], tipoGestionActual = "enlace", archivoGestionSeleccionado = null;
-    try { gestionCustomItems = JSON.parse(localStorage.getItem(STORAGE_GESTION_KEY) || "[]") || []; } catch (e) {}
-
-    function guardarGestionCustomStorage() { try { localStorage.setItem(STORAGE_GESTION_KEY, JSON.stringify(gestionCustomItems)); } catch (e) {} }
-    function renderizarMenuGestion() {
-      const panel = document.getElementById("gestionMenuPanel"); if (!panel) return; panel.innerHTML = "";
-      [...GESTION_ITEMS_BASE, ...gestionCustomItems].forEach((item, idx) => {
-        if (idx === GESTION_ITEMS_BASE.length && gestionCustomItems.length > 0) panel.appendChild(Object.assign(document.createElement("hr"), { className: "gestion-menu-divider" }));
-        const a = document.createElement("a"); a.className = "gestion-menu-item"; a.href = item.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.innerHTML = `<span class="gestion-item-label">${item.icon || "🔗"} ${item.nombre}</span>`;
-        if (!item.base) {
-          const del = document.createElement("button"); del.type = "button"; del.className = "gestion-item-del"; del.textContent = "✕";
-          del.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); eliminarItemGestion(item.id); }; a.appendChild(del);
+    <script>
+        function toggleFocusMode() {
+            document.body.classList.toggle('focus-mode');
         }
-        panel.appendChild(a);
-      });
-      panel.appendChild(Object.assign(document.createElement("hr"), { className: "gestion-menu-divider" }));
-      const add = document.createElement("button"); add.type = "button"; add.className = "btn-gestion-add-item"; add.textContent = "＋ Agregar enlace o archivo";
-      add.onclick = ev => { ev.stopPropagation(); panel.classList.remove("open"); abrirModalAgregarGestion(); }; panel.appendChild(add);
-    }
-    function abrirModalAgregarGestion() {
-      document.getElementById("gestionNombreInput").value = ""; document.getElementById("gestionUrlInput").value = ""; document.getElementById("gestionFileInput").value = "";
-      document.getElementById("gestionFileNombreLabel").textContent = "Ningún archivo seleccionado"; archivoGestionSeleccionado = null;
-      cambiarTipoGestion("enlace"); renderizarListaCustomEnModal(); document.getElementById("modalGestionAddOverlay").style.display = "flex";
-    }
-    function cerrarModalAgregarGestion() { document.getElementById("modalGestionAddOverlay").style.display = "none"; }
-    function cambiarTipoGestion(t) {
-      tipoGestionActual = t; document.getElementById("tabGestionEnlace").classList.toggle("active", t === "enlace"); document.getElementById("tabGestionArchivo").classList.toggle("active", t === "archivo");
-      document.getElementById("gestionCampoEnlace").style.display = t === "enlace" ? "block" : "none"; document.getElementById("gestionCampoArchivo").style.display = t === "archivo" ? "flex" : "none";
-    }
-    function preseleccionarArchivoGestion(inp) {
-      if (!inp.files?.length) return; archivoGestionSeleccionado = inp.files[0]; document.getElementById("gestionFileNombreLabel").textContent = archivoGestionSeleccionado.name;
-      if (!document.getElementById("gestionNombreInput").value.trim()) document.getElementById("gestionNombreInput").value = archivoGestionSeleccionado.name.replace(/\.[^/.]+$/, "");
-    }
-    function renderizarListaCustomEnModal() {
-      const box = document.getElementById("gestionCustomListBox"), list = document.getElementById("gestionCustomListItems");
-      if (!gestionCustomItems.length) { box.style.display = "none"; return; }
-      box.style.display = "block"; list.innerHTML = gestionCustomItems.map(i => `<div class="biblio-file-row"><span>${i.icon || "🔗"} ${i.nombre}</span><button type="button" style="border:none; background:#FEE2E2; color:#B91C1C; border-radius:6px; padding:2px 7px; cursor:pointer;" onclick="eliminarItemGestion('${i.id}')">🗑️</button></div>`).join("");
-    }
-    async function guardarItemGestion() {
-      let nombre = document.getElementById("gestionNombreInput").value.trim(); const btn = document.getElementById("btnGuardarItemGestion");
-      if (tipoGestionActual === "enlace") {
-        let url = document.getElementById("gestionUrlInput").value.trim(); if (!nombre || !url) return alert("Completa nombre y enlace.");
-        if (!/^https?:\/\//i.test(url)) url = "https://" + url;
-        gestionCustomItems.push({ id: "g_link_" + Date.now(), icon: "🔗", nombre, url, base: false });
-        guardarGestionCustomStorage(); renderizarMenuGestion(); renderizarListaCustomEnModal(); return;
-      }
-      if (!archivoGestionSeleccionado) return alert("Selecciona un archivo.");
-      btn.disabled = true; btn.textContent = "⏳ Subiendo...";
-      try {
-        const idNuevo = "gestion_" + Date.now(), res = await fetch(PANEL_TECNICO_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "guardar_boton", id: idNuevo, nombre: "[Gestión] " + (nombre || archivoGestionSeleccionado.name), color: "#02154E", archivoNombre: archivoGestionSeleccionado.name, archivoTipo: archivoGestionSeleccionado.type, base64: await leerArchivoBase64Puro(archivoGestionSeleccionado) }) });
-        const data = await res.json(), urlFinal = data.documento?.urlVer || data.documento?.urlDescargar || "";
-        if (!urlFinal) throw new Error("Sin enlace");
-        gestionCustomItems.push({ id: idNuevo, driveDocId: data.documento.id || idNuevo, icon: "📄", nombre: nombre || archivoGestionSeleccionado.name, url: urlFinal, base: false });
-        guardarGestionCustomStorage(); renderizarMenuGestion(); renderizarListaCustomEnModal(); archivoGestionSeleccionado = null;
-      } catch (e) { alert("Error: " + e.message); } finally { btn.disabled = false; btn.textContent = "＋ Agregar al menú Gestión"; }
-    }
-    async function eliminarItemGestion(id) {
-      const t = gestionCustomItems.find(x => x.id === id); if (!t || !confirm(`¿Quitar "${t.nombre}"?`)) return;
-      gestionCustomItems = gestionCustomItems.filter(x => x.id !== id); guardarGestionCustomStorage(); renderizarMenuGestion(); renderizarListaCustomEnModal();
-    }
-    function toggleMenuGestion(e) { if (e) e.stopPropagation(); renderizarMenuGestion(); document.getElementById("gestionMenuPanel").classList.toggle("open"); }
-    document.addEventListener("click", e => { if (!document.getElementById("gestionDropdown")?.contains(e.target)) document.getElementById("gestionMenuPanel")?.classList.remove("open"); });
-    renderizarMenuGestion(); try { aplicarEstadoSidebar(localStorage.getItem("agenda_sidebar_collapsed") === "1"); } catch (e) {}
 
-    let pinCallbackActual = null, pinClaveEsperada = "";
-    function pedirClaveEnModal(titulo, desc, clave, onExito) {
-      pinClaveEsperada = clave; pinCallbackActual = onExito;
-      document.getElementById("pinModalTitulo").textContent = titulo; document.getElementById("pinModalDescripcion").textContent = desc;
-      const inp = document.getElementById("pinModalInput"); inp.value = ""; document.getElementById("pinModalError").style.display = "none";
-      document.getElementById("modalPinOverlay").style.display = "flex"; setTimeout(() => inp.focus(), 60);
-    }
-    function cerrarModalPin() { document.getElementById("modalPinOverlay").style.display = "none"; pinCallbackActual = null; }
-    function confirmarModalPin() {
-      const inp = document.getElementById("pinModalInput");
-      if (inp.value.trim() === pinClaveEsperada) { const cb = pinCallbackActual; cerrarModalPin(); if (cb) cb(); }
-      else { document.getElementById("pinModalError").style.display = "block"; inp.value = ""; inp.focus(); }
-    }
-
-    const holidaysChile = { "2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-05-01": "Día del Trabajador", "2026-05-21": "Glorias Navales", "2026-06-21": "Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo", "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen", "2026-09-18": "Independencia", "2026-09-19": "Glorias del Ejército", "2026-10-12": "Encuentro Dos Mundos", "2026-10-31": "Iglesias Evangélicas", "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción", "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-03-26": "Viernes Santo", "2027-05-01": "Día del Trabajador", "2027-05-21": "Glorias Navales", "2027-09-18": "Independencia", "2027-12-25": "Navidad" };
-    const MAPA_SIGLAS = { "utp": "UTP", "pie": "PIE", "dia": "DIA", "simce": "SIMCE", "slep": "SLEP", "mineduc": "Mineduc", "rbd": "RBD", "pme": "PME", "pei": "PEI", "sige": "SIGE" };
-    function normalizarTexto(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
-    function formatearTipoOracion(texto) {
-      if (!texto) return ""; let s = String(texto).trim(); if (!s) return "";
-      const l = s.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]/g, ""); if (l.length > 2 && l.replace(/[^A-ZÁÉÍÓÚÑÜ]/g, "").length / l.length > 0.5) s = s.toLowerCase();
-      s = s.charAt(0).toUpperCase() + s.slice(1);
-      return s.split(" ").map((p, i) => MAPA_SIGLAS[p.replace(/[.,:;()!?]/g, "").toLowerCase()] || (i === 0 ? p.charAt(0).toUpperCase() + p.slice(1) : p)).join(" ");
-    }
-
-    let tasks = [], eventosEliminados = [], eventosDetectadosIA = [], archivosRespaldoIA = [], archivosManualesTemporales = [];
-    let selectedPriority = "Media", currentEventId = null, isEditing = false, editEventId = null;
-    try { tasks = JSON.parse(localStorage.getItem("agenda_carlos_condell_local") || "[]") || []; eventosEliminados = JSON.parse(localStorage.getItem("agenda_carlos_condell_eliminados") || "[]") || []; } catch (e) {}
-
-    function formatDateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0'); }
-    function formatFechaCompleta(d) {
-      const dias = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-      return `${dias[d.getDay()]}, ${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;
-    }
-    function getMonday(d) { const date = new Date(d), day = date.getDay(); return new Date(date.setDate(date.getDate() - day + (day === 0 ? -6 : 1))); }
-    let currentMonday = getMonday(new Date());
-    const dayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"], monthNames = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-
-    function actualizarModoUI() {
-      const b = document.getElementById("modeBadge"); if (!b) return;
-      b.textContent = esModoAdmin ? "🔓 Modo edición" : "🔒 Solo lectura"; b.className = "mode-badge-side " + (esModoAdmin ? "admin" : "readonly");
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById("daysGrid"); if (!grid) return; grid.innerHTML = "";
-      const todayKey = formatDateKey(new Date()), weekDates = [];
-      for (let i = 0; i < 5; i++) { const d = new Date(currentMonday); d.setDate(currentMonday.getDate() + i); weekDates.push(d); }
-      document.getElementById('dateLabel').textContent = `${weekDates[0].getDate()} ${monthNames[weekDates[0].getMonth()]} - ${weekDates[4].getDate()} ${monthNames[weekDates[4].getMonth()]}`;
-
-      weekDates.forEach((d, idx) => {
-        const key = formatDateKey(d), hol = holidaysChile[key], isToday = (key === todayKey);
-        const col = document.createElement("div"); col.className = `day-column ${isToday ? 'is-today' : ''}`;
-        let badge = (hol ? `<span class="badge-tag">${hol}</span>` : '') + (isToday ? `<span class="badge-today">★ Hoy</span>` : '');
-        col.innerHTML = `<div class="day-header ${hol ? 'is-holiday' : ''}"><div style="display:flex; align-items:baseline; gap:6px;"><span class="day-name">${dayNames[idx]}</span><span class="day-number ${hol ? 'text-red' : ''}">${d.getDate()} ${monthNames[d.getMonth()]}</span></div>${badge}</div><div class="cards-container" id="list-${key}"></div>`;
-        const list = col.querySelector(`#list-${key}`), dayTasks = tasks.filter(t => t.date === key && (t.category || "Laboral").toLowerCase() === "laboral").sort((a, b) => (a.timeMinutos || 0) - (b.timeMinutos || 0));
-        if (!dayTasks.length) list.innerHTML = '<span class="empty-text">Sin compromisos</span>';
-        else dayTasks.forEach(t => {
-          const card = document.createElement("div");
-          card.className = `task-card ${t.priority === "Alta" ? "prio-alta" : (t.priority === "Baja" ? "prio-baja" : "prio-media")} ${t.status === "managed" ? 'is-done' : ''}`;
-          card.onclick = () => openDetail(t.id);
-          card.innerHTML = `<div class="card-meta-row"><div class="card-meta-left"><span class="card-time">${t.time && t.time !== "00:00" ? t.time : "Cronograma"}</span><span class="card-sender">${formatearTipoOracion(t.sender || 'General')}</span>${t.respaldos?.length ? `<span class="card-files-badge">📎${t.respaldos.length}</span>` : ''}</div><button type="button" class="btn-quick-check ${t.status === 'managed' ? 'done' : ''}" onclick="event.stopPropagation(); toggleRealizadoDirecto('${t.id}')">✓</button></div><div class="card-title">${formatearTipoOracion(t.subject)}</div>`;
-          list.appendChild(card);
+        // Animación de entrada suave
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.event-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
         });
-        grid.appendChild(col);
-      });
-
-      const weekKeys = new Set(weekDates.map(d => formatDateKey(d))), weekAll = tasks.filter(t => weekKeys.has(t.date) && (t.category || "Laboral").toLowerCase() === "laboral");
-      const listos = weekAll.filter(t => t.status === "managed").length;
-      document.getElementById("weekSummaryStrip").innerHTML = `<span class="summary-pill-pending">⏳ ${weekAll.length - listos} pend.</span><span class="summary-pill-done">✅ ${listos} listos</span>`;
-      actualizarModoUI();
-    }
-
-    setInterval(() => {
-      const n = new Date();
-      document.getElementById("fc-hour").textContent = String(n.getHours()).padStart(2, '0');
-      document.getElementById("fc-minute").textContent = String(n.getMinutes()).padStart(2, '0');
-      document.getElementById("fc-second").textContent = String(n.getSeconds()).padStart(2, '0');
-    }, 1000);
-    document.getElementById("full-date-subtitle").textContent = formatFechaCompleta(new Date());
-    document.getElementById("btnToday").onclick = () => { currentMonday = getMonday(new Date()); renderCalendar(); };
-    document.getElementById("btnPrev").onclick = () => { currentMonday.setDate(currentMonday.getDate() - 7); renderCalendar(); };
-    document.getElementById("btnNext").onclick = () => { currentMonday.setDate(currentMonday.getDate() + 7); renderCalendar(); };
-    renderCalendar();
-
-    /* INTRANET DOCENTE */
-    let docenteActivo = null, adminIntranetCache = { planificaciones: [], impresiones: [] }, adminIntranetTab = "imp";
-    function abrirModalIntranet() {
-      document.getElementById("modalIntranetOverlay").style.display = "flex";
-      if (!document.getElementById("impFecha").value) document.getElementById("impFecha").value = formatDateKey(new Date());
-      docenteActivo ? mostrarVistaDocenteIntranet() : (mostrarVistaLoginIntranet(), setTimeout(() => document.getElementById("intraRutInput").focus(), 60));
-    }
-    function cerrarModalIntranet() { document.getElementById("modalIntranetOverlay").style.display = "none"; }
-    function mostrarVistaLoginIntranet() {
-      document.getElementById("intraLoginView").style.display = "flex"; document.getElementById("intraDocenteView").style.display = "none"; document.getElementById("intraAdminView").style.display = "none";
-      document.getElementById("btnIntraSalir").style.display = "none"; document.getElementById("intraHeaderSub").textContent = "Ingreso con RUT para Planificaciones y Material de Impresión";
-    }
-    function mostrarVistaDocenteIntranet() {
-      document.getElementById("intraLoginView").style.display = "none"; document.getElementById("intraAdminView").style.display = "none"; document.getElementById("intraDocenteView").style.display = "flex";
-      document.getElementById("btnIntraSalir").style.display = "inline-flex"; document.getElementById("intraHeaderSub").textContent = `👤 ${docenteActivo.nombre} (${docenteActivo.rut})`;
-      cargarMisEnviosIntranet();
-    }
-    function cerrarSesionIntranet() { docenteActivo = null; document.getElementById("intraRutInput").value = ""; mostrarVistaLoginIntranet(); }
-    function cambiarTabIntranet(tab) {
-      document.getElementById("tabIntraPlan").classList.toggle("active", tab === "plan"); document.getElementById("tabIntraImp").classList.toggle("active", tab === "imp");
-      document.getElementById("intraPanelPlan").style.display = tab === "plan" ? "flex" : "none"; document.getElementById("intraPanelImp").style.display = tab === "imp" ? "flex" : "none";
-    }
-    async function ingresarIntranetRut() {
-      const rut = document.getElementById("intraRutInput").value.trim(), err = document.getElementById("intraLoginError"), btn = document.getElementById("btnIntraLogin");
-      if (!rut) { err.textContent = "Ingresa tu RUT."; err.style.display = "block"; return; }
-      err.style.display = "none"; btn.disabled = true; btn.textContent = "⏳ Validando RUT...";
-      try {
-        const res = await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "validar_rut", rut }) });
-        const data = await res.json();
-        if (data.status !== "ok" || !data.docente) { err.textContent = data.message || "RUT no autorizado."; err.style.display = "block"; return; }
-        docenteActivo = data.docente; mostrarVistaDocenteIntranet();
-      } catch (e) { err.textContent = "Error de conexión."; err.style.display = "block"; } finally { btn.disabled = false; btn.textContent = "Ingresar con RUT"; }
-    }
-    async function cargarMisEnviosIntranet() {
-      if (!docenteActivo) return;
-      const lP = document.getElementById("intraListaPlan"), lI = document.getElementById("intraListaImp");
-      lP.innerHTML = '<span class="empty-text">⏳ Cargando...</span>'; lI.innerHTML = '<span class="empty-text">⏳ Cargando...</span>';
-      try {
-        const res = await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "listar_mis_envios", rut: docenteActivo.rut }) });
-        const data = await res.json();
-        lP.innerHTML = !(data.planificaciones || []).length ? '<span class="empty-text">Sin planificaciones enviadas.</span>' : data.planificaciones.map(p => `<div class="intra-card-row"><div><div style="font-weight:700; color:#02154E;">📘 ${p.curso} • ${p.asignatura} (${p.mesUnidad})</div><div style="font-size:8.2pt; color:#0369A1;">${p.archivo} • ${p.fecha}</div></div><a href="${p.url}" target="_blank" class="badge-file">👁️ Ver</a></div>`).join("");
-        lI.innerHTML = !(data.impresiones || []).length ? '<span class="empty-text">Sin solicitudes de impresión.</span>' : data.impresiones.map(im => `<div class="intra-card-row"><div><div style="font-weight:700; color:#02154E;">🖨️ ${im.curso} — ${im.copias} copias (Para: ${im.fechaRequerida || '-'})</div><div style="font-size:8.2pt; color:#0369A1;">${im.archivo}${im.observaciones ? ' • ' + im.observaciones : ''}</div></div><div style="display:flex; gap:8px; align-items:center;"><span class="intra-pill ${String(im.estado).toLowerCase() === 'impreso' ? 'intra-pill-ok' : 'intra-pill-pend'}">${im.estado || 'Pendiente'}</span><a href="${im.url}" target="_blank" class="badge-file">📎</a></div></div>`).join("");
-      } catch (e) { lP.innerHTML = lI.innerHTML = '<span class="empty-text">Error al cargar.</span>'; }
-    }
-    async function enviarPlanificacion() {
-      const curso = document.getElementById("planCurso").value.trim(), asignatura = document.getElementById("planAsig").value.trim(), mesUnidad = document.getElementById("planMes").value.trim(), inp = document.getElementById("planArchivo");
-      if (!curso || !asignatura || !mesUnidad || !inp.files.length) return alert("Completa todos los campos y selecciona el archivo.");
-      const btn = document.getElementById("btnSubirPlan"); btn.disabled = true; btn.textContent = "⏳ Subiendo...";
-      try {
-        const f = inp.files[0], res = await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "subir_planificacion", rut: docenteActivo.rut, docente: docenteActivo.nombre, curso, asignatura, mesUnidad, archivoNombre: f.name, archivoTipo: f.type, base64: await leerArchivoBase64Puro(f) }) });
-        const d = await res.json(); if (d.status !== "ok") throw new Error(d.message);
-        document.getElementById("planCurso").value = document.getElementById("planAsig").value = document.getElementById("planMes").value = inp.value = "";
-        document.getElementById("planArchivoLbl").textContent = "Ningún archivo seleccionado"; alert("✅ Planificación subida."); cargarMisEnviosIntranet();
-      } catch (e) { alert("Error: " + e.message); } finally { btn.disabled = false; btn.textContent = "⬆️ Subir Planificación"; }
-    }
-    async function enviarImpresion() {
-      const curso = document.getElementById("impCurso").value.trim(), copias = document.getElementById("impCopias").value, fechaRequerida = document.getElementById("impFecha").value, observaciones = document.getElementById("impObs").value.trim(), inp = document.getElementById("impArchivo");
-      if (!curso || !copias || !fechaRequerida || !inp.files.length) return alert("Completa curso, copias, fecha y archivo.");
-      const btn = document.getElementById("btnSubirImp"); btn.disabled = true; btn.textContent = "⏳ Enviando...";
-      try {
-        const f = inp.files[0], res = await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "subir_impresion", rut: docenteActivo.rut, docente: docenteActivo.nombre, curso, copias, fechaRequerida, observaciones, archivoNombre: f.name, archivoTipo: f.type, base64: await leerArchivoBase64Puro(f) }) });
-        const d = await res.json(); if (d.status !== "ok") throw new Error(d.message);
-        document.getElementById("impCurso").value = document.getElementById("impObs").value = inp.value = "";
-        document.getElementById("impArchivoLbl").textContent = "Ningún archivo seleccionado"; alert("✅ Enviado a impresión."); cargarMisEnviosIntranet();
-      } catch (e) { alert("Error: " + e.message); } finally { btn.disabled = false; btn.textContent = "🖨️ Enviar a Impresión"; }
-    }
-    function abrirVistaAdminIntranet() {
-      ejecutarConClaveAdmin(async () => {
-        document.getElementById("intraLoginView").style.display = "none"; document.getElementById("intraDocenteView").style.display = "none"; document.getElementById("intraAdminView").style.display = "flex";
-        document.getElementById("btnIntraSalir").style.display = "inline-flex"; document.getElementById("intraHeaderSub").textContent = "🛡️ Panel UTP / Control de Planificaciones e Impresiones";
-        const box = document.getElementById("intraAdminList"); box.innerHTML = '<span class="empty-text">⏳ Cargando...</span>';
-        try {
-          const res = await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "listar_todo_admin", clave: CLAVE_ADMIN }) });
-          const d = await res.json(); adminIntranetCache = { planificaciones: d.planificaciones || [], impresiones: d.impresiones || [] }; renderizarAdminIntranet();
-        } catch (e) { box.innerHTML = '<span class="empty-text">Error al cargar.</span>'; }
-      });
-    }
-    function cambiarTabAdminIntranet(t) { adminIntranetTab = t; document.getElementById("tabAdminImp").classList.toggle("active", t === "imp"); document.getElementById("tabAdminPlan").classList.toggle("active", t === "plan"); renderizarAdminIntranet(); }
-    function renderizarAdminIntranet() {
-      const box = document.getElementById("intraAdminList");
-      if (adminIntranetTab === "imp") {
-        box.innerHTML = !adminIntranetCache.impresiones.length ? '<span class="empty-text">Sin impresiones.</span>' : adminIntranetCache.impresiones.map(im => {
-          const ok = String(im.estado).toLowerCase() === "impreso";
-          return `<div class="intra-card-row"><div><div style="font-weight:700; color:#02154E;">🖨️ ${im.docente} • ${im.curso} (${im.copias} copias)</div><div style="font-size:8.2pt; color:#0369A1;">Para: ${im.fechaRequerida || '-'} • ${im.archivo}${im.observaciones ? ' • ' + im.observaciones : ''}</div></div><div style="display:flex; gap:8px;"><a href="${im.url}" target="_blank" class="badge-file">⬇️ Descargar</a><button type="button" class="btn-action-side" style="width:auto;" onclick="marcarEstadoImpresionAdmin('${im.id}', '${ok ? 'Pendiente' : 'Impreso'}')">${ok ? '✅ Impreso' : '⏳ Marcar Impreso'}</button></div></div>`;
-        }).join("");
-      } else {
-        box.innerHTML = !adminIntranetCache.planificaciones.length ? '<span class="empty-text">Sin planificaciones.</span>' : adminIntranetCache.planificaciones.map(p => `<div class="intra-card-row"><div><div style="font-weight:700; color:#02154E;">📘 ${p.docente} — ${p.curso} • ${p.asignatura}</div><div style="font-size:8.2pt; color:#0369A1;">${p.mesUnidad} • ${p.archivo} • ${p.fecha}</div></div><a href="${p.url}" target="_blank" class="badge-file">👁️ Ver en Drive</a></div>`).join("");
-      }
-    }
-    async function marcarEstadoImpresionAdmin(id, estado) {
-      const t = adminIntranetCache.impresiones.find(x => x.id === id); if (t) t.estado = estado; renderizarAdminIntranet();
-      try { await fetch(INTRANET_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "cambiar_estado_impresion", clave: CLAVE_ADMIN, id, estado }) }); } catch (e) {}
-    }
-
-    /* CALENDARIO MENSUAL */
-    let mesCalendarioActual = new Date();
-    const mesesLargos = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-    function abrirModalCalendarioMensual() { mesCalendarioActual = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), 1); renderizarCalendarioMensual(); document.getElementById("modalCalendarioMensualOverlay").style.display = "flex"; }
-    function cerrarModalCalendarioMensual() { document.getElementById("modalCalendarioMensualOverlay").style.display = "none"; }
-    function cambiarMesCalendario(d) { mesCalendarioActual.setMonth(mesCalendarioActual.getMonth() + d); renderizarCalendarioMensual(); }
-    function irHoyCalendarioMensual() { mesCalendarioActual = new Date(); renderizarCalendarioMensual(); }
-    function irAnioCalendarioMensual(a) { mesCalendarioActual = new Date(a, a === 2027 ? 0 : mesCalendarioActual.getMonth(), 1); renderizarCalendarioMensual(); }
-    function irASemanaDesdeCalendario(k) { const p = k.split("-"); currentMonday = getMonday(new Date(+p[0], +p[1] - 1, +p[2])); renderCalendar(); cerrarModalCalendarioMensual(); }
-    function renderizarCalendarioMensual() {
-      const grid = document.getElementById("calMensualGrid"), y = mesCalendarioActual.getFullYear(), m = mesCalendarioActual.getMonth();
-      document.getElementById("calMensualTitulo").textContent = `${mesesLargos[m]} de ${y}`; grid.innerHTML = "";
-      const todayKey = formatDateKey(new Date()), offset = (new Date(y, m, 1).getDay() + 6) % 7, total = new Date(y, m + 1, 0).getDate();
-      for (let i = 0; i < offset; i++) grid.appendChild(Object.assign(document.createElement("div"), { className: "cal-day-cell is-empty" }));
-      for (let d = 1; d <= total; d++) {
-        const f = new Date(y, m, d), k = formatDateKey(f), hol = holidaysChile[k] || "", red = f.getDay() === 0 || Boolean(hol);
-        const cell = document.createElement("div"); cell.className = `cal-day-cell ${red ? "is-red-day" : ""} ${k === todayKey ? "is-today-cell" : ""}`;
-        cell.onclick = () => irASemanaDesdeCalendario(k);
-        const evs = tasks.filter(t => t.date === k && (t.category || "Laboral").toLowerCase() === "laboral");
-        cell.innerHTML = `<div class="cal-day-top"><span class="cal-day-num ${red ? "red-num" : ""}">${d}</span>${hol ? `<span class="cal-holiday-tag">${hol}</span>` : (k === todayKey ? `<span class="badge-today">Hoy</span>` : "")}</div>` + evs.slice(0, 2).map(e => `<div class="cal-mini-ev ${(e.priority || "Media").toLowerCase()}">${formatearTipoOracion(e.subject)}</div>`).join("");
-        grid.appendChild(cell);
-      }
-    }
-
-    /* SINCRONIZACIÓN SHEETS + CRONOGRAMA */
-    function parsearFecha(str) {
-      if (!str) return null; if (str instanceof Date) return formatDateKey(str); str = String(str).trim();
-      let m = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/); if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-      m = str.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/); if (m) return `${+m[3] < 2026 ? 2026 : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      return null;
-    }
-    function extraerHora(t) {
-      if (!t) return { horaStr: "", minutos: 9999, tieneHora: false };
-      const m = String(t).match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-      if (m && (+m[1] || +m[2])) return { horaStr: `${m[1].padStart(2, '0')}:${m[2]}`, minutos: +m[1] * 60 + +m[2], tieneHora: true };
-      return { horaStr: "", minutos: 9999, tieneHora: false };
-    }
-    function obtenerFechasRango(ini, fin) {
-      const l = []; if (!ini) return l; if (!fin || fin < ini) return [ini];
-      let c = new Date(ini + "T00:00:00"), e = new Date(fin + "T00:00:00");
-      while (c <= e) { l.push(formatDateKey(c)); c.setDate(c.getDate() + 1); } return l;
-    }
-    async function sincronizarDesdeSheets() {
-      const btn = document.getElementById("btnSync"); if (btn) btn.innerHTML = "<span class='btn-icon-lg'>⏳</span> Sincronizando...";
-      try {
-        const vistos = new Set(), remote = [];
-        try {
-          const d = await (await fetch(API_URL)).json(), rows = Array.isArray(d) ? d : (d.datos || []);
-          rows.forEach((r, i) => {
-            const f = parsearFecha(r.fechaDoc || r[1]); if (!f) return;
-            const asu = formatearTipoOracion(r.asunto || r[4] || "(Sin asunto)"), k = `${f}_${normalizarTexto(asu)}`, fila = r.fila || i + 2;
-            if (vistos.has(k) || eventosEliminados.some(e => e.clave === k || String(e.fila) === String(fila))) return;
-            vistos.add(k); const h = extraerHora(r.hora || r.fechaDoc);
-            obtenerFechasRango(f, parsearFecha(r.fechaTermino) || f).forEach((dia, ri) => remote.push({
-              id: `remote_${fila}_${ri}`, groupId: `remote_grp_${fila}`, fila, date: dia, startDate: f, endDate: parsearFecha(r.fechaTermino) || f,
-              time: h.horaStr, timeMinutos: h.minutos, subject: asu, sender: formatearTipoOracion(r.remitente || r[5] || "General"),
-              detail: formatearTipoOracion(r.sintesis || r[6] || ""), accion: formatearTipoOracion(r.accionReq || r[7] || ""),
-              priority: r.prioridad || r[2] || "Media", category: "Laboral", status: ["finalizado", "gestionado", "realizado"].includes(String(r.estado || r[3] || "").toLowerCase()) ? "managed" : "pending", respaldos: []
-            }));
-          });
-        } catch (e) {}
-        try {
-          const d = await (await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now())).json(), list = Array.isArray(d) ? d : (d.datos || d.eventos || []);
-          list.forEach((it, i) => {
-            const f = parsearFecha(it.fecha), asu = formatearTipoOracion(it.titulo || it.actividad); if (!f || !asu) return;
-            const k = `${f}_${normalizarTexto(asu)}`; if (vistos.has(k)) return; vistos.add(k);
-            remote.push({ id: `crono_${i}`, groupId: `crono_grp_${i}`, date: f, startDate: f, endDate: f, time: "", timeMinutos: 500, subject: asu, sender: formatearTipoOracion(it.responsables || "Cronograma"), detail: formatearTipoOracion(it.observaciones || ""), accion: "", priority: "Media", category: "Laboral", status: "pending", respaldos: [] });
-          });
-        } catch (e) {}
-        tasks = [...remote, ...tasks.filter(t => !t.fila && String(t.id).startsWith("local_") && !vistos.has(`${t.startDate || t.date}_${normalizarTexto(t.subject)}`))];
-        localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); renderCalendar();
-      } finally { if (btn) btn.innerHTML = "<span class='btn-icon-lg'>🔄</span> Sincronizar"; }
-    }
-    sincronizarDesdeSheets();
-
-    /* EVENTOS MANUALES, DETALLE, BITÁCORA Y RESPALDO */
-    function ejecutarConClaveAdmin(cb) { if (esModoAdmin) return cb(); pedirClaveEnModal("🔒 Modo edición", "Clave directiva:", CLAVE_ADMIN, () => { esModoAdmin = true; actualizarModoUI(); cb(); }); }
-    function alternarModoEdicion() { esModoAdmin ? (esModoAdmin = false, actualizarModoUI()) : ejecutarConClaveAdmin(() => {}); }
-    function selectPriority(p) { selectedPriority = p; ["Alta", "Media", "Baja"].forEach(n => document.getElementById("prio" + n).className = "btn-prio" + (p === n ? ` selected-${n.toLowerCase()}` : "")); }
-    function openDetail(id) {
-      currentEventId = id; const t = tasks.find(x => x.id === id); if (!t) return;
-      document.getElementById("dtTitle").textContent = formatearTipoOracion(t.subject); document.getElementById("dtSender").textContent = formatearTipoOracion(t.sender || "General");
-      document.getElementById("dtDateTime").textContent = `${t.date} | ${t.time || 'Cronograma'}`; document.getElementById("dtDetail").textContent = t.detail || "Sin síntesis.";
-      document.getElementById("dtAccion").textContent = t.accion || "Gestionar."; document.getElementById("dtPrioBadge").textContent = `Prioridad: ${t.priority || 'Media'}`;
-      document.getElementById("dtStateBadge").textContent = t.status === "managed" ? "Realizado" : "Pendiente"; document.getElementById("btnToggleRealizado").textContent = t.status === "managed" ? "↩ Reabrir" : "✓ Realizado";
-      document.getElementById("dtRespaldosContainer").style.display = "none"; document.getElementById("modalDetailOverlay").style.display = "flex";
-    }
-    function closeDetailModal() { document.getElementById("modalDetailOverlay").style.display = "none"; }
-    function closeModal() { document.getElementById("modalAssistantOverlay").style.display = "none"; }
-    function limpiarFormularioManual() { ["fAsunto", "fOrganizador", "fHora", "fDetalle", "fAccion"].forEach(id => document.getElementById(id).value = ""); archivosManualesTemporales = []; selectPriority("Media"); }
-    function abrirModalNuevo() { ejecutarConClaveAdmin(() => { isEditing = false; editEventId = null; limpiarFormularioManual(); const h = formatDateKey(new Date()); document.getElementById("fFechaInicio").value = h; document.getElementById("fFechaFin").value = h; document.getElementById("modalAssistantOverlay").style.display = "flex"; }); }
-    function autoCompletarFechaFin() { const i = document.getElementById("fFechaInicio").value, f = document.getElementById("fFechaFin"); if (i && (!f.value || f.value < i)) f.value = i; }
-    function verificarDuplicadoEnFormulario() { const a = normalizarTexto(document.getElementById("fAsunto").value), f = document.getElementById("fFechaInicio").value; document.getElementById("avisoDuplicadoManual").style.display = (a && f && tasks.some(t => t.date === f && normalizarTexto(t.subject) === a)) ? "block" : "none"; }
-    async function procesarArchivosManuales(inp) { for (const f of inp.files) archivosManualesTemporales.push({ nombre: f.name, mimeType: f.type, base64: await leerArchivoBase64Puro(f), url: "" }); document.getElementById("listaArchivosManuales").innerHTML = archivosManualesTemporales.map(a => `<span class="badge-file">📄 ${a.nombre}</span>`).join(""); }
-    async function guardarEventoManual() {
-      const asu = formatearTipoOracion(document.getElementById("fAsunto").value.trim()), fI = document.getElementById("fFechaInicio").value, fT = document.getElementById("fFechaFin").value || fI, h = document.getElementById("fHora").value;
-      if (!asu || !fI || !h) return alert("Completa asunto, fecha y hora.");
-      const org = formatearTipoOracion(document.getElementById("fOrganizador").value.trim() || "General"), det = formatearTipoOracion(document.getElementById("fDetalle").value.trim()), acc = formatearTipoOracion(document.getElementById("fAccion").value.trim());
-      const [hh, mm] = h.split(":"), grp = "grp_" + Date.now();
-      obtenerFechasRango(fI, fT).forEach((d, i) => tasks.push({ id: "local_" + (Date.now() + i), groupId: grp, date: d, startDate: fI, endDate: fT, time: h, timeMinutos: +hh * 60 + +mm, subject: asu, sender: org, detail: det, accion: acc, priority: selectedPriority, category: "Laboral", status: "pending", respaldos: archivosManualesTemporales }));
-      localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); closeModal(); renderCalendar();
-      try { await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "crear_evento", fechaDoc: fI, fechaTermino: fT, hora: h, asunto: asu, remitente: org, prioridad: selectedPriority, sintesis: det, accionReq: acc, archivos: archivosManualesTemporales }) }); } catch (e) {}
-    }
-    function prepararEdicionActual() { ejecutarConClaveAdmin(() => { const t = tasks.find(x => x.id === currentEventId); if (!t) return; document.getElementById("fAsunto").value = t.subject; document.getElementById("fFechaInicio").value = t.startDate || t.date; document.getElementById("fFechaFin").value = t.endDate || t.date; document.getElementById("fHora").value = t.time || "09:00"; document.getElementById("fOrganizador").value = t.sender || ""; document.getElementById("fDetalle").value = t.detail || ""; document.getElementById("fAccion").value = t.accion || ""; selectPriority(t.priority || "Media"); closeDetailModal(); document.getElementById("modalAssistantOverlay").style.display = "flex"; }); }
-    function eliminarEventoActual() { ejecutarConClaveAdmin(async () => { const t = tasks.find(x => x.id === currentEventId); if (!t || !confirm(`¿Eliminar "${t.subject}"?`)) return; eventosEliminados.push({ clave: `${t.startDate || t.date}_${normalizarTexto(t.subject)}`, fila: t.fila || "" }); localStorage.setItem("agenda_carlos_condell_eliminados", JSON.stringify(eventosEliminados)); tasks = tasks.filter(x => x.id !== currentEventId && x.groupId !== t.groupId); localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); closeDetailModal(); renderCalendar(); try { await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "eliminar_evento", fila: t.fila || "", fechaDoc: t.date, asunto: t.subject }) }); } catch (e) {} }); }
-    function toggleRealizadoDirecto(id) { ejecutarConClaveAdmin(() => { currentEventId = id; toggleRealizadoActual(false); }); }
-    function toggleRealizadoActual(reabrir = true) { ejecutarConClaveAdmin(async () => { const t = tasks.find(x => x.id === currentEventId); if (!t) return; const n = t.status === "managed" ? "pending" : "managed"; tasks.forEach(x => { if (x.id === currentEventId || (t.groupId && x.groupId === t.groupId)) x.status = n; }); localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); if (reabrir) openDetail(currentEventId); renderCalendar(); try { await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "actualizar_estado", fila: t.fila || "", fechaDoc: t.date, asunto: t.subject, nuevo_estado: n === "managed" ? "Realizado" : "Pendiente" }) }); } catch (e) {} }); }
-    function ejecutarBusqueda() { const q = normalizarTexto(document.getElementById("globalSearchInput").value), b = document.getElementById("searchResults"); if (!q) { b.style.display = "none"; return; } const m = tasks.filter(t => normalizarTexto(t.subject).includes(q)); b.innerHTML = m.length ? m.map(x => `<div class="search-item" onclick="openDetail('${x.id}'); document.getElementById('searchResults').style.display='none';"><b>${x.subject}</b><small style="color:#0284C7">${x.date}</small></div>`).join("") : '<div style="padding:8px;">Sin resultados</div>'; b.style.display = "block"; }
-    function abrirModalBitacora() { renderizarBitacora(); document.getElementById("modalBitacoraOverlay").style.display = "flex"; }
-    function cerrarModalBitacora() { document.getElementById("modalBitacoraOverlay").style.display = "none"; }
-    function renderizarBitacora(dup = false) { const q = normalizarTexto(document.getElementById("bitacoraSearch").value); let l = tasks.filter(t => !q || normalizarTexto(t.subject).includes(q)); if (dup) { const c = {}; tasks.forEach(t => { const k = `${t.date}_${normalizarTexto(t.subject)}`; c[k] = (c[k] || 0) + 1; }); l = l.filter(t => c[`${t.date}_${normalizarTexto(t.subject)}`] > 1); } document.getElementById("bitacoraTotal").textContent = `${l.length} evento(s)`; document.getElementById("bitacoraListContainer").innerHTML = l.map(t => `<div class="bitacora-item" onclick="cerrarModalBitacora(); openDetail('${t.id}')"><div><b>${t.subject}</b><div style="font-size:8pt; color:#0369A1">${t.date}</div></div><span>${t.status === 'managed' ? '✅' : '⏳'}</span></div>`).join(""); }
-    function filtrarSoloDuplicados() { renderizarBitacora(true); }
-    function abrirModalRespaldo() { document.getElementById("modalRespaldoOverlay").style.display = "flex"; }
-    function cerrarModalRespaldo() { document.getElementById("modalRespaldoOverlay").style.display = "none"; }
-    function descargarRespaldoJSON() { const a = document.createElement('a'); a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks, null, 2)); a.download = `respaldo_agenda_${formatDateKey(new Date())}.json`; a.click(); }
-
-    /* UTILIDADES ARCHIVOS, IA Y PANEL TÉCNICO */
-    function leerArchivoBase64Puro(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); }); }
-    function cargarScriptExternoSeguro(url) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${url}"]`)) return res(); const s = document.createElement("script"); s.src = url; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-
-    let iaPendientes = null;
-    function abrirModalIA() { document.getElementById("modalIAOverlay").style.display = "flex"; document.getElementById("iaContenedorResultados").style.display = "none"; document.getElementById("btnAnalizarSeguroIA").disabled = true; }
-    function cerrarModalIA() { document.getElementById("modalIAOverlay").style.display = "none"; }
-    document.getElementById("btnCargarIA").onclick = () => document.getElementById("inputArchivoIA").click();
-    document.getElementById("btnPegarIA").onclick = () => alert("Presiona Ctrl + V sobre esta ventana para pegar tu captura.");
-    window.addEventListener("paste", e => { if (document.getElementById("modalIAOverlay").style.display === "flex") { for (const it of (e.clipboardData?.items || [])) if (it.type.includes("image")) prepararArchivosIA([it.getAsFile()]); } });
-    function procesarArchivoSeleccionado(inp) { if (inp.files.length) prepararArchivosIA(Array.from(inp.files)); }
-    function prepararArchivosIA(files) { iaPendientes = files; document.getElementById("iaArchivoInfo").style.display = "block"; document.getElementById("iaArchivoInfo").textContent = "📎 Listo: " + files.map(f => f.name || "Captura.jpg").join(", "); document.getElementById("btnAnalizarSeguroIA").disabled = false; }
-    async function analizarPendientesIA() {
-      const est = document.getElementById("iaEstado"); est.style.display = "block"; est.textContent = "⚡ Analizando con Groq...";
-      try {
-        await cargarScriptExternoSeguro("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
-        const w = await window.Tesseract.createWorker("spa"), ret = await w.recognize(URL.createObjectURL(iaPendientes[0])); await w.terminate();
-        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "analizar_con_gemini", acceso: "25078", partes: [{ text: ret.data.text }] }) });
-        const d = await res.json(); eventosDetectadosIA = d.eventos || [];
-        document.getElementById("iaListaEventos").innerHTML = eventosDetectadosIA.map((ev, i) => `<div class="ia-item-card"><label>Asunto</label><input value="${ev.asunto || ''}" oninput="eventosDetectadosIA[${i}].asunto=this.value"><div class="grid-2col"><input type="date" value="${ev.fecha || formatDateKey(new Date())}" oninput="eventosDetectadosIA[${i}].fecha=this.value"><input type="time" value="${ev.hora || '09:00'}" oninput="eventosDetectadosIA[${i}].hora=this.value"></div></div>`).join("");
-        document.getElementById("iaContenedorResultados").style.display = "flex"; est.textContent = "✅ Propuesta lista.";
-      } catch (e) { est.textContent = "❌ Error al analizar."; }
-    }
-    async function guardarEventosDetectadosIA() {
-      eventosDetectadosIA.forEach((ev, i) => tasks.push({ id: "local_ia_" + (Date.now() + i), date: ev.fecha || formatDateKey(new Date()), time: ev.hora || "09:00", timeMinutos: 540, subject: formatearTipoOracion(ev.asunto || "Compromiso"), sender: "IA", detail: ev.sintesis || "", accion: ev.accion || "", priority: "Media", category: "Laboral", status: "pending", respaldos: [] }));
-      localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks)); renderCalendar(); cerrarModalIA();
-    }
-
-    let documentosBiblioteca = [], colorBiblioSeleccionado = "#02154E", archivosNuevosBiblio = [], grupoVisorActual = null, indiceArchivoVisorActual = 0;
-    try { documentosBiblioteca = JSON.parse(localStorage.getItem("agenda_panel_tecnico_drive_cache") || "[]") || []; } catch (e) {}
-    function agruparDocumentosPorBoton() {
-      const m = new Map();
-      documentosBiblioteca.forEach(d => { if (String(d.nombre || "").startsWith("[Gestión] ")) return; const k = normalizarTexto(d.nombre); if (!m.has(k)) m.set(k, { clave: k, nombre: d.nombre, color: d.color || "#02154E", archivos: [] }); m.get(k).archivos.push(d); });
-      return Array.from(m.values());
-    }
-    async function sincronizarPanelTecnicoDrive() {
-      try { const d = await (await fetch(PANEL_TECNICO_API_URL + "?t=" + Date.now())).json(); if (d.status === "ok") { documentosBiblioteca = d.documentos || []; localStorage.setItem("agenda_panel_tecnico_drive_cache", JSON.stringify(documentosBiblioteca)); renderizarBibliotecaPanelTecnico(); } } catch (e) {}
-    }
-    function abrirModalPanelTecnico() { document.getElementById("modalPanelTecnicoOverlay").style.display = "flex"; renderizarBibliotecaPanelTecnico(); sincronizarPanelTecnicoDrive(); }
-    function cerrarModalPanelTecnico() { document.getElementById("modalPanelTecnicoOverlay").style.display = "none"; }
-    function limpiarFiltroBiblioteca() { document.getElementById("biblioFiltroInput").value = ""; renderizarBibliotecaPanelTecnico(); }
-    function renderizarBibliotecaPanelTecnico() {
-      const g = document.getElementById("biblioGridContainer"), q = normalizarTexto(document.getElementById("biblioFiltroInput").value);
-      let grps = agruparDocumentosPorBoton().filter(x => !q || normalizarTexto(x.nombre).includes(q)).sort((a, b) => a.nombre.localeCompare(b.nombre));
-      document.getElementById("biblioMatchCount").textContent = `${grps.length} botón(es)`;
-      g.innerHTML = grps.length ? grps.map(x => `<button type="button" class="biblio-btn-card" style="background:${x.color}; color:#FFF;" onclick="abrirVisorBibliotecaPorGrupo('${x.clave}')"><span>📄 ${x.nombre}</span>${x.archivos.length > 1 ? `<span class="biblio-btn-badge">${x.archivos.length}</span>` : ""}</button>`).join("") : '<span class="empty-text">Sin documentos.</span>';
-    }
-    function seleccionarColorBiblio(h, el) { colorBiblioSeleccionado = h; document.querySelectorAll(".color-swatch-opt").forEach(x => x.classList.remove("active")); if (el) el.classList.add("active"); }
-    function agregarArchivosAColaBiblio(inp) { archivosNuevosBiblio.push(...inp.files); document.getElementById("biblioArchivoNombreLabel").textContent = `${archivosNuevosBiblio.length} archivo(s)`; }
-    function abrirEditorBiblioteca() { ejecutarConClaveAdmin(() => { archivosNuevosBiblio = []; document.getElementById("biblioNombreInput").value = ""; document.getElementById("modalEditorBibliotecaOverlay").style.display = "flex"; }); }
-    function cerrarEditorBiblioteca() { document.getElementById("modalEditorBibliotecaOverlay").style.display = "none"; }
-    async function guardarBotonBiblioteca() {
-      const n = document.getElementById("biblioNombreInput").value.trim(); if (!n || !archivosNuevosBiblio.length) return alert("Completa nombre y archivo.");
-      for (const f of archivosNuevosBiblio) {
-        const res = await fetch(PANEL_TECNICO_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "guardar_boton", id: "biblio_" + Date.now(), nombre: formatearTipoOracion(n), color: colorBiblioSeleccionado, archivoNombre: f.name, archivoTipo: f.type, base64: await leerArchivoBase64Puro(f) }) });
-        const d = await res.json(); if (d.documento) documentosBiblioteca.push(d.documento);
-      }
-      localStorage.setItem("agenda_panel_tecnico_drive_cache", JSON.stringify(documentosBiblioteca)); cerrarEditorBiblioteca(); renderizarBibliotecaPanelTecnico();
-    }
-    function abrirVisorBibliotecaPorGrupo(k) {
-      const grp = agruparDocumentosPorBoton().find(x => x.clave === k); if (!grp) return;
-      grupoVisorActual = grp; indiceArchivoVisorActual = 0;
-      document.getElementById("visorBiblioTitulo").textContent = `📄 ${grp.nombre}`;
-      document.getElementById("visorBiblioContenido").innerHTML = `<iframe src="${grp.archivos[0].urlVer}" style="width:100%; height:100%; border:none;"></iframe>`;
-      document.getElementById("modalVisorBibliotecaOverlay").style.display = "flex";
-    }
-    function cerrarVisorBiblioteca() { document.getElementById("modalVisorBibliotecaOverlay").style.display = "none"; }
-    function descargarDocumentoBibliotecaActual() { const u = grupoVisorActual?.archivos[0]?.urlDescargar; if (u) window.open(u, "_blank"); }
-    function editarDocumentoBibliotecaActual() { abrirEditorBiblioteca(); }
-    function eliminarDocumentoBibliotecaActual() { ejecutarConClaveAdmin(async () => { if (!confirm("¿Eliminar?")) return; for (const a of grupoVisorActual.archivos) { documentosBiblioteca = documentosBiblioteca.filter(d => d.id !== a.id); await fetch(PANEL_TECNICO_API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ accion: "eliminar_boton", id: a.id }) }); } cerrarVisorBiblioteca(); renderizarBibliotecaPanelTecnico(); }); }
-  </script>
+    </script>
 </body>
 </html>
