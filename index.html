@@ -41,7 +41,7 @@ body{
 /* ===== HEADER ===== */
 .header{
   background:linear-gradient(135deg,#071120 0%,#132746 100%);
-  padding:0.9rem 1.75rem;
+  padding:0.85rem 1.5rem;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -56,8 +56,8 @@ body{
 .header-left{display:flex;align-items:center;gap:1rem}
 
 .school-logo{
-  width:56px;
-  height:56px;
+  width:54px;
+  height:54px;
   border-radius:50%;
   background:#fff;
   padding:2px;
@@ -77,7 +77,7 @@ body{
 
 /* ===== BOTONES CON BORDES DE COLOR ===== */
 .btn{
-  padding:0.52rem 1rem;
+  padding:0.5rem 0.95rem;
   border-radius:8px;
   cursor:pointer;
   font-size:0.86rem;
@@ -166,56 +166,60 @@ body{
 .gestion-item-del:hover{background:var(--urgent-bg);color:var(--urgent);}
 .gestion-divider{border:0;border-top:1px solid var(--border);margin:0.3rem 0;}
 
-/* ===== LAYOUT AMPLIO Y SIMÉTRICO ===== */
+/* ===== LAYOUT ANCHO COMPLETO Y SIMÉTRICO ===== */
 .container{
-  width:100%;
-  max-width:1760px;
-  margin:1.25rem auto;
-  padding:0 1.5rem;
+  width:98vw;
+  max-width:1920px;
+  margin:1.1rem auto;
+  padding:0 0.5rem;
   display:grid;
-  grid-template-columns:265px 1fr;
-  gap:1.25rem;
+  grid-template-columns:250px minmax(0, 1fr);
+  gap:1.15rem;
   align-items:stretch;
   flex:1;
 }
 
-.container.focus-active{grid-template-columns:1fr;}
+.container.focus-active{grid-template-columns:minmax(0, 1fr);}
 
-/* ===== SIDEBAR ===== */
+/* ===== SIDEBAR CON TODOS LOS BOTONES JUNTOS ===== */
 .sidebar{
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.15rem;
+  padding:1.1rem;
   box-shadow:var(--shadow-lg);
   border:2px solid #334155;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:0.85rem;
+  gap:0.9rem;
 }
 
 .clock-card{
   background:linear-gradient(135deg,#091526 0%,#162B4D 100%);
   border-radius:10px;
-  padding:1rem 0.6rem;
+  padding:0.95rem 0.5rem;
   text-align:center;
   border:2px solid #D4AF37;
   box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
-.clock-time{font-size:2.05rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
-.clock-seconds{font-size:1.05rem;color:#FDE047;font-weight:700;}
-.clock-date{font-size:0.78rem;color:#CBD5E1;margin-top:0.35rem;font-weight:500;text-transform:capitalize;}
+.clock-time{font-size:2rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
+.clock-seconds{font-size:1rem;color:#FDE047;font-weight:700;}
+.clock-date{font-size:0.76rem;color:#CBD5E1;margin-top:0.35rem;font-weight:500;text-transform:capitalize;}
 
-.sidebar-section{display:flex;flex-direction:column;}
-.sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.45rem;font-weight:700;}
+.sidebar-buttons-group{
+  display:flex;
+  flex-direction:column;
+  gap:0.45rem;
+}
 
 .nav-item{
-  display:flex;align-items:center;gap:0.65rem;
-  padding:0.55rem 0.85rem;
+  display:flex;
+  align-items:center;
+  gap:0.65rem;
+  padding:0.58rem 0.85rem;
   border-radius:8px;
   cursor:pointer;
   transition:all 0.2s;
-  margin-bottom:0.4rem;
   color:var(--text);
   font-size:0.86rem;
   font-weight:600;
@@ -225,26 +229,19 @@ body{
   text-align:left;
   font-family:inherit;
 }
-.nav-item:last-child{margin-bottom:0}
 .nav-item[data-view="semanal"]{border-color:#93C5FD;}
 .nav-item[data-view="mensual"]{border-color:#C4B5FD;}
 .nav-item[data-view="tecnico"]{border-color:#FCD34D;}
 .nav-item[data-view="bitacora"]{border-color:#FCA5A5;}
+.nav-item.btn-nuevo{border-color:var(--primary);color:var(--primary);}
+.nav-item.btn-ia{border-color:var(--secondary);color:var(--secondary);}
+.nav-item.btn-sync{border-color:var(--low);color:#059669;}
+.nav-item.btn-backup{border-color:var(--medium);color:#D97706;}
 
 .nav-item:hover{background:#F1F5F9;transform:translateX(3px);}
 .nav-item.active{background:var(--primary);color:#fff;border-color:var(--primary-dark);}
 
-.week-summary-strip{
-  display:flex;
-  justify-content:space-between;
-  background:#F8FAFC;
-  border:1.5px solid var(--border);
-  border-radius:8px;
-  padding:0.45rem 0.7rem;
-  font-size:0.8rem;
-  font-weight:700;
-  margin-top:0.4rem;
-}
+.sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.4rem;font-weight:700;}
 
 .search-wrapper{position:relative;}
 .search-input{
@@ -283,9 +280,9 @@ body{
   flex-direction:column;
   background:#0F172A;
   box-shadow:0 0 32px rgba(56,189,248,0.45), 0 0 18px rgba(250,204,21,0.3);
+  min-width:0;
 }
 
-/* Haz 1: Sentido horario */
 .main-wrapper::before{
   content:'';
   position:absolute;
@@ -310,7 +307,6 @@ body{
   filter:brightness(1.5) saturate(1.8);
 }
 
-/* Haz 2: Sentido antihorario */
 .main-wrapper::after{
   content:'';
   position:absolute;
@@ -349,22 +345,23 @@ body{
   position:relative;
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.4rem 1.6rem;
+  padding:1.3rem 1.4rem;
   z-index:1;
   box-shadow:var(--shadow-lg);
   flex:1;
   display:flex;
   flex-direction:column;
+  min-width:0;
 }
 
-#view-semanal{display:flex;flex-direction:column;flex:1;}
+#view-semanal{display:flex;flex-direction:column;flex:1;min-width:0;}
 
 .calendar-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:1.25rem;
-  padding-bottom:0.85rem;
+  margin-bottom:1.15rem;
+  padding-bottom:0.8rem;
   border-bottom:2px solid var(--border);
   flex-wrap:wrap;
   gap:1rem;
@@ -383,24 +380,26 @@ body{
 .mode-banner.read{background:#D1FAE5;color:#065F46;border:1px solid #34D399;}
 .mode-banner.admin{background:#FEE2E2;color:#991B1B;border:1px solid #F87171;}
 
-/* ===== CALENDAR GRID ===== */
+/* ===== CALENDAR GRID 100% SIMÉTRICO (5 COLUMNAS IDÉNTICAS) ===== */
 .calendar-grid{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:1rem;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:0.9rem;
   align-items:stretch;
   flex:1;
+  width:100%;
 }
 
 .day-column{
   background:#F8FAFC;
   border-radius:10px;
-  padding:0.9rem;
+  padding:0.85rem;
   border:2px solid var(--border);
   transition:all 0.2s;
   display:flex;
   flex-direction:column;
   height:100%;
+  min-width:0;
 }
 .day-column:hover{border-color:#94A3B8}
 .day-column.today{
@@ -415,7 +414,7 @@ body{
 
 .day-header{
   font-weight:700;
-  font-size:0.95rem;
+  font-size:0.94rem;
   margin-bottom:0.85rem;
   padding-bottom:0.55rem;
   border-bottom:2px solid var(--border);
@@ -423,7 +422,13 @@ body{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:0.3rem;
+  gap:0.35rem;
+  min-width:0;
+}
+.day-header span:first-child{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .day-header.today{color:var(--primary-dark);border-bottom-color:var(--primary);}
 .day-header.holiday{color:#BE123C;border-bottom-color:#F43F5E;}
@@ -434,9 +439,10 @@ body{
   flex-direction:column;
   justify-content:flex-start;
   gap:0.75rem;
+  min-width:0;
 }
 
-/* ===== EVENTOS COMPACTOS CON ACCIONES DE ADMIN ===== */
+/* ===== EVENTOS UNIFORMES Y SIMÉTRICOS ===== */
 .event-card{
   background:#fff;
   border-radius:8px;
@@ -450,8 +456,12 @@ body{
   border-bottom:1px solid var(--border);
   display:flex;
   flex-direction:column;
-  gap:0.35rem;
+  justify-content:space-between;
+  min-height:94px;
+  gap:0.45rem;
   position:relative;
+  width:100%;
+  min-width:0;
 }
 
 .event-card:hover{
@@ -480,6 +490,7 @@ body{
   justify-content:space-between;
   align-items:flex-start;
   gap:0.4rem;
+  min-width:0;
 }
 
 .event-title{
@@ -488,6 +499,9 @@ body{
   color:var(--text);
   line-height:1.35;
   flex:1;
+  min-width:0;
+  word-wrap:break-word;
+  overflow-wrap:break-word;
 }
 
 .admin-card-actions{
@@ -520,20 +534,23 @@ body{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:0.4rem;
-  margin-top:0.1rem;
+  gap:0.5rem;
+  margin-top:auto;
+  padding-top:0.35rem;
+  border-top:1px dashed rgba(148,163,184,0.35);
+  min-width:0;
 }
 
 .event-organizer{
   font-size:0.8rem;
   color:var(--text-light);
-  display:flex;
-  align-items:center;
-  gap:0.25rem;
+  display:block;
   font-weight:600;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  flex:1;
+  min-width:0;
 }
 
 .event-time{
@@ -542,9 +559,10 @@ body{
   font-weight:700;
   font-family:'Courier New',monospace;
   background:rgba(37,99,235,0.08);
-  padding:0.15rem 0.4rem;
+  padding:0.15rem 0.45rem;
   border-radius:4px;
   flex-shrink:0;
+  white-space:nowrap;
 }
 
 .no-events{
@@ -585,13 +603,13 @@ body{
 }
 
 /* ===== CALENDARIO MENSUAL ===== */
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;margin-bottom:0.5rem;}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:0.5rem;margin-bottom:0.5rem;}
 .cal-wd{text-align:center;font-weight:700;padding:0.4rem;background:#F1F5F9;border-radius:6px;font-size:0.84rem;}
 .cal-wd.sun{background:#FEE2E2;color:#BE123C;}
-.cal-grid-month{display:grid;grid-template-columns:repeat(7,1fr);gap:0.5rem;flex:1;}
+.cal-grid-month{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:0.5rem;flex:1;}
 .cal-cell{
   background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:0.45rem;
-  min-height:85px;display:flex;flex-direction:column;gap:0.25rem;cursor:pointer;transition:all 0.15s;
+  min-height:85px;display:flex;flex-direction:column;gap:0.25rem;cursor:pointer;transition:all 0.15s;min-width:0;
 }
 .cal-cell:hover{border-color:var(--primary);transform:translateY(-2px);}
 .cal-cell.empty{background:#F8FAFC;border-style:dashed;cursor:default;transform:none;}
@@ -635,13 +653,12 @@ body{
 
 /* ===== RESPONSIVE ===== */
 @media(max-width:1150px){
-  .container{grid-template-columns:1fr}
-  .calendar-grid{grid-template-columns:repeat(2,1fr)}
+  .container{grid-template-columns:minmax(0, 1fr)}
+  .calendar-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
 }
 @media(max-width:700px){
-  .calendar-grid{grid-template-columns:1fr}
+  .calendar-grid{grid-template-columns:minmax(0, 1fr)}
   .header{flex-direction:column;gap:0.8rem;text-align:center}
-  .container{padding:0 1rem}
 }
 
 /* ===== MODAL ===== */
@@ -734,6 +751,7 @@ body{
   border-radius:4px;
   font-size:0.68rem;
   font-weight:700;
+  flex-shrink:0;
 }
 .holiday-badge{
   background:#FFE4E6;
@@ -742,6 +760,7 @@ body{
   border-radius:4px;
   font-size:0.68rem;
   font-weight:700;
+  flex-shrink:0;
 }
 .badge-file{
   display:inline-flex;align-items:center;gap:0.35rem;
@@ -803,38 +822,26 @@ body{
 <div class="container" id="mainContainer">
   
   <aside class="sidebar" id="sidebarPanel">
-    <div class="clock-card">
-      <div class="clock-time" id="clockTime">00:00<span class="clock-seconds">:00</span></div>
-      <div class="clock-date" id="clockDate">Jueves, 3 de diciembre de 2026</div>
-    </div>
+    <div>
+      <div class="clock-card" style="margin-bottom:0.85rem">
+        <div class="clock-time" id="clockTime">00:00<span class="clock-seconds">:00</span></div>
+        <div class="clock-date" id="clockDate">Jueves, 3 de diciembre de 2026</div>
+      </div>
 
-    <div class="sidebar-section">
-      <div class="sidebar-title">Navegación</div>
-      <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)">📅 Vista Semanal</button>
-      <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Calendario Mensual</button>
-      <button class="nav-item" data-view="tecnico" onclick="switchView('tecnico', this)">📊 Panel Técnico</button>
-      <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora General</button>
-      <div class="week-summary-strip" id="weekSummaryStrip">
-        <span style="color:#B45309">⏳ 0 pend.</span>
-        <span style="color:#059669">✅ 0 listos</span>
+      <!-- TODOS LOS BOTONES JUNTOS EN UN SOLO BLOQUE -->
+      <div class="sidebar-buttons-group">
+        <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)">📅 Vista Semanal</button>
+        <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Calendario Mensual</button>
+        <button class="nav-item" data-view="tecnico" onclick="switchView('tecnico', this)">📊 Panel Técnico</button>
+        <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora General</button>
+        <button class="nav-item btn-nuevo" onclick="abrirModalNuevo()">➕ Nuevo Evento</button>
+        <button class="nav-item btn-ia" onclick="abrirModalIA()">✨ Asistente AIA</button>
+        <button class="nav-item btn-sync" id="btnSync" onclick="sincronizarDesdeSheets()">🔄 Sincronizar</button>
+        <button class="nav-item btn-backup" onclick="descargarRespaldoJSON()">💾 Respaldo</button>
       </div>
     </div>
 
-    <div class="sidebar-section">
-      <div class="sidebar-title">Acciones Rápidas</div>
-      <button class="btn btn-primary" style="width:100%;margin-bottom:0.4rem" onclick="abrirModalNuevo()">
-        ➕ Nuevo Evento
-      </button>
-      <button class="btn btn-secondary" style="width:100%;margin-bottom:0.4rem" onclick="abrirModalIA()">
-        ✨ Asistente AIA
-      </button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem">
-        <button class="btn btn-low" id="btnSync" onclick="sincronizarDesdeSheets()" style="padding:0.45rem 0.5rem;font-size:0.8rem">🔄 Sincronizar</button>
-        <button class="btn btn-medium" onclick="descargarRespaldoJSON()" style="padding:0.45rem 0.5rem;font-size:0.8rem">💾 Respaldo</button>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
+    <div>
       <div class="sidebar-title">Buscar</div>
       <div class="search-wrapper">
         <input type="text" class="search-input" placeholder="🔍 Buscar compromiso..." id="searchInput" oninput="ejecutarBusqueda()" onfocus="ejecutarBusqueda()">
@@ -1368,6 +1375,7 @@ function renderCalendar(){
         const isDone = (t.status === "managed");
         const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Crono";
         const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
+        const orgText = t.sender || "General";
 
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
@@ -1382,7 +1390,7 @@ function renderCalendar(){
               </div>
             </div>
             <div class="event-info-row">
-              <span class="event-organizer">👤 ${t.sender || 'General'}</span>
+              <span class="event-organizer" title="${orgText}">👤 ${orgText}</span>
               <span class="event-time">${horaTag}</span>
             </div>
           </div>
@@ -1400,20 +1408,12 @@ function renderCalendar(){
       </div>
     `;
   }).join("");
-
-  const weekKeys = new Set(weekDates.map(d => formatDateKey(d)));
-  const weekAll = tasks.filter(t => weekKeys.has(t.date) && (t.category || "Laboral").toLowerCase() === "laboral");
-  const doneCount = weekAll.filter(t => t.status === "managed").length;
-  document.getElementById("weekSummaryStrip").innerHTML = `
-    <span style="color:#B45309">⏳ ${weekAll.length - doneCount} pend.</span>
-    <span style="color:#059669">✅ ${doneCount} listos</span>
-  `;
 }
 
 /* ===== SINCRONIZACIÓN CON GOOGLE SHEETS Y CRONOGRAMA ===== */
 async function sincronizarDesdeSheets(){
   const btn = document.getElementById("btnSync");
-  if(btn) btn.textContent = "⏳ Sync...";
+  if(btn) btn.textContent = "⏳ Sincronizando...";
   try{
     const vistos = new Set();
     const remoteTasks = [];
@@ -1472,7 +1472,6 @@ async function sincronizarDesdeSheets(){
       });
     }catch(e){ console.warn("Sync principal:", e); }
 
-    // Sincronizar Cronograma Escuela Carlos Condell
     const eventosCrono = [];
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
