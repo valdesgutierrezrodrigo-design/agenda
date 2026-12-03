@@ -380,7 +380,7 @@ body{
 .mode-banner.read{background:#D1FAE5;color:#065F46;border:1px solid #34D399;}
 .mode-banner.admin{background:#FEE2E2;color:#991B1B;border:1px solid #F87171;}
 
-/* ===== CALENDAR GRID 100% SIMÉTRICO (5 COLUMNAS IDÉNTICAS) ===== */
+/* ===== CALENDAR GRID 100% SIMÉTRICO ===== */
 .calendar-grid{
   display:grid;
   grid-template-columns:repeat(5, minmax(0, 1fr));
@@ -591,15 +591,15 @@ body{
 .biblio-alpha-line{flex:1;height:1.5px;background:var(--border);}
 .biblio-list{display:flex;flex-direction:column;gap:0.5rem;overflow-y:auto;padding-right:0.25rem;}
 .biblio-btn-card{
-  width:100%;border-radius:10px;padding:0.75rem 1rem;
+  width:100%;border-radius:10px;padding:0.8rem 1rem;
   display:flex;align-items:center;justify-content:space-between;gap:0.75rem;
   cursor:pointer;border:2px solid rgba(0,0,0,0.12);
   font-weight:700;font-size:0.95rem;text-align:left;
   transition:transform 0.15s, box-shadow 0.15s;
 }
-.biblio-btn-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,0.15);}
+.biblio-btn-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,0.18);}
 .biblio-badge-count{
-  background:rgba(0,0,0,0.22);padding:0.15rem 0.6rem;border-radius:99px;font-size:0.78rem;
+  background:rgba(0,0,0,0.22);padding:0.2rem 0.65rem;border-radius:99px;font-size:0.8rem;
 }
 
 /* ===== CALENDARIO MENSUAL ===== */
@@ -688,7 +688,7 @@ body{
   flex-direction:column;
   gap:0.85rem;
 }
-.modal.modal-wide{max-width:960px;height:88vh;}
+.modal.modal-wide{max-width:980px;height:88vh;}
 .modal-header{
   display:flex;
   justify-content:space-between;
@@ -1788,8 +1788,9 @@ function renderizarCalendarioMensual(){
   const offset = (new Date(y, m, 1).getDay() + 6) % 7;
   const totalDias = new Date(y, m + 1, 0).getDate();
 
+  let html = "";
   for(let i=0; i<offset; i++){
-    grid.innerHTML += `<div class="cal-cell empty"></div>`;
+    html += `<div class="cal-cell empty"></div>`;
   }
   for(let dia=1; dia<=totalDias; dia++){
     const fObj = new Date(y, m, dia);
@@ -1799,23 +1800,25 @@ function renderizarCalendarioMensual(){
     const isToday = key === todayKey;
     const evs = tasks.filter(t => t.date === key);
 
-    const cell = document.createElement("div");
-    cell.className = `cal-cell ${isRed ? 'holiday' : ''} ${isToday ? 'today' : ''}`;
-    cell.onclick = () => {
-      currentMonday = getMonday(fObj);
-      switchView("semanal", document.querySelector('[data-view="semanal"]'));
-      renderCalendar();
-    };
-    cell.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="cal-num">${dia}</span>
-        ${hol ? `<span class="holiday-badge">${hol}</span>` : ""}
+    html += `
+      <div class="cal-cell ${isRed ? 'holiday' : ''} ${isToday ? 'today' : ''}" onclick="irASemanaDesdeFecha('${key}')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="cal-num">${dia}</span>
+          ${hol ? `<span class="holiday-badge">${hol}</span>` : ""}
+        </div>
+        ${evs.slice(0,2).map(e => `<div class="cal-mini-tag ${e.priority || 'Media'}">${e.subject}</div>`).join("")}
+        ${evs.length > 2 ? `<div style="font-size:0.7rem;font-weight:700;color:var(--primary)">+${evs.length - 2} más</div>` : ""}
       </div>
-      ${evs.slice(0,2).map(e => `<div class="cal-mini-tag ${e.priority || 'Media'}">${e.subject}</div>`).join("")}
-      ${evs.length > 2 ? `<div style="font-size:0.7rem;font-weight:700;color:var(--primary)">+${evs.length - 2} más</div>` : ""}
     `;
-    grid.appendChild(cell);
   }
+  grid.innerHTML = html;
+}
+
+function irASemanaDesdeFecha(key){
+  const [y, m, d] = key.split("-").map(Number);
+  currentMonday = getMonday(new Date(y, m - 1, d));
+  switchView("semanal", document.querySelector('[data-view="semanal"]'));
+  renderCalendar();
 }
 
 /* ===== PANEL TÉCNICO (BIBLIOTECA GOOGLE DRIVE A-Z) ===== */
@@ -1862,22 +1865,24 @@ function renderizarBibliotecaPanelTecnico(){
     return;
   }
 
-  grid.innerHTML = "";
+  let html = "";
   let letraActual = "";
   grupos.forEach(grp => {
     const letra = normalizarTexto(grp.nombre).charAt(0).toUpperCase() || "#";
     if(letra !== letraActual){
       letraActual = letra;
-      grid.innerHTML += `<div class="biblio-alpha-header"><span class="biblio-alpha-badge">${letraActual}</span><div class="biblio-alpha-line"></div></div>`;
+      html += `<div class="biblio-alpha-header"><span class="biblio-alpha-badge">${letraActual}</span><div class="biblio-alpha-line"></div></div>`;
     }
-    const card = document.createElement("button");
-    card.className = "biblio-btn-card";
-    card.style.background = grp.color;
-    card.style.color = "#fff";
-    card.onclick = () => abrirVisorBibliotecaPorGrupo(grp.clave);
-    card.innerHTML = `<span>📄 ${grp.nombre}</span>${grp.archivos.length > 1 ? `<span class="biblio-badge-count">${grp.archivos.length} archivos</span>` : ""}`;
-    grid.appendChild(card);
+    const claveSegura = grp.clave.replace(/'/g, "\\'");
+    const textoOscuro = (grp.color || "").toLowerCase() === "#facc15" ? "#1E293B" : "#FFFFFF";
+    html += `
+      <button type="button" class="biblio-btn-card" style="background:${grp.color};color:${textoOscuro}" onclick="abrirVisorBibliotecaPorGrupo('${claveSegura}')">
+        <span>📄 ${grp.nombre}</span>
+        ${grp.archivos.length > 1 ? `<span class="biblio-badge-count">${grp.archivos.length} archivos</span>` : `<span class="biblio-badge-count">Abrir</span>`}
+      </button>
+    `;
   });
+  grid.innerHTML = html;
 }
 
 function abrirVisorBibliotecaPorGrupo(clave){
@@ -1887,7 +1892,7 @@ function abrirVisorBibliotecaPorGrupo(clave){
   indiceArchivoVisorActual = 0;
   const header = document.getElementById("visorBiblioHeader");
   header.style.background = grp.color;
-  header.style.color = "#fff";
+  header.style.color = (grp.color || "").toLowerCase() === "#facc15" ? "#1E293B" : "#FFFFFF";
   document.getElementById("visorBiblioTitulo").textContent = `📄 ${grp.nombre}`;
   renderizarVisorContenido();
   document.getElementById("modalVisorBibliotecaOverlay").classList.add("active");
@@ -1895,19 +1900,20 @@ function abrirVisorBibliotecaPorGrupo(clave){
 
 function renderizarVisorContenido(){
   const doc = grupoVisorActual.archivos[indiceArchivoVisorActual];
-  document.getElementById("visorBiblioSubtitulo").textContent = `Archivo ${indiceArchivoVisorActual + 1} de ${grupoVisorActual.archivos.length}: ${doc.archivoNombre}`;
+  document.getElementById("visorBiblioSubtitulo").textContent = `Archivo ${indiceArchivoVisorActual + 1} de ${grupoVisorActual.archivos.length}: ${doc.archivoNombre || doc.nombre}`;
   const tabs = document.getElementById("visorBiblioTabs");
   if(grupoVisorActual.archivos.length > 1){
     tabs.style.display = "flex";
     tabs.innerHTML = grupoVisorActual.archivos.map((a, i) => `
-      <button class="btn ${i === indiceArchivoVisorActual ? 'btn-primary' : 'btn-secondary'}" style="padding:0.3rem 0.6rem;font-size:0.78rem" onclick="indiceArchivoVisorActual=${i};renderizarVisorContenido()">${i+1}. ${a.archivoNombre}</button>
+      <button type="button" class="btn ${i === indiceArchivoVisorActual ? 'btn-primary' : 'btn-secondary'}" style="padding:0.3rem 0.6rem;font-size:0.78rem" onclick="indiceArchivoVisorActual=${i};renderizarVisorContenido()">${i+1}. ${a.archivoNombre}</button>
     `).join("");
   } else {
     tabs.style.display = "none";
   }
   const cont = document.getElementById("visorBiblioContenido");
-  cont.innerHTML = doc.urlVer
-    ? `<iframe src="${doc.urlVer}" style="width:100%;height:100%;border:none" allow="autoplay"></iframe>`
+  const urlPreview = doc.urlVer || (doc.fileId ? `https://drive.google.com/file/d/${doc.fileId}/preview` : "");
+  cont.innerHTML = urlPreview
+    ? `<iframe src="${urlPreview}" style="width:100%;height:100%;border:none" allow="autoplay"></iframe>`
     : `<div class="no-events">Usa el botón Descargar para abrir ${doc.archivoNombre}</div>`;
 }
 
@@ -1917,7 +1923,8 @@ function cerrarVisorBiblioteca(){
 }
 function descargarDocumentoBibliotecaActual(){
   const doc = grupoVisorActual?.archivos[indiceArchivoVisorActual];
-  if(doc?.urlDescargar) window.open(doc.urlDescargar, "_blank");
+  const urlDl = doc?.urlDescargar || (doc?.fileId ? `https://drive.google.com/uc?export=download&id=${doc.fileId}` : "");
+  if(urlDl) window.open(urlDl, "_blank");
 }
 
 function abrirEditorBiblioteca(grp = null){
@@ -1928,6 +1935,7 @@ function abrirEditorBiblioteca(grp = null){
     document.getElementById("editorBiblioTitulo").textContent = grp ? "✏️ Editar Botón" : "➕ Subir Documento a Panel Técnico";
     document.getElementById("biblioNombreInput").value = grp ? grp.nombre : "";
     document.getElementById("biblioColorCustom").value = grp ? grp.color : "#1D4ED8";
+    document.getElementById("biblioArchivoInput").value = "";
     document.getElementById("biblioColaArchivosNuevos").innerHTML = "";
     const boxEx = document.getElementById("biblioListaExistentesBox");
     if(archivosExistentesEnEdicion.length > 0){
@@ -1956,9 +1964,26 @@ async function guardarBotonBiblioteca(){
 
   const btn = document.getElementById("btnGuardarBiblio");
   btn.disabled = true;
-  btn.textContent = "⏳ Subiendo a Drive...";
+  btn.textContent = "⏳ Guardando en Drive...";
 
   try{
+    if(editandoGrupoNombre && archivosExistentesEnEdicion.length > 0){
+      for(const arch of archivosExistentesEnEdicion){
+        await fetch(PANEL_TECNICO_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "guardar_boton",
+            id: arch.id,
+            nombre, color,
+            archivoNombre: arch.archivoNombre,
+            archivoTipo: arch.archivoTipo,
+            base64: ""
+          })
+        });
+      }
+    }
+
     for(let i=0; i<archivosNuevosBiblio.length; i++){
       const file = archivosNuevosBiblio[i];
       const base64 = await new Promise((res, rej) => {
@@ -1981,6 +2006,7 @@ async function guardarBotonBiblioteca(){
       });
     }
     cerrarEditorBiblioteca();
+    cerrarVisorBiblioteca();
     await sincronizarPanelTecnicoDrive(false);
   }catch(e){
     alert("Error al guardar en Drive: " + e.message);
