@@ -38,71 +38,6 @@ body{
   flex-direction:column;
 }
 
-/* ===== PANTALLA DE BLOQUEO (EXCEPTO INTRANET) ===== */
-body.locked-mode .container,
-body.locked-mode .focus-btn,
-body.locked-mode #btnLockAgenda,
-body.locked-mode #dateDisplay{
-  filter:blur(14px);
-  pointer-events:none;
-  user-select:none;
-}
-
-.lock-screen-overlay{
-  position:fixed;
-  inset:0;
-  top:82px;
-  background:rgba(7,17,32,0.78);
-  backdrop-filter:blur(10px);
-  z-index:800;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:1.5rem;
-}
-body:not(.locked-mode) .lock-screen-overlay{display:none;}
-
-.lock-card{
-  background:linear-gradient(145deg,#0F172A 0%,#1E293B 100%);
-  border:2px solid #D4AF37;
-  border-radius:16px;
-  padding:2.2rem 2rem;
-  max-width:410px;
-  width:100%;
-  text-align:center;
-  box-shadow:0 20px 50px rgba(0,0,0,0.65), 0 0 25px rgba(212,175,55,0.25);
-  color:#fff;
-  display:flex;
-  flex-direction:column;
-  gap:1rem;
-}
-.lock-icon{
-  width:64px;height:64px;
-  margin:0 auto;
-  border-radius:50%;
-  background:rgba(212,175,55,0.15);
-  border:2px solid #FDE047;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.8rem;
-}
-.lock-card h2{font-size:1.3rem;color:#FDE047;font-weight:700;}
-.lock-card p{font-size:0.86rem;color:#CBD5E1;line-height:1.4;}
-.lock-input{
-  width:100%;
-  padding:0.75rem 1rem;
-  border-radius:10px;
-  border:2px solid #38BDF8;
-  background:#091526;
-  color:#fff;
-  text-align:center;
-  font-size:1.4rem;
-  letter-spacing:6px;
-  font-weight:700;
-  outline:none;
-}
-.lock-input:focus{border-color:#FDE047;box-shadow:0 0 14px rgba(253,224,71,0.4);}
-.lock-error{color:#FCA5A5;font-size:0.84rem;font-weight:700;display:none;}
-
 /* ===== HEADER ===== */
 .header{
   background:linear-gradient(135deg,#071120 0%,#132746 100%);
@@ -165,6 +100,7 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
 }
 .btn-header.date-btn{border-color:#38BDF8;}
 .btn-header.lock-btn{border-color:#F87171;}
+.btn-header.lock-btn.unlocked{border-color:#34D399;background:rgba(16,185,129,0.2);}
 .btn-header:hover{
   background:rgba(255,255,255,0.2);
   transform:translateY(-2px);
@@ -185,7 +121,7 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
 .btn-low{background:#fff;color:#059669;border:2px solid var(--low);}
 .btn-low:hover{background:var(--low);color:#fff;}
 
-/* ===== MENÚ GESTIÓN / INTRANET DESPLEGABLE (SIEMPRE ACCESIBLE) ===== */
+/* ===== MENÚ GESTIÓN / INTRANET DESPLEGABLE (SIEMPRE LIBRE) ===== */
 .gestion-dropdown{position:relative;z-index:950;}
 .gestion-menu-panel{
   position:absolute;
@@ -276,7 +212,8 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
 .nav-item{
   display:flex;
   align-items:center;
-  gap:0.65rem;
+  justify-content:space-between;
+  gap:0.5rem;
   padding:0.58rem 0.85rem;
   border-radius:8px;
   cursor:pointer;
@@ -301,6 +238,12 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
 
 .nav-item:hover{background:#F1F5F9;transform:translateX(3px);}
 .nav-item.active{background:var(--primary);color:#fff;border-color:var(--primary-dark);}
+
+.lock-tag{
+  font-size:0.72rem;
+  opacity:0.75;
+}
+body.buttons-unlocked .lock-tag{display:none;}
 
 .sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.4rem;font-weight:700;}
 
@@ -723,7 +666,6 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
 @media(max-width:700px){
   .calendar-grid{grid-template-columns:minmax(0, 1fr)}
   .header{flex-direction:column;gap:0.8rem;text-align:center}
-  .lock-screen-overlay{top:130px;}
 }
 
 /* ===== MODAL ===== */
@@ -838,19 +780,7 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
 }
 </style>
 </head>
-<body class="locked-mode">
-
-<!-- PANTALLA DE BLOQUEO DE AGENDA (DEJA LIBRE GESTIÓN / INTRANET) -->
-<div class="lock-screen-overlay" id="lockScreenOverlay">
-  <div class="lock-card">
-    <div class="lock-icon">🔐</div>
-    <h2>Agenda Protegida</h2>
-    <p>Ingresa tu clave de acceso para visualizar y gestionar la Agenda y el Cronograma Escolar.<br><small style="color:#94A3B8">El menú <b>Gestión (Intranet)</b> permanece disponible arriba.</small></p>
-    <input type="password" class="lock-input" id="lockPasswordInput" placeholder="•••••" autocomplete="off" onkeydown="if(event.key==='Enter') verificarClaveGlobal()">
-    <div class="lock-error" id="lockErrorMsg">Clave incorrecta. Intenta nuevamente.</div>
-    <button type="button" class="btn btn-primary" style="width:100%;padding:0.7rem;font-size:0.95rem" onclick="verificarClaveGlobal()">🔓 Desbloquear Agenda</button>
-  </div>
-</div>
+<body>
 
 <header class="header">
   <div class="header-left">
@@ -886,13 +816,13 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
     </div>
   </div>
   <div class="header-right">
-    <!-- INTRANET / GESTIÓN SIEMPRE DISPONIBLE -->
+    <!-- INTRANET / GESTIÓN SIEMPRE LIBRE SIN CONTRASEÑA -->
     <div class="gestion-dropdown" id="gestionDropdown">
       <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión (Intranet) ▾</button>
       <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
     </div>
     <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Hoy</button>
-    <button class="btn btn-header lock-btn" id="btnLockAgenda" onclick="bloquearAgenda()" title="Bloquear Agenda">🔒 Bloquear</button>
+    <button class="btn btn-header lock-btn" id="btnLockStatus" onclick="alternarBloqueoBotones()" title="Bloquear / Desbloquear botones">🔒 Botones Bloqueados</button>
   </div>
 </header>
 
@@ -906,14 +836,14 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
       </div>
 
       <div class="sidebar-buttons-group">
-        <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)">📅 Vista Semanal</button>
-        <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Calendario Mensual</button>
-        <button class="nav-item" data-view="tecnico" onclick="switchView('tecnico', this)">📊 Panel Técnico</button>
-        <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora General</button>
-        <button class="nav-item btn-nuevo" onclick="abrirModalNuevo()">➕ Nuevo Evento</button>
-        <button class="nav-item btn-ia" onclick="abrirModalIA()">✨ Asistente AIA</button>
-        <button class="nav-item btn-sync" id="btnSync" onclick="sincronizarTodo()">🔄 Sincronizar</button>
-        <button class="nav-item btn-backup" onclick="descargarRespaldoJSON()">💾 Respaldo</button>
+        <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)"><span>📅 Vista Semanal</span></button>
+        <button class="nav-item" data-view="mensual" onclick="ejecutarProtegido(() => switchView('mensual', this))"><span>📆 Calendario Mensual</span><span class="lock-tag">🔒</span></button>
+        <button class="nav-item" data-view="tecnico" onclick="ejecutarProtegido(() => switchView('tecnico', this))"><span>📊 Panel Técnico</span><span class="lock-tag">🔒</span></button>
+        <button class="nav-item" data-view="bitacora" onclick="ejecutarProtegido(() => switchView('bitacora', this))"><span>📋 Bitácora General</span><span class="lock-tag">🔒</span></button>
+        <button class="nav-item btn-nuevo" onclick="ejecutarProtegido(() => abrirModalNuevo())"><span>➕ Nuevo Evento</span><span class="lock-tag">🔒</span></button>
+        <button class="nav-item btn-ia" onclick="ejecutarProtegido(() => abrirModalIA())"><span>✨ Asistente AIA</span><span class="lock-tag">🔒</span></button>
+        <button class="nav-item btn-sync" id="btnSync" onclick="ejecutarProtegido(() => sincronizarTodo())"><span>🔄 Sincronizar</span><span class="lock-tag">🔒</span></button>
+        <button class="nav-item btn-backup" onclick="ejecutarProtegido(() => descargarRespaldoJSON())"><span>💾 Respaldo</span><span class="lock-tag">🔒</span></button>
       </div>
     </div>
 
@@ -1008,7 +938,24 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
   </div>
 </div>
 
-<button class="focus-btn" onclick="toggleFocus()" title="Alternar Modo Enfoque">🎯</button>
+<button class="focus-btn" onclick="ejecutarProtegido(() => toggleFocus())" title="Alternar Modo Enfoque">🎯</button>
+
+<!-- MODAL CONTRASEÑA PARA BOTONES -->
+<div class="modal-overlay" id="modalAuthButtonsOverlay" style="z-index:2500">
+  <div class="modal" style="max-width:390px">
+    <div class="modal-header">
+      <h3 class="modal-title">🔐 Acceso Protegido</h3>
+      <button class="modal-close" onclick="cerrarModalAuth()">✕</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-light)">Ingresa la clave para habilitar los botones de gestión:</p>
+    <input type="password" class="form-input" id="authButtonsInput" placeholder="••••" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:6px;font-weight:700" onkeydown="if(event.key==='Enter') confirmarClaveBotones()">
+    <div id="authButtonsError" style="display:none;color:var(--urgent);font-size:0.84rem;font-weight:700;text-align:center">Clave incorrecta. Intenta nuevamente.</div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" onclick="cerrarModalAuth()">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="confirmarClaveBotones()">🔓 Desbloquear</button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL DETALLE DE EVENTO -->
 <div class="modal-overlay" id="modalDetailOverlay">
@@ -1032,10 +979,10 @@ body:not(.locked-mode) .lock-screen-overlay{display:none;}
       <div id="dtRespaldosList" style="display:flex;gap:0.5rem;flex-wrap:wrap"></div>
     </div>
     <div class="modal-actions" style="border-top:1px solid var(--border);padding-top:0.75rem;justify-content:space-between">
-      <button class="btn btn-urgent" onclick="eliminarEventoActual()">🗑️ Eliminar de Ambos</button>
+      <button class="btn btn-urgent" onclick="ejecutarProtegido(() => eliminarEventoActual())">🗑️ Eliminar de Ambos</button>
       <div style="display:flex;gap:0.5rem">
-        <button class="btn btn-secondary" onclick="prepararEdicionActual()">✏️ Editar</button>
-        <button class="btn btn-low" id="btnToggleRealizado" onclick="toggleRealizadoActual(true)">✓ Realizado</button>
+        <button class="btn btn-secondary" onclick="ejecutarProtegido(() => prepararEdicionActual())">✏️ Editar</button>
+        <button class="btn btn-low" id="btnToggleRealizado" onclick="ejecutarProtegido(() => toggleRealizadoActual(true))">✓ Realizado</button>
       </div>
     </div>
   </div>
@@ -1183,29 +1130,64 @@ const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-
 const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 
-/* ===== VALIDACIÓN DE CONTRASEÑA OCULTA (SHA-256) ===== */
-const ACCESS_HASH = "e6a41b7a79f49e8a9c5a2c61bb4c6684f840d5370f74b3178a944eb1742c557b";
-let agendaDesbloqueada = false;
+/* ===== VALIDACIÓN DE CONTRASEÑA OCULTA PARA BOTONES (SHA-256) ===== */
+const BUTTONS_HASH = "316670f76c14d3d5a535cf7bc82a82ab9ff3a281d7913d2e849048cc2bbcf781";
+let botonesDesbloqueados = (sessionStorage.getItem("agenda_condell_btns_auth") === "1");
+let accionPendienteAuth = null;
 
 async function sha256Hex(texto){
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function verificarClaveGlobal(){
-  const inp = document.getElementById("lockPasswordInput");
-  const err = document.getElementById("lockErrorMsg");
+function actualizarEstadoVisualBloqueo(){
+  const btn = document.getElementById("btnLockStatus");
+  if(botonesDesbloqueados){
+    document.body.classList.add("buttons-unlocked");
+    if(btn){
+      btn.classList.add("unlocked");
+      btn.textContent = "🔓 Botones Activos";
+    }
+  } else {
+    document.body.classList.remove("buttons-unlocked");
+    if(btn){
+      btn.classList.remove("unlocked");
+      btn.textContent = "🔒 Botones Bloqueados";
+    }
+  }
+}
+
+function ejecutarProtegido(fn){
+  if(botonesDesbloqueados){
+    fn();
+    return;
+  }
+  accionPendienteAuth = fn;
+  const inp = document.getElementById("authButtonsInput");
+  inp.value = "";
+  document.getElementById("authButtonsError").style.display = "none";
+  document.getElementById("modalAuthButtonsOverlay").classList.add("active");
+  setTimeout(() => inp.focus(), 60);
+}
+
+function cerrarModalAuth(){
+  document.getElementById("modalAuthButtonsOverlay").classList.remove("active");
+  accionPendienteAuth = null;
+}
+
+async function confirmarClaveBotones(){
+  const inp = document.getElementById("authButtonsInput");
+  const err = document.getElementById("authButtonsError");
   const val = inp.value.trim();
   if(!val) return;
   const h = await sha256Hex(val);
-  if(h === ACCESS_HASH){
-    agendaDesbloqueada = true;
-    sessionStorage.setItem("agenda_condell_auth", "1");
-    document.body.classList.remove("locked-mode");
-    inp.value = "";
-    err.style.display = "none";
-    renderCalendar();
-    sincronizarTodo();
+  if(h === BUTTONS_HASH){
+    botonesDesbloqueados = true;
+    sessionStorage.setItem("agenda_condell_btns_auth", "1");
+    actualizarEstadoVisualBloqueo();
+    const cb = accionPendienteAuth;
+    cerrarModalAuth();
+    if(cb) cb();
   } else {
     err.style.display = "block";
     inp.value = "";
@@ -1213,11 +1195,15 @@ async function verificarClaveGlobal(){
   }
 }
 
-function bloquearAgenda(){
-  agendaDesbloqueada = false;
-  sessionStorage.removeItem("agenda_condell_auth");
-  document.body.classList.add("locked-mode");
-  setTimeout(() => document.getElementById("lockPasswordInput").focus(), 80);
+function alternarBloqueoBotones(){
+  if(botonesDesbloqueados){
+    botonesDesbloqueados = false;
+    sessionStorage.removeItem("agenda_condell_btns_auth");
+    actualizarEstadoVisualBloqueo();
+    switchView("semanal", document.querySelector('[data-view="semanal"]'));
+  } else {
+    ejecutarProtegido(() => {});
+  }
 }
 
 const holidaysChile = {
@@ -1322,7 +1308,7 @@ function updateLiveClock(){
 setInterval(updateLiveClock, 1000);
 updateLiveClock();
 
-/* ===== MENÚ GESTIÓN / INTRANET (ACCESIBLE SIEMPRE) ===== */
+/* ===== MENÚ GESTIÓN / INTRANET (SIEMPRE LIBRE SIN CONTRASEÑA) ===== */
 const GESTION_BASE = [
   { icon: "📅", nombre: "CRONOGRAMA ESCUELA", url: "https://docs.google.com/spreadsheets/d/1_aqo98x_q2YSwZynTorhcqM7U7P6LZbZFBI0FdO58B8/edit?gid=0#gid=0", base: true },
   { icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
@@ -1343,10 +1329,10 @@ function toggleMenuGestion(e){
       <span class="gestion-item-label">${it.icon || "🔗"} ${it.nombre}</span>
       ${!it.base ? `<button class="gestion-item-del" onclick="event.preventDefault();event.stopPropagation();eliminarItemGestion('${it.id}')">✕</button>` : ""}
     </a>
-  `).join("") + (agendaDesbloqueada ? `
+  `).join("") + `
     <hr class="gestion-divider">
-    <button class="btn btn-primary" style="width:100%;font-size:0.82rem;padding:0.4rem" onclick="document.getElementById('gestionMenuPanel').classList.remove('open');document.getElementById('modalGestionAddOverlay').classList.add('active')">➕ Agregar Enlace</button>
-  ` : "");
+    <button class="btn btn-primary" style="width:100%;font-size:0.82rem;padding:0.4rem" onclick="document.getElementById('gestionMenuPanel').classList.remove('open');ejecutarProtegido(() => document.getElementById('modalGestionAddOverlay').classList.add('active'))">➕ Agregar Enlace</button>
+  `;
   panel.classList.toggle("open");
 }
 
@@ -1363,9 +1349,11 @@ function guardarItemGestion(){
 }
 
 function eliminarItemGestion(id){
-  gestionCustom = gestionCustom.filter(x => x.id !== id);
-  localStorage.setItem("agenda_gestion_custom_items_v1", JSON.stringify(gestionCustom));
-  toggleMenuGestion();
+  ejecutarProtegido(() => {
+    gestionCustom = gestionCustom.filter(x => x.id !== id);
+    localStorage.setItem("agenda_gestion_custom_items_v1", JSON.stringify(gestionCustom));
+    toggleMenuGestion();
+  });
 }
 
 document.addEventListener("click", e => {
@@ -1421,9 +1409,9 @@ function renderCalendar(){
             <div class="event-top-row">
               <div class="event-title">${isDone ? '✓ ' : ''}${t.subject}${clipTag}</div>
               <div class="admin-card-actions" onclick="event.stopPropagation()">
-                <button class="icon-action-btn check-btn ${isDone ? 'done' : ''}" onclick="toggleRealizadoDirecto('${t.id}')" title="Realizado / Pendiente">✓</button>
-                <button class="icon-action-btn edit-btn" onclick="abrirEdicionPorId('${t.id}')" title="Editar en Agenda y Cronograma">✏️</button>
-                <button class="icon-action-btn del-btn" onclick="eliminarPorId('${t.id}')" title="Eliminar de Agenda y Cronograma">🗑️</button>
+                <button class="icon-action-btn check-btn ${isDone ? 'done' : ''}" onclick="ejecutarProtegido(() => toggleRealizadoDirecto('${t.id}'))" title="Realizado / Pendiente">✓</button>
+                <button class="icon-action-btn edit-btn" onclick="ejecutarProtegido(() => abrirEdicionPorId('${t.id}'))" title="Editar en Agenda y Cronograma">✏️</button>
+                <button class="icon-action-btn del-btn" onclick="ejecutarProtegido(() => eliminarPorId('${t.id}'))" title="Eliminar de Agenda y Cronograma">🗑️</button>
               </div>
             </div>
             <div class="event-info-row">
@@ -1451,13 +1439,12 @@ function renderCalendar(){
 async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
   const statusBadge = document.getElementById("cronoSyncStatus");
-  if(btn) btn.textContent = "⏳ Sincronizando...";
+  if(btn) btn.innerHTML = "<span>⏳ Sincronizando...</span>";
   if(statusBadge) statusBadge.textContent = "⏳ Sincronizando Cronograma y Agenda...";
 
   try{
     const mapaEventos = new Map();
 
-    // 1. Leer Cronograma Escuela (Fuente Principal)
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
@@ -1500,7 +1487,6 @@ async function sincronizarTodo(){
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
-    // 2. Leer Agenda Principal y fusionar metadatos (filaAgenda, respaldos, etc.)
     try{
       const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
       const dataA = await resA.json();
@@ -1569,7 +1555,7 @@ async function sincronizarTodo(){
     renderCalendar();
     if(statusBadge) statusBadge.textContent = `✅ Agenda + Cronograma Sincronizados (${tasks.length})`;
   } finally {
-    if(btn) btn.textContent = "🔄 Sincronizar";
+    if(btn) btn.innerHTML = '<span>🔄 Sincronizar</span><span class="lock-tag">🔒</span>';
   }
 }
 
@@ -1705,7 +1691,6 @@ async function guardarEventoManual(){
   }
 
   try{
-    // 1. Guardar / Editar en Agenda Principal
     const payloadAgenda = {
       accion: (isEditing && filaAgenda) ? "editar_evento" : "crear_evento",
       fila: filaAgenda,
@@ -1725,7 +1710,6 @@ async function guardarEventoManual(){
       body: JSON.stringify(payloadAgenda)
     });
 
-    // 2. Guardar / Editar en Cronograma Escuela
     const promesasCrono = [];
     if(isEditing && filaCrono){
       promesasCrono.push(fetch(CRONOGRAMA_API_URL, {
@@ -2374,20 +2358,16 @@ document.querySelectorAll(".modal-overlay").forEach(ov => {
   ov.addEventListener("click", e => {
     if(e.target === ov){
       if(ov.id === "modalVisorBibliotecaOverlay") cerrarVisorBiblioteca();
+      else if(ov.id === "modalAuthButtonsOverlay") cerrarModalAuth();
       else ov.classList.remove("active");
     }
   });
 });
 
-/* ===== INICIO AUTOMÁTICO ===== */
-if(sessionStorage.getItem("agenda_condell_auth") === "1"){
-  agendaDesbloqueada = true;
-  document.body.classList.remove("locked-mode");
-  renderCalendar();
-  sincronizarTodo();
-} else {
-  setTimeout(() => document.getElementById("lockPasswordInput").focus(), 100);
-}
+/* ===== INICIO ===== */
+actualizarEstadoVisualBloqueo();
+renderCalendar();
+sincronizarTodo();
 </script>
 </body>
 </html>
