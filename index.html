@@ -1196,7 +1196,6 @@ const holidaysChile = {
 };
 
 let tasks = JSON.parse(localStorage.getItem("agenda_carlos_condell_unified_cache") || "[]");
-let eventosEliminados = JSON.parse(localStorage.getItem("agenda_carlos_condell_eliminados") || "[]");
 let documentosBiblioteca = JSON.parse(localStorage.getItem("agenda_panel_tecnico_drive_cache") || "[]");
 
 let selectedPriority = "Media";
@@ -1411,16 +1410,17 @@ function renderCalendar(){
   }).join("");
 }
 
-/* ===== SINCRONIZACIÓN UNIFICADA: CRONOGRAMA ESCUELA + AGENDA PRINCIPAL ===== */
+/* ===== SINCRONIZACIÓN UNIFICADA EN TIEMPO REAL: CRONOGRAMA ESCUELA + AGENDA ===== */
 async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
   const statusBadge = document.getElementById("cronoSyncStatus");
   if(btn) btn.innerHTML = "<span>⏳ Sincronizando...</span>";
-  if(statusBadge) statusBadge.textContent = "⏳ Sincronizando Cronograma y Agenda...";
+  if(statusBadge) statusBadge.textContent = "⏳ Leyendo Cronograma y Agenda...";
 
   try{
     const mapaEventos = new Map();
 
+    // 1. Leer Cronograma Escuela (Fuente Principal)
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
@@ -1432,8 +1432,6 @@ async function sincronizarTodo(){
         if(!fVal || !tit) return;
 
         const clave = `${fVal}_${normalizarTexto(tit)}`;
-        if(eventosEliminados.some(e => e.clave === clave)) return;
-
         const horaRaw = String(item.hora || item.observaciones || "").match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         const horaFinal = horaRaw ? `${horaRaw[1].padStart(2,'0')}:${horaRaw[2]}` : "";
         const mins = horaRaw ? (parseInt(horaRaw[1])*60 + parseInt(horaRaw[2])) : 500;
@@ -1463,6 +1461,7 @@ async function sincronizarTodo(){
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
+    // 2. Leer Agenda Principal y fusionar
     try{
       const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
       const dataA = await resA.json();
@@ -1493,7 +1492,6 @@ async function sincronizarTodo(){
         const rango = obtenerFechasRango(fValida, fFinValida);
         rango.forEach((dia, rIdx) => {
           const clave = `${dia}_${normalizarTexto(asunto)}`;
-          if(eventosEliminados.some(e => e.clave === clave)) return;
 
           if(mapaEventos.has(clave)){
             const existente = mapaEventos.get(clave);
@@ -1529,7 +1527,7 @@ async function sincronizarTodo(){
     tasks = Array.from(mapaEventos.values());
     localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
     renderCalendar();
-    if(statusBadge) statusBadge.textContent = `✅ Agenda + Cronograma Sincronizados (${tasks.length})`;
+    if(statusBadge) statusBadge.textContent = `✅ Cronograma + Agenda Sincronizados (${tasks.length})`;
   } finally {
     if(btn) btn.innerHTML = '<span>🔄 Sincronizar</span><span class="lock-tag">🔒</span>';
   }
@@ -1742,13 +1740,6 @@ async function eliminarEventoActual(){
   const t = tasks.find(x => x.id === currentEventId);
   if(!t) return;
   if(!confirm(`¿Eliminar definitivamente "${t.subject}" de la Agenda y del Cronograma Escuela?`)) return;
-
-  eventosEliminados.push({
-    clave: `${t.date}_${normalizarTexto(t.subject)}`,
-    filaAgenda: t.filaAgenda || "",
-    filaCrono: t.filaCrono || ""
-  });
-  localStorage.setItem("agenda_carlos_condell_eliminados", JSON.stringify(eventosEliminados));
 
   tasks = tasks.filter(x => x.id !== t.id);
   localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
