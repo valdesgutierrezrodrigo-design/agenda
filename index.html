@@ -810,7 +810,6 @@ body.buttons-unlocked .lock-tag{display:none;}
     </div>
   </div>
   <div class="header-right">
-    <!-- INTRANET / GESTIÓN SIEMPRE LIBRE SIN CONTRASEÑA -->
     <div class="gestion-dropdown" id="gestionDropdown">
       <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión (Intranet) ▾</button>
       <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
@@ -857,7 +856,7 @@ body.buttons-unlocked .lock-tag{display:none;}
         <div class="calendar-header">
           <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap">
             <h2 class="calendar-title" id="weekRangeTitle">Semana</h2>
-            <span class="sync-badge" id="cronoSyncStatus">🔗 Agenda + Cronograma Vinculados</span>
+            <span class="sync-badge" id="cronoSyncStatus">🔗 Agenda + Cronograma Escuela</span>
           </div>
           <div style="display:flex;gap:0.5rem">
             <button class="btn btn-secondary" onclick="changeWeek(-7)">◀ Ant</button>
@@ -973,15 +972,15 @@ body.buttons-unlocked .lock-tag{display:none;}
     </div>
     <div class="form-group">
       <label class="form-label">Actividad / Compromiso *</label>
-      <input type="text" class="form-input" id="fAsunto" placeholder="Ej: Reunión UTP, Consejo de Profesores...">
+      <input type="text" class="form-input" id="fAsunto" placeholder="Ej: Consejo Escolar, Orientaciones Achs...">
     </div>
     <div class="grid-2">
       <div class="form-group"><label class="form-label">Fecha Inicio *</label><input type="date" class="form-input" id="fFechaInicio" onchange="autoCompletarFechaFin()"></div>
       <div class="form-group"><label class="form-label">Fecha Término</label><input type="date" class="form-input" id="fFechaFin"></div>
     </div>
     <div class="grid-2">
-      <div class="form-group"><label class="form-label">Hora</label><input type="time" class="form-input" id="fHora" value="09:00"></div>
-      <div class="form-group"><label class="form-label">Responsables / Convoca</label><input type="text" class="form-input" id="fOrganizador" placeholder="Ej: Dirección, UTP, Docentes..."></div>
+      <div class="form-group"><label class="form-label">Hora</label><input type="time" class="form-input" id="fHora" value="09:30"></div>
+      <div class="form-group"><label class="form-label">Responsables / Convoca</label><input type="text" class="form-input" id="fOrganizador" placeholder="Ej: Dirección, UTP, Convivencia Escolar..."></div>
     </div>
     <div class="form-group">
       <label class="form-label">Prioridad</label>
@@ -1012,7 +1011,7 @@ body.buttons-unlocked .lock-tag{display:none;}
       <h3 class="modal-title">✨ Asistente AIA (OCR Local + Groq)</h3>
       <button class="modal-close" onclick="cerrarModalIA()">✕</button>
     </div>
-    <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y agenda propuestas en <b>Agenda</b> y <b>Cronograma</b> simultáneamente.</p>
+    <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y agenda propuestas en <b>Agenda</b> y <b>Cronograma Escuela</b>.</p>
     <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none" onchange="procesarArchivoSeleccionado(this)">
     <div style="display:flex;gap:0.6rem">
       <button type="button" class="btn btn-secondary" style="flex:1" onclick="document.getElementById('inputArchivoIA').click()">📁 1. Cargar Archivo(s)</button>
@@ -1205,7 +1204,11 @@ let archivosExistentesEnEdicion = [];
 let grupoVisorActual = null;
 let indiceArchivoVisorActual = 0;
 
-/* ===== UTILIDADES DE FECHA ===== */
+/* ===== UTILIDADES DE FECHA Y CRONOGRAMA ===== */
+const dayNames = ["Lunes","Martes","Miércoles","Jueves","Viernes"];
+const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
 function formatDateKey(d){
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
 }
@@ -1218,10 +1221,10 @@ function getMonday(d){
 function normalizarTexto(txt){
   return String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
-function parsearFecha(str){
-  if(!str) return null;
-  if(str instanceof Date) return formatDateKey(str);
-  const s = String(str).trim();
+function parsearFecha(str, mesFallback = "", anioFallback = ""){
+  if(!str && !mesFallback) return null;
+  if(str instanceof Date && !isNaN(str.getTime())) return formatDateKey(str);
+  const s = String(str || "").trim();
 
   const mIso = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
   if(mIso) return `${mIso[1]}-${mIso[2].padStart(2,'0')}-${mIso[3].padStart(2,'0')}`;
@@ -1237,6 +1240,18 @@ function parsearFecha(str){
   const mTexto = norm.match(/(\d{1,2})\s+de\s+([a-z]+)(?:\s+de)?\s+(\d{4})/);
   if(mTexto && mesesMap[mTexto[2]]){
     return `${mTexto[3]}-${mesesMap[mTexto[2]]}-${mTexto[1].padStart(2,'0')}`;
+  }
+
+  const mDiaMes = norm.match(/(\d{1,2})\s+de\s+([a-z]+)/);
+  const anioFinal = String(anioFallback || new Date().getFullYear()).match(/\d{4}/)?.[0] || String(new Date().getFullYear());
+  if(mDiaMes && mesesMap[mDiaMes[2]]){
+    return `${anioFinal}-${mesesMap[mDiaMes[2]]}-${mDiaMes[1].padStart(2,'0')}`;
+  }
+
+  const mesNorm = normalizarTexto(mesFallback);
+  const mSoloDia = norm.match(/\b(\d{1,2})\b/);
+  if(mSoloDia && mesesMap[mesNorm]){
+    return `${anioFinal}-${mesesMap[mesNorm]}-${mSoloDia[1].padStart(2,'0')}`;
   }
 
   const dt = new Date(s);
@@ -1255,12 +1270,56 @@ function obtenerFechasRango(ini, fin){
   }
   return lista;
 }
+function extraerCampoFila(obj, claves, indiceFallback = -1){
+  if(Array.isArray(obj)){
+    if(indiceFallback >= 0 && obj[indiceFallback] !== undefined && obj[indiceFallback] !== null){
+      return String(obj[indiceFallback]).trim();
+    }
+    return "";
+  }
+  if(!obj || typeof obj !== "object") return "";
+  for(const k of Object.keys(obj)){
+    const kn = normalizarTexto(k);
+    if(claves.includes(kn) && obj[k] !== undefined && obj[k] !== null){
+      return String(obj[k]).trim();
+    }
+  }
+  return "";
+}
+function construirPayloadCronograma(accion, datos){
+  const fIso = parsearFecha(datos.fechaDoc || datos.fecha) || formatDateKey(new Date());
+  const [yStr, mStr, dStr] = fIso.split("-");
+  const dtObj = new Date(Number(yStr), Number(mStr) - 1, Number(dStr));
+  const diasSemanaEs = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const fechaLegible = `${diasSemanaEs[dtObj.getDay()]}, ${Number(dStr)} de ${mesesLargos[Number(mStr) - 1].toLowerCase()} ${yStr}`;
+  const mesNombre = mesesLargos[Number(mStr) - 1];
+  const horaLimpia = String(datos.hora || "").trim();
+  const obsCompuesta = [datos.sintesis, datos.accionReq].filter(Boolean).join(" | ");
+
+  return {
+    accion,
+    fila: datos.fila || "",
+    fecha: fIso,
+    fechaDoc: fIso,
+    fechaLegible,
+    actividad: datos.asunto || "",
+    asunto: datos.asunto || "",
+    responsables: datos.remitente || "UTP",
+    remitente: datos.remitente || "UTP",
+    observaciones: obsCompuesta,
+    sintesis: datos.sintesis || "",
+    accionReq: datos.accionReq || "",
+    hora: horaLimpia,
+    mes: mesNombre,
+    anio: yStr,
+    prioridad: datos.prioridad || "Media",
+    estado: datos.estado || "Pendiente",
+    nuevo_estado: datos.nuevo_estado || ""
+  };
+}
 
 let currentMonday = getMonday(new Date());
 let mesCalendarioActual = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), 1);
-const dayNames = ["Lunes","Martes","Miércoles","Jueves","Viernes"];
-const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 
 /* ===== RELOJ EN VIVO ===== */
 function updateLiveClock(){
@@ -1371,7 +1430,7 @@ function renderCalendar(){
         const isDone = (t.status === "managed");
         const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Cronograma";
         const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
-        const orgText = t.sender || "Cronograma Escolar";
+        const orgText = t.sender || "Cronograma Escuela";
 
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
@@ -1409,34 +1468,62 @@ async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
   const statusBadge = document.getElementById("cronoSyncStatus");
   if(btn) btn.innerHTML = "<span>⏳ Sincronizando...</span>";
-  if(statusBadge) statusBadge.textContent = "⏳ Leyendo Cronograma y Agenda...";
+  if(statusBadge) statusBadge.textContent = "⏳ Leyendo Cronograma Escuela y Agenda...";
 
   try{
     const mapaEventos = new Map();
+    let totalCronoLeidos = 0;
 
-    // 1. Leer Cronograma Escuela (Fuente Principal)
+    // 1. Leer Cronograma Escuela (Fuente Principal - se conservan TODOS los eventos válidos)
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
-      const listaC = Array.isArray(dataC) ? dataC : (dataC.datos || dataC.eventos || []);
+      const listaC = Array.isArray(dataC) ? dataC : (dataC.datos || dataC.eventos || dataC.filas || []);
+
+      let ultimaFechaValida = "";
+      let ultimoMesValido = "";
+      let ultimoAnioValido = "";
 
       listaC.forEach((item, idx) => {
-        const fVal = parsearFecha(item.fecha);
-        const tit = String(item.titulo || item.actividad || "").trim();
-        if(!fVal || !tit) return;
+        const fRaw = extraerCampoFila(item, ["fecha", "fechadoc", "fecha_doc", "dia"], 0);
+        const tit = extraerCampoFila(item, ["actividad", "titulo", "asunto", "evento", "compromiso"], 1);
+        const respRaw = extraerCampoFila(item, ["responsables", "responsable", "remitente", "convoca"], 2);
+        const obsRaw = extraerCampoFila(item, ["observaciones", "observacion", "sintesis", "detalle"], 3);
+        const horaCampo = extraerCampoFila(item, ["hora", "horario"], 4);
+        const mesCampo = extraerCampoFila(item, ["mes"], 5);
+        const anioCampo = extraerCampoFila(item, ["ano", "anio", "year"], 6);
+        const prioCampo = extraerCampoFila(item, ["prioridad"], 7);
+        const estCampo = extraerCampoFila(item, ["estado"], 8);
 
-        const clave = `${fVal}_${normalizarTexto(tit)}`;
-        const horaRaw = String(item.hora || item.observaciones || "").match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        const horaFinal = horaRaw ? `${horaRaw[1].padStart(2,'0')}:${horaRaw[2]}` : "";
-        const mins = horaRaw ? (parseInt(horaRaw[1])*60 + parseInt(horaRaw[2])) : 500;
-        const filaCrono = item.fila || (idx + 2);
-        const estadoStr = normalizarTexto(item.estado || "");
+        // Ignorar líneas de encabezado o vacías
+        const titNorm = normalizarTexto(tit);
+        if(!tit || titNorm === "actividad" || titNorm === "cronograma escuela carlos condell") return;
+
+        if(mesCampo) ultimoMesValido = mesCampo;
+        if(anioCampo) ultimoAnioValido = anioCampo;
+
+        let fVal = parsearFecha(fRaw, mesCampo || ultimoMesValido, anioCampo || ultimoAnioValido);
+        if(fVal){
+          ultimaFechaValida = fVal;
+        } else if(ultimaFechaValida && !fRaw){
+          // Si una fila compartida o continuación omitió la celda de fecha, hereda la última fecha válida
+          fVal = ultimaFechaValida;
+        }
+        if(!fVal) return;
+
+        // Clave única por fila y actividad para no sobrescribir dos actividades del mismo día
+        const clave = `${fVal}_${normalizarTexto(tit)}_${idx}`;
+        const horaMatch = `${horaCampo} ${obsRaw}`.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        const horaFinal = horaMatch ? `${horaMatch[1].padStart(2,'0')}:${horaMatch[2]}` : "";
+        const mins = horaMatch ? (parseInt(horaMatch[1])*60 + parseInt(horaMatch[2])) : 500;
+        const filaCrono = item.fila || item.row || (idx + 2);
+        const estadoStr = normalizarTexto(estCampo);
         const isDone = (estadoStr === "realizado" || estadoStr === "finalizado" || estadoStr === "gestionado");
-        const partesObs = String(item.observaciones || "").split("|").map(s => s.trim());
+        const partesObs = obsRaw.split("|").map(s => s.trim());
 
         mapaEventos.set(clave, {
           id: `unif_${filaCrono}_${idx}`,
-          groupId: `grp_${clave}`,
+          groupId: `grp_${fVal}_${normalizarTexto(tit)}`,
           filaCrono: filaCrono,
           filaAgenda: "",
           date: fVal,
@@ -1445,17 +1532,18 @@ async function sincronizarTodo(){
           time: horaFinal,
           timeMinutos: mins,
           subject: tit,
-          sender: item.responsables || "Cronograma Escolar",
+          sender: respRaw || "Cronograma Escuela",
           detail: partesObs[0] || "",
           accion: partesObs[1] || "",
-          priority: ["Alta","Media","Baja"].includes(item.prioridad) ? item.prioridad : "Media",
+          priority: ["Alta","Media","Baja"].includes(prioCampo) ? prioCampo : "Media",
           status: isDone ? "managed" : "pending",
           respaldos: []
         });
+        totalCronoLeidos++;
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
-    // 2. Leer Agenda Principal y fusionar
+    // 2. Leer Agenda Principal y fusionar o agregar eventos propios de Agenda
     try{
       const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
       const dataA = await resA.json();
@@ -1485,17 +1573,22 @@ async function sincronizarTodo(){
 
         const rango = obtenerFechasRango(fValida, fFinValida);
         rango.forEach((dia, rIdx) => {
-          const clave = `${dia}_${normalizarTexto(asunto)}`;
+          const prefijoCoincidencia = `${dia}_${normalizarTexto(asunto)}_`;
+          let coincidencias = 0;
 
-          if(mapaEventos.has(clave)){
-            const existente = mapaEventos.get(clave);
-            existente.filaAgenda = filaAgenda;
-            existente.startDate = fValida;
-            existente.endDate = fFinValida;
-            if(adjuntos.length > 0) existente.respaldos = adjuntos;
-            if(isManaged) existente.status = "managed";
-          } else {
-            mapaEventos.set(clave, {
+          mapaEventos.forEach((existente) => {
+            if(existente.date === dia && normalizarTexto(existente.subject) === normalizarTexto(asunto)){
+              existente.filaAgenda = filaAgenda;
+              existente.startDate = fValida;
+              existente.endDate = fFinValida;
+              if(adjuntos.length > 0) existente.respaldos = adjuntos;
+              if(isManaged) existente.status = "managed";
+              coincidencias++;
+            }
+          });
+
+          if(coincidencias === 0){
+            mapaEventos.set(`${prefijoCoincidencia}ag_${filaAgenda}_${rIdx}`, {
               id: `ag_${filaAgenda}_${rIdx}`,
               groupId: `grp_${fValida}_${normalizarTexto(asunto)}`,
               filaCrono: "",
@@ -1521,7 +1614,7 @@ async function sincronizarTodo(){
     tasks = Array.from(mapaEventos.values());
     localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
     renderCalendar();
-    if(statusBadge) statusBadge.textContent = `✅ Cronograma + Agenda Sincronizados (${tasks.length})`;
+    if(statusBadge) statusBadge.textContent = `✅ Cronograma (${totalCronoLeidos}) + Agenda (${tasks.length} total)`;
   } finally {
     if(btn) btn.innerHTML = '<span>🔄 Sincronizar</span><span class="lock-tag">🔒</span>';
   }
@@ -1543,7 +1636,7 @@ function openDetail(id){
   const t = tasks.find(x => x.id === id);
   if(!t) return;
   document.getElementById("dtTitle").textContent = t.subject;
-  document.getElementById("dtSender").textContent = t.sender || "Cronograma Escolar";
+  document.getElementById("dtSender").textContent = t.sender || "Cronograma Escuela";
   document.getElementById("dtDateTime").textContent = `${t.date} | ${t.time ? t.time + ' hrs' : 'Todo el día'}`;
   document.getElementById("dtDetail").textContent = t.detail || "Sin observaciones.";
   document.getElementById("dtAccion").textContent = t.accion || "Según planificación.";
@@ -1608,7 +1701,7 @@ function abrirModalNuevo(){
   const hoy = formatDateKey(new Date());
   document.getElementById("fFechaInicio").value = hoy;
   document.getElementById("fFechaFin").value = hoy;
-  document.getElementById("fHora").value = "09:00";
+  document.getElementById("fHora").value = "09:30";
   document.getElementById("fOrganizador").value = "UTP";
   document.getElementById("fDetalle").value = "";
   document.getElementById("fAccion").value = "";
@@ -1688,8 +1781,7 @@ async function guardarEventoManual(){
 
     // 2. Enviar a Cronograma Escuela
     if(isEditing && filaCrono){
-      envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, {
-        accion: "editar_evento",
+      envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("editar_evento", {
         fila: filaCrono,
         fechaDoc: fInicio,
         hora,
@@ -1698,11 +1790,10 @@ async function guardarEventoManual(){
         prioridad: selectedPriority,
         sintesis,
         accionReq
-      }));
+      })));
     } else {
       for(const dia of dias){
-        envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, {
-          accion: "crear_evento",
+        envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("crear_evento", {
           fechaDoc: dia,
           hora,
           asunto,
@@ -1710,7 +1801,7 @@ async function guardarEventoManual(){
           prioridad: selectedPriority,
           sintesis,
           accionReq
-        }));
+        })));
       }
     }
 
@@ -1748,12 +1839,11 @@ async function eliminarEventoActual(){
         fechaDoc: t.startDate || t.date,
         asunto: t.subject
       }),
-      enviarPostSeguro(CRONOGRAMA_API_URL, {
-        accion: "eliminar_evento",
+      enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("eliminar_evento", {
         fila: t.filaCrono || "",
         fechaDoc: t.date,
         asunto: t.subject
-      })
+      }))
     ]);
     setTimeout(() => sincronizarTodo(), 1200);
   } catch(e){
@@ -1785,11 +1875,13 @@ async function toggleRealizadoActual(reabrir){
         asunto: t.subject,
         nuevo_estado: textoEstado
       }),
-      enviarPostSeguro(CRONOGRAMA_API_URL, {
-        accion: "actualizar_estado",
+      enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("actualizar_estado", {
         fila: t.filaCrono || "",
+        fechaDoc: t.date,
+        asunto: t.subject,
+        estado: textoEstado,
         nuevo_estado: textoEstado
-      })
+      }))
     ]);
   } catch(e){}
 }
@@ -2201,8 +2293,7 @@ async function guardarEventosDetectadosIA(){
     for(const ev of eventosDetectadosIA){
       const fKey = parsearFecha(ev.fecha) || formatDateKey(new Date());
       const hora = ev.hora || "09:00";
-      const payload = {
-        accion: "crear_evento",
+      const baseDatos = {
         fechaDoc: fKey,
         fechaTermino: fKey,
         hora,
@@ -2213,8 +2304,8 @@ async function guardarEventosDetectadosIA(){
         accionReq: ev.accion || "Gestionar"
       };
       await Promise.all([
-        enviarPostSeguro(AGENDA_API_URL, payload),
-        enviarPostSeguro(CRONOGRAMA_API_URL, payload)
+        enviarPostSeguro(AGENDA_API_URL, { accion: "crear_evento", ...baseDatos }),
+        enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("crear_evento", baseDatos))
       ]);
     }
     cerrarModalIA();
@@ -2234,7 +2325,7 @@ function ejecutarBusqueda(){
   box.innerHTML = matches.slice(0,10).map(m => `
     <div class="search-item" onclick="openDetail('${m.id}');document.getElementById('searchResultsBox').style.display='none'">
       <div style="font-weight:700">${m.subject}</div>
-      <div style="font-size:0.75rem;color:var(--text-light)">${m.date} • ${m.sender || 'Cronograma'}</div>
+      <div style="font-size:0.75rem;color:var(--text-light)">${m.date} • ${m.sender || 'Cronograma Escuela'}</div>
     </div>
   `).join("") || `<div class="search-item">Sin coincidencias</div>`;
   box.style.display = "block";
