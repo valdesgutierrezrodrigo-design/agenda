@@ -1527,6 +1527,16 @@ async function sincronizarTodo(){
   }
 }
 
+/* ===== ENVÍO POST SEGURO (SIN BLOQUEO CORS) ===== */
+async function enviarPostSeguro(url, payload){
+  return fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+}
+
 /* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN EN AMBOS (AGENDA + CRONOGRAMA) ===== */
 function openDetail(id){
   currentEventId = id;
@@ -1659,7 +1669,10 @@ async function guardarEventoManual(){
   }
 
   try{
-    const payloadAgenda = {
+    const envios = [];
+
+    // 1. Enviar a Agenda Principal
+    envios.push(enviarPostSeguro(AGENDA_API_URL, {
       accion: (isEditing && filaAgenda) ? "editar_evento" : "crear_evento",
       fila: filaAgenda,
       fechaDoc: fInicio,
@@ -1671,52 +1684,39 @@ async function guardarEventoManual(){
       sintesis,
       accionReq,
       archivos: archivosManualesTemporales
-    };
-    const pAgenda = fetch(AGENDA_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payloadAgenda)
-    });
+    }));
 
-    const promesasCrono = [];
+    // 2. Enviar a Cronograma Escuela
     if(isEditing && filaCrono){
-      promesasCrono.push(fetch(CRONOGRAMA_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          accion: "editar_evento",
-          fila: filaCrono,
-          fechaDoc: fInicio,
+      envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, {
+        accion: "editar_evento",
+        fila: filaCrono,
+        fechaDoc: fInicio,
+        hora,
+        asunto,
+        remitente: org,
+        prioridad: selectedPriority,
+        sintesis,
+        accionReq
+      }));
+    } else {
+      for(const dia of dias){
+        envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, {
+          accion: "crear_evento",
+          fechaDoc: dia,
           hora,
           asunto,
           remitente: org,
           prioridad: selectedPriority,
           sintesis,
           accionReq
-        })
-      }));
-    } else {
-      for(const dia of dias){
-        promesasCrono.push(fetch(CRONOGRAMA_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: "crear_evento",
-            fechaDoc: dia,
-            hora,
-            asunto,
-            remitente: org,
-            prioridad: selectedPriority,
-            sintesis,
-            accionReq
-          })
         }));
       }
     }
 
-    await Promise.all([pAgenda, ...promesasCrono]);
+    await Promise.all(envios);
     closeModal();
-    await sincronizarTodo();
+    setTimeout(() => sincronizarTodo(), 1200);
   } catch(e){
     alert("Error al guardar: " + e.message);
   } finally {
@@ -1742,28 +1742,20 @@ async function eliminarEventoActual(){
 
   try{
     await Promise.all([
-      fetch(AGENDA_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          accion: "eliminar_evento",
-          fila: t.filaAgenda || "",
-          fechaDoc: t.startDate || t.date,
-          asunto: t.subject
-        })
+      enviarPostSeguro(AGENDA_API_URL, {
+        accion: "eliminar_evento",
+        fila: t.filaAgenda || "",
+        fechaDoc: t.startDate || t.date,
+        asunto: t.subject
       }),
-      fetch(CRONOGRAMA_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          accion: "eliminar_evento",
-          fila: t.filaCrono || "",
-          fechaDoc: t.date,
-          asunto: t.subject
-        })
+      enviarPostSeguro(CRONOGRAMA_API_URL, {
+        accion: "eliminar_evento",
+        fila: t.filaCrono || "",
+        fechaDoc: t.date,
+        asunto: t.subject
       })
     ]);
-    await sincronizarTodo();
+    setTimeout(() => sincronizarTodo(), 1200);
   } catch(e){
     alert("Error al eliminar: " + e.message);
   }
@@ -1786,25 +1778,17 @@ async function toggleRealizadoActual(reabrir){
 
   try{
     await Promise.all([
-      fetch(AGENDA_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          accion: "actualizar_estado",
-          fila: t.filaAgenda || "",
-          fechaDoc: t.startDate || t.date,
-          asunto: t.subject,
-          nuevo_estado: textoEstado
-        })
+      enviarPostSeguro(AGENDA_API_URL, {
+        accion: "actualizar_estado",
+        fila: t.filaAgenda || "",
+        fechaDoc: t.startDate || t.date,
+        asunto: t.subject,
+        nuevo_estado: textoEstado
       }),
-      fetch(CRONOGRAMA_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          accion: "actualizar_estado",
-          fila: t.filaCrono || "",
-          nuevo_estado: textoEstado
-        })
+      enviarPostSeguro(CRONOGRAMA_API_URL, {
+        accion: "actualizar_estado",
+        fila: t.filaCrono || "",
+        nuevo_estado: textoEstado
       })
     ]);
   } catch(e){}
@@ -2025,17 +2009,13 @@ async function guardarBotonBiblioteca(){
   try{
     if(editandoGrupoNombre && archivosExistentesEnEdicion.length > 0){
       for(const arch of archivosExistentesEnEdicion){
-        await fetch(PANEL_TECNICO_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            accion: "guardar_boton",
-            id: arch.id,
-            nombre, color,
-            archivoNombre: arch.archivoNombre,
-            archivoTipo: arch.archivoTipo,
-            base64: ""
-          })
+        await enviarPostSeguro(PANEL_TECNICO_API_URL, {
+          accion: "guardar_boton",
+          id: arch.id,
+          nombre, color,
+          archivoNombre: arch.archivoNombre,
+          archivoTipo: arch.archivoTipo,
+          base64: ""
         });
       }
     }
@@ -2048,22 +2028,18 @@ async function guardarBotonBiblioteca(){
         r.onerror = rej;
         r.readAsDataURL(file);
       });
-      await fetch(PANEL_TECNICO_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          accion: "guardar_boton",
-          id: `biblio_${Date.now()}_${i}`,
-          nombre, color,
-          archivoNombre: file.name,
-          archivoTipo: file.type || "application/octet-stream",
-          base64
-        })
+      await enviarPostSeguro(PANEL_TECNICO_API_URL, {
+        accion: "guardar_boton",
+        id: `biblio_${Date.now()}_${i}`,
+        nombre, color,
+        archivoNombre: file.name,
+        archivoTipo: file.type || "application/octet-stream",
+        base64
       });
     }
     cerrarEditorBiblioteca();
     cerrarVisorBiblioteca();
-    await sincronizarPanelTecnicoDrive(false);
+    setTimeout(() => sincronizarPanelTecnicoDrive(false), 1200);
   }catch(e){
     alert("Error al guardar en Drive: " + e.message);
   }finally{
@@ -2078,13 +2054,9 @@ async function eliminarDocumentoBibliotecaActual(){
   const ids = grupoVisorActual.archivos.map(a => a.id);
   cerrarVisorBiblioteca();
   for(const id of ids){
-    await fetch(PANEL_TECNICO_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ accion: "eliminar_boton", id })
-    });
+    await enviarPostSeguro(PANEL_TECNICO_API_URL, { accion: "eliminar_boton", id });
   }
-  await sincronizarPanelTecnicoDrive(false);
+  setTimeout(() => sincronizarPanelTecnicoDrive(false), 1200);
 }
 
 /* ===== ASISTENTE AIA (OCR LOCAL + GROQ -> AGENDA + CRONOGRAMA) ===== */
@@ -2241,20 +2213,12 @@ async function guardarEventosDetectadosIA(){
         accionReq: ev.accion || "Gestionar"
       };
       await Promise.all([
-        fetch(AGENDA_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        }),
-        fetch(CRONOGRAMA_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        })
+        enviarPostSeguro(AGENDA_API_URL, payload),
+        enviarPostSeguro(CRONOGRAMA_API_URL, payload)
       ]);
     }
     cerrarModalIA();
-    await sincronizarTodo();
+    setTimeout(() => sincronizarTodo(), 1200);
   } finally {
     btn.disabled = false;
     btn.textContent = "💾 Agendar en Agenda y Cronograma";
