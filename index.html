@@ -230,7 +230,6 @@ body{
 .nav-item[data-view="semanal"]{border-color:#93C5FD;}
 .nav-item[data-view="mensual"]{border-color:#C4B5FD;}
 .nav-item[data-view="tecnico"]{border-color:#FCD34D;}
-.nav-item[data-view="bitacora"]{border-color:#FCA5A5;}
 .nav-item.btn-nuevo{border-color:var(--primary);color:var(--primary);}
 .nav-item.btn-ia{border-color:var(--secondary);color:var(--secondary);}
 .nav-item.btn-sync{border-color:var(--low);color:#059669;}
@@ -351,7 +350,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   position:relative;
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.3rem 1.4rem;
+  padding:1.25rem 1.35rem;
   z-index:1;
   box-shadow:0 0 18px rgba(0,0,0,0.45);
   flex:1;
@@ -366,13 +365,13 @@ body.buttons-unlocked .lock-tag{display:none;}
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:1.15rem;
-  padding-bottom:0.8rem;
+  margin-bottom:1rem;
+  padding-bottom:0.75rem;
   border-bottom:2px solid var(--border);
   flex-wrap:wrap;
   gap:1rem;
 }
-.calendar-title{font-size:1.35rem;font-weight:700;color:var(--text)}
+.calendar-title{font-size:1.3rem;font-weight:700;color:var(--text)}
 
 .sync-badge{
   font-size:0.78rem;
@@ -391,7 +390,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 .calendar-grid{
   display:grid;
   grid-template-columns:repeat(5, minmax(0, 1fr));
-  gap:0.9rem;
+  gap:0.8rem;
   align-items:stretch;
   flex:1;
   width:100%;
@@ -400,7 +399,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 .day-column{
   background:#F8FAFC;
   border-radius:10px;
-  padding:0.85rem;
+  padding:0.7rem;
   border:2px solid var(--border);
   transition:all 0.2s;
   display:flex;
@@ -421,9 +420,9 @@ body.buttons-unlocked .lock-tag{display:none;}
 
 .day-header{
   font-weight:700;
-  font-size:0.94rem;
-  margin-bottom:0.85rem;
-  padding-bottom:0.55rem;
+  font-size:0.9rem;
+  margin-bottom:0.65rem;
+  padding-bottom:0.45rem;
   border-bottom:2px solid var(--border);
   color:var(--text);
   display:flex;
@@ -445,18 +444,18 @@ body.buttons-unlocked .lock-tag{display:none;}
   display:flex;
   flex-direction:column;
   justify-content:flex-start;
-  gap:0.75rem;
+  gap:0.48rem;
   min-width:0;
 }
 
-/* ===== EVENTOS UNIFORMES Y SIMÉTRICOS ===== */
+/* ===== EVENTOS COMPACTOS, UNIFORMES Y ARMÓNICOS ===== */
 .event-card{
   background:#fff;
-  border-radius:8px;
-  padding:0.8rem 0.9rem;
-  border-left:5px solid var(--primary);
-  box-shadow:0 2px 5px rgba(0,0,0,0.06);
-  transition:all 0.2s;
+  border-radius:7px;
+  padding:0.52rem 0.68rem;
+  border-left:4px solid var(--primary);
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);
+  transition:all 0.18s ease;
   cursor:pointer;
   border-top:1px solid var(--border);
   border-right:1px solid var(--border);
@@ -464,70 +463,73 @@ body.buttons-unlocked .lock-tag{display:none;}
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  min-height:94px;
-  gap:0.45rem;
+  min-height:60px;
+  gap:0.3rem;
   position:relative;
   width:100%;
   min-width:0;
 }
 
 .event-card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 6px 14px rgba(0,0,0,0.12);
+  transform:translateY(-1px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.11);
 }
 
-.event-card.completed-card{opacity:0.65;}
+.event-card.completed-card{opacity:0.62;}
 .event-card.completed-card .event-title{text-decoration:line-through;color:var(--text-light);}
 
 .event-card.priority-Alta{
   border-left-color:var(--urgent);
-  background:linear-gradient(135deg,#fff 45%,var(--urgent-bg) 100%);
+  background:linear-gradient(135deg,#fff 55%,var(--urgent-bg) 100%);
 }
 .event-card.priority-Media{
   border-left-color:var(--medium);
-  background:linear-gradient(135deg,#fff 45%,var(--medium-bg) 100%);
+  background:linear-gradient(135deg,#fff 55%,var(--medium-bg) 100%);
 }
 .event-card.priority-Baja{
   border-left-color:var(--low);
-  background:linear-gradient(135deg,#fff 45%,var(--low-bg) 100%);
+  background:linear-gradient(135deg,#fff 55%,var(--low-bg) 100%);
 }
 
 .event-top-row{
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
-  gap:0.4rem;
+  gap:0.35rem;
   min-width:0;
 }
 
 .event-title{
   font-weight:700;
-  font-size:0.92rem;
+  font-size:0.83rem;
   color:var(--text);
-  line-height:1.35;
+  line-height:1.25;
   flex:1;
   min-width:0;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
   word-wrap:break-word;
-  overflow-wrap:break-word;
 }
 
 .admin-card-actions{
   display:flex;
-  gap:0.25rem;
+  gap:0.2rem;
   flex-shrink:0;
 }
 
 .icon-action-btn{
-  width:25px;
-  height:25px;
-  border-radius:6px;
-  border:1.5px solid var(--border);
+  width:21px;
+  height:21px;
+  border-radius:5px;
+  border:1px solid var(--border);
   background:#fff;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:0.76rem;
+  font-size:0.68rem;
   transition:all 0.15s;
 }
 .icon-action-btn.check-btn{border-color:#6EE7B7;color:#059669;}
@@ -541,15 +543,15 @@ body.buttons-unlocked .lock-tag{display:none;}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:0.5rem;
+  gap:0.4rem;
   margin-top:auto;
-  padding-top:0.35rem;
-  border-top:1px dashed rgba(148,163,184,0.35);
+  padding-top:0.24rem;
+  border-top:1px dashed rgba(148,163,184,0.3);
   min-width:0;
 }
 
 .event-organizer{
-  font-size:0.8rem;
+  font-size:0.73rem;
   color:var(--text-light);
   display:block;
   font-weight:600;
@@ -561,12 +563,12 @@ body.buttons-unlocked .lock-tag{display:none;}
 }
 
 .event-time{
-  font-size:0.78rem;
+  font-size:0.71rem;
   color:var(--primary-dark);
   font-weight:700;
   font-family:'Courier New',monospace;
   background:rgba(37,99,235,0.08);
-  padding:0.15rem 0.45rem;
+  padding:0.1rem 0.35rem;
   border-radius:4px;
   flex-shrink:0;
   white-space:nowrap;
@@ -576,8 +578,8 @@ body.buttons-unlocked .lock-tag{display:none;}
   color:var(--text-light);
   text-align:center;
   margin:auto 0;
-  padding:2.5rem 0.5rem;
-  font-size:0.88rem;
+  padding:2.2rem 0.5rem;
+  font-size:0.84rem;
   font-style:italic;
   border:2px dashed #CBD5E1;
   border-radius:8px;
@@ -631,14 +633,6 @@ body.buttons-unlocked .lock-tag{display:none;}
 .cal-mini-tag.Alta{border-left-color:var(--urgent);background:var(--urgent-bg);}
 .cal-mini-tag.Media{border-left-color:var(--medium);background:var(--medium-bg);}
 .cal-mini-tag.Baja{border-left-color:var(--low);background:var(--low-bg);}
-
-/* ===== BITÁCORA ===== */
-.bitacora-list{display:flex;flex-direction:column;gap:0.5rem;overflow-y:auto;max-height:60vh;}
-.bitacora-row{
-  display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;
-  background:#F8FAFC;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;
-}
-.bitacora-row:hover{border-color:var(--primary);background:#EFF6FF;}
 
 /* ===== FOCUS BUTTON ===== */
 .focus-btn{
@@ -812,7 +806,7 @@ body.buttons-unlocked .lock-tag{display:none;}
     </div>
     <div class="header-title">
       <h1>Agenda Carlos Condell</h1>
-      <p>San Bernardo • Unidad Técnico-Pedagógica</p>
+      <p>San Bernardo</p>
     </div>
   </div>
   <div class="header-right">
@@ -839,7 +833,6 @@ body.buttons-unlocked .lock-tag{display:none;}
         <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)"><span>📅 Vista Semanal</span></button>
         <button class="nav-item" data-view="mensual" onclick="ejecutarProtegido(() => switchView('mensual', this))"><span>📆 Calendario Mensual</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item" data-view="tecnico" onclick="ejecutarProtegido(() => switchView('tecnico', this))"><span>📊 Panel Técnico</span><span class="lock-tag">🔒</span></button>
-        <button class="nav-item" data-view="bitacora" onclick="ejecutarProtegido(() => switchView('bitacora', this))"><span>📋 Bitácora General</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-nuevo" onclick="ejecutarProtegido(() => abrirModalNuevo())"><span>➕ Nuevo Evento</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-ia" onclick="ejecutarProtegido(() => abrirModalIA())"><span>✨ Asistente AIA</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-sync" id="btnSync" onclick="ejecutarProtegido(() => sincronizarTodo())"><span>🔄 Sincronizar</span><span class="lock-tag">🔒</span></button>
@@ -915,23 +908,6 @@ body.buttons-unlocked .lock-tag{display:none;}
           <span id="biblioMatchCount" style="font-weight:700;font-size:0.84rem;color:var(--primary);white-space:nowrap">0 botón(es)</span>
         </div>
         <div class="biblio-list" id="biblioGridContainer"></div>
-      </div>
-
-      <!-- VISTA BITÁCORA GENERAL -->
-      <div id="view-bitacora" class="secondary-view">
-        <div class="calendar-header">
-          <div>
-            <h2 class="calendar-title">📋 Bitácora Institucional Carlos Condell</h2>
-            <span id="bitacoraTotal" style="font-size:0.84rem;color:var(--text-light);font-weight:600">0 eventos</span>
-          </div>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-            <button class="btn btn-secondary" onclick="renderizarBitacora(false)">Todos</button>
-            <button class="btn btn-urgent" onclick="renderizarBitacora(true)">⚠️ Solo Duplicados</button>
-            <button class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
-          </div>
-        </div>
-        <input type="text" id="bitacoraSearch" class="form-input" style="margin-bottom:0.85rem" placeholder="🔍 Filtrar bitácora por asunto o convocante..." oninput="renderizarBitacora(false)">
-        <div class="bitacora-list" id="bitacoraListContainer"></div>
       </div>
 
     </main>
@@ -1131,7 +1107,7 @@ const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 
 /* ===== VALIDACIÓN DE CONTRASEÑA OCULTA PARA BOTONES (SHA-256) ===== */
-const BUTTONS_HASH = "316670f76c14d3d5a535cf7bc82a82ab9ff3a281d7913d2e849048cc2bbcf781";
+const BUTTONS_HASH = "0e3446d9b957c85c510a63d4a5c1d305c0e774166d1c88111b3b7198146e97d3";
 let botonesDesbloqueados = (sessionStorage.getItem("agenda_condell_btns_auth") === "1");
 let accionPendienteAuth = null;
 
@@ -1236,7 +1212,7 @@ let archivosExistentesEnEdicion = [];
 let grupoVisorActual = null;
 let indiceArchivoVisorActual = 0;
 
-/* ===== UTILIDADES DE FECHA (SOPORTA ISO, SLASH Y TEXTO EN ESPAÑOL) ===== */
+/* ===== UTILIDADES DE FECHA ===== */
 function formatDateKey(d){
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
 }
@@ -1407,7 +1383,7 @@ function renderCalendar(){
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
             <div class="event-top-row">
-              <div class="event-title">${isDone ? '✓ ' : ''}${t.subject}${clipTag}</div>
+              <div class="event-title" title="${t.subject}">${isDone ? '✓ ' : ''}${t.subject}${clipTag}</div>
               <div class="admin-card-actions" onclick="event.stopPropagation()">
                 <button class="icon-action-btn check-btn ${isDone ? 'done' : ''}" onclick="ejecutarProtegido(() => toggleRealizadoDirecto('${t.id}'))" title="Realizado / Pendiente">✓</button>
                 <button class="icon-action-btn edit-btn" onclick="ejecutarProtegido(() => abrirEdicionPorId('${t.id}'))" title="Editar en Agenda y Cronograma">✏️</button>
@@ -1863,7 +1839,6 @@ function switchView(viewName, btn){
     renderizarBibliotecaPanelTecnico();
     sincronizarPanelTecnicoDrive(false);
   }
-  if(viewName === "bitacora") renderizarBitacora(false);
 }
 
 /* ===== CALENDARIO MENSUAL ===== */
@@ -2301,28 +2276,7 @@ async function guardarEventosDetectadosIA(){
   }
 }
 
-/* ===== BITÁCORA, BÚSQUEDA Y RESPALDO ===== */
-function renderizarBitacora(soloDup){
-  const q = normalizarTexto(document.getElementById("bitacoraSearch").value);
-  let list = tasks.filter(t => !q || normalizarTexto(`${t.subject} ${t.sender}`).includes(q));
-  if(soloDup){
-    const count = {};
-    tasks.forEach(t => { const k = `${t.date}_${normalizarTexto(t.subject)}`; count[k] = (count[k] || 0) + 1; });
-    list = list.filter(t => count[`${t.date}_${normalizarTexto(t.subject)}`] > 1);
-  }
-  list.sort((a,b) => a.date.localeCompare(b.date));
-  document.getElementById("bitacoraTotal").textContent = `${list.length} compromiso(s) vinculados`;
-  document.getElementById("bitacoraListContainer").innerHTML = list.map(t => `
-    <div class="bitacora-row" onclick="openDetail('${t.id}')">
-      <div>
-        <div style="font-weight:700">${t.subject}</div>
-        <div style="font-size:0.8rem;color:var(--text-light)">${t.date} ${t.time ? '• ' + t.time : ''} • ${t.sender || 'Cronograma'}</div>
-      </div>
-      <span>${t.status === 'managed' ? '✅' : '⏳'}</span>
-    </div>
-  `).join("") || `<div class="no-events">Sin registros.</div>`;
-}
-
+/* ===== BÚSQUEDA Y RESPALDO ===== */
 function ejecutarBusqueda(){
   const q = normalizarTexto(document.getElementById("searchInput").value);
   const box = document.getElementById("searchResultsBox");
