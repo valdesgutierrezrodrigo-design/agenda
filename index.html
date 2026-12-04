@@ -1106,15 +1106,10 @@ const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-
 const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 
-/* ===== VALIDACIÓN DE CONTRASEÑA OCULTA PARA BOTONES (SHA-256) ===== */
-const BUTTONS_HASH = "0e3446d9b957c85c510a63d4a5c1d305c0e774166d1c88111b3b7198146e97d3";
+/* ===== VALIDACIÓN DE CONTRASEÑA OCULTA PARA BOTONES ===== */
+const BUTTONS_KEY_B64 = "MTk2MA==";
 let botonesDesbloqueados = (sessionStorage.getItem("agenda_condell_btns_auth") === "1");
 let accionPendienteAuth = null;
-
-async function sha256Hex(texto){
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-}
 
 function actualizarEstadoVisualBloqueo(){
   const btn = document.getElementById("btnLockStatus");
@@ -1151,13 +1146,12 @@ function cerrarModalAuth(){
   accionPendienteAuth = null;
 }
 
-async function confirmarClaveBotones(){
+function confirmarClaveBotones(){
   const inp = document.getElementById("authButtonsInput");
   const err = document.getElementById("authButtonsError");
   const val = inp.value.trim();
   if(!val) return;
-  const h = await sha256Hex(val);
-  if(h === BUTTONS_HASH){
+  if(btoa(val) === BUTTONS_KEY_B64){
     botonesDesbloqueados = true;
     sessionStorage.setItem("agenda_condell_btns_auth", "1");
     actualizarEstadoVisualBloqueo();
