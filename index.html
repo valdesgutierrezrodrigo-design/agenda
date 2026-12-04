@@ -720,6 +720,10 @@ body.buttons-unlocked .lock-tag{display:none;}
   font-family:inherit;
 }
 .form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--primary);}
+.form-input.fecha-incompleta{
+  border-color:var(--urgent);
+  background:#FEF2F2;
+}
 .form-textarea{resize:vertical;min-height:65px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
 
@@ -771,6 +775,20 @@ body.buttons-unlocked .lock-tag{display:none;}
 .ia-card{
   background:#F8FAFC;border:1.5px solid var(--border);border-left:4px solid var(--secondary);
   border-radius:8px;padding:0.85rem;display:flex;flex-direction:column;gap:0.5rem;
+}
+.ia-card.fecha-faltante{
+  background:#FFFBEB;
+  border-color:#F59E0B;
+  border-left:4px solid var(--urgent);
+}
+.ia-alerta-fecha{
+  font-size:0.8rem;
+  font-weight:700;
+  color:#991B1B;
+  background:#FEE2E2;
+  border:1px solid #FCA5A5;
+  padding:0.4rem 0.65rem;
+  border-radius:6px;
 }
 </style>
 </head>
@@ -1012,6 +1030,19 @@ body.buttons-unlocked .lock-tag{display:none;}
       <button class="modal-close" onclick="cerrarModalIA()">✕</button>
     </div>
     <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y agenda propuestas en <b>Agenda</b> y <b>Cronograma Escuela</b>.</p>
+    <div class="grid-2">
+      <div class="form-group">
+        <label class="form-label">Año de referencia para fechas sin año</label>
+        <input type="number" class="form-input" id="iaAnioReferencia" value="2027" min="2024" max="2035">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Modo de rangos (ej. "05 a 16 de julio")</label>
+        <select class="form-select" id="iaModoRango">
+          <option value="expandir">Agendar cada día del rango</option>
+          <option value="inicio_fin">Agendar con fecha inicio y término</option>
+        </select>
+      </div>
+    </div>
     <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none" onchange="procesarArchivoSeleccionado(this)">
     <div style="display:flex;gap:0.6rem">
       <button type="button" class="btn btn-secondary" style="flex:1" onclick="document.getElementById('inputArchivoIA').click()">📁 1. Cargar Archivo(s)</button>
@@ -1208,6 +1239,10 @@ let indiceArchivoVisorActual = 0;
 const dayNames = ["Lunes","Martes","Miércoles","Jueves","Viernes"];
 const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const mesesMap = {
+  enero:"01", febrero:"02", marzo:"03", abril:"04", mayo:"05", junio:"06",
+  julio:"07", agosto:"08", septiembre:"09", setiembre:"09", octubre:"10", noviembre:"11", diciembre:"12"
+};
 
 function formatDateKey(d){
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
@@ -1221,6 +1256,35 @@ function getMonday(d){
 function normalizarTexto(txt){
   return String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
+function esFechaIsoValida(fStr){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fStr || ""))) return false;
+  const [y, m, d] = fStr.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.getFullYear() === y && (dt.getMonth() + 1) === m && dt.getDate() === d;
+}
+function evaluarCompletitudFecha(textoOriginal, fechaIso){
+  const faltantes = [];
+  if(!esFechaIsoValida(fechaIso)){
+    return { completa: false, motivo: "Falta ingresar una fecha válida (día, mes y año)." };
+  }
+  const norm = normalizarTexto(textoOriginal || "");
+  if(norm){
+    const tieneAnio = /\b(19|20)\d{2}\b/.test(norm);
+    const tieneMes = new RegExp(`\\b(${Object.keys(mesesMap).join("|")})\\b`).test(norm) || /\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/.test(norm);
+    const tieneDia = /\b\d{1,2}\b/.test(norm);
+
+    if(!tieneDia) faltantes.push("día");
+    if(!tieneMes) faltantes.push("mes");
+    if(!tieneAnio) faltantes.push("año");
+  }
+  if(faltantes.length > 0){
+    return {
+      completa: false,
+      motivo: `La fecha en el texto no especifica ${faltantes.join(" ni ")}. Confirma o corrige la fecha completa antes de agendar.`
+    };
+  }
+  return { completa: true, motivo: "" };
+}
 function parsearFecha(str, mesFallback = "", anioFallback = ""){
   if(!str && !mesFallback) return null;
   if(str instanceof Date && !isNaN(str.getTime())) return formatDateKey(str);
@@ -1232,18 +1296,14 @@ function parsearFecha(str, mesFallback = "", anioFallback = ""){
   const mSlash = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
   if(mSlash) return `${mSlash[3]}-${mSlash[2].padStart(2,'0')}-${mSlash[1].padStart(2,'0')}`;
 
-  const mesesMap = {
-    enero:"01", febrero:"02", marzo:"03", abril:"04", mayo:"05", junio:"06",
-    julio:"07", agosto:"08", septiembre:"09", setiembre:"09", octubre:"10", noviembre:"11", diciembre:"12"
-  };
   const norm = normalizarTexto(s);
   const mTexto = norm.match(/(\d{1,2})\s+de\s+([a-z]+)(?:\s+de)?\s+(\d{4})/);
   if(mTexto && mesesMap[mTexto[2]]){
     return `${mTexto[3]}-${mesesMap[mTexto[2]]}-${mTexto[1].padStart(2,'0')}`;
   }
 
+  const anioFinal = String(anioFallback || document.getElementById("iaAnioReferencia")?.value || new Date().getFullYear()).match(/\d{4}/)?.[0] || String(new Date().getFullYear());
   const mDiaMes = norm.match(/(\d{1,2})\s+de\s+([a-z]+)/);
-  const anioFinal = String(anioFallback || new Date().getFullYear()).match(/\d{4}/)?.[0] || String(new Date().getFullYear());
   if(mDiaMes && mesesMap[mDiaMes[2]]){
     return `${anioFinal}-${mesesMap[mDiaMes[2]]}-${mDiaMes[1].padStart(2,'0')}`;
   }
@@ -1258,6 +1318,47 @@ function parsearFecha(str, mesFallback = "", anioFallback = ""){
   if(!isNaN(dt.getTime())) return formatDateKey(dt);
   return null;
 }
+
+function extraerRangoFechasDesdeTexto(textoFecha, anioDefault = "2027"){
+  const norm = normalizarTexto(textoFecha);
+  const anio = String(anioDefault || "2027").match(/\d{4}/)?.[0] || "2027";
+  const mesesKeys = Object.keys(mesesMap).join("|");
+
+  const mRangoMismoMes = norm.match(new RegExp(`(?:[a-z]+\\s+)?(\\d{1,2})\\s*(?:a|al|-|hasta)\\s*(?:[a-z]+\\s+)?(\\d{1,2})\\s+de\\s+(${mesesKeys})(?:\\s+de)?\\s*(\\d{4})?`));
+  if(mRangoMismoMes){
+    const d1 = Number(mRangoMismoMes[1]);
+    const d2 = Number(mRangoMismoMes[2]);
+    const mes = mesesMap[mRangoMismoMes[3]];
+    const y = mRangoMismoMes[4] || anio;
+    if(d1 <= d2){
+      return {
+        inicio: `${y}-${mes}-${String(d1).padStart(2,'0')}`,
+        fin: `${y}-${mes}-${String(d2).padStart(2,'0')}`,
+        dias: obtenerFechasRango(`${y}-${mes}-${String(d1).padStart(2,'0')}`, `${y}-${mes}-${String(d2).padStart(2,'0')}`)
+      };
+    }
+  }
+
+  const mParDias = norm.match(new RegExp(`(?:[a-z]+\\s+)?(\\d{1,2})\\s*(?:y|,|e)\\s*(?:[a-z]+\\s+)?(\\d{1,2})\\s+de\\s+(${mesesKeys})(?:\\s+de)?\\s*(\\d{4})?`));
+  if(mParDias){
+    const d1 = Number(mParDias[1]);
+    const d2 = Number(mParDias[2]);
+    const mes = mesesMap[mParDias[3]];
+    const y = mParDias[4] || anio;
+    const f1 = `${y}-${mes}-${String(d1).padStart(2,'0')}`;
+    const f2 = `${y}-${mes}-${String(d2).padStart(2,'0')}`;
+    return {
+      inicio: f1,
+      fin: d2 >= d1 ? f2 : f1,
+      dias: d2 >= d1 ? [f1, f2] : [f1]
+    };
+  }
+
+  const fUnica = parsearFecha(textoFecha, "", anio);
+  if(fUnica) return { inicio: fUnica, fin: fUnica, dias: [fUnica] };
+  return null;
+}
+
 function obtenerFechasRango(ini, fin){
   const lista = [];
   if(!ini) return lista;
@@ -1430,7 +1531,7 @@ function renderCalendar(){
         const isDone = (t.status === "managed");
         const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Cronograma";
         const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
-        const orgText = t.sender || "Cronograma Escuela";
+        const orgText = t.sender || "Cronograma Escolar";
 
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
@@ -1474,7 +1575,7 @@ async function sincronizarTodo(){
     const mapaEventos = new Map();
     let totalCronoLeidos = 0;
 
-    // 1. Leer Cronograma Escuela (Fuente Principal - se conservan TODOS los eventos válidos)
+    // 1. Leer Cronograma Escuela (Fuente Principal)
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
@@ -1495,7 +1596,6 @@ async function sincronizarTodo(){
         const prioCampo = extraerCampoFila(item, ["prioridad"], 7);
         const estCampo = extraerCampoFila(item, ["estado"], 8);
 
-        // Ignorar líneas de encabezado o vacías
         const titNorm = normalizarTexto(tit);
         if(!tit || titNorm === "actividad" || titNorm === "cronograma escuela carlos condell") return;
 
@@ -1506,12 +1606,10 @@ async function sincronizarTodo(){
         if(fVal){
           ultimaFechaValida = fVal;
         } else if(ultimaFechaValida && !fRaw){
-          // Si una fila compartida o continuación omitió la celda de fecha, hereda la última fecha válida
           fVal = ultimaFechaValida;
         }
         if(!fVal) return;
 
-        // Clave única por fila y actividad para no sobrescribir dos actividades del mismo día
         const clave = `${fVal}_${normalizarTexto(tit)}_${idx}`;
         const horaMatch = `${horaCampo} ${obsRaw}`.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         const horaFinal = horaMatch ? `${horaMatch[1].padStart(2,'0')}:${horaMatch[2]}` : "";
@@ -1543,7 +1641,7 @@ async function sincronizarTodo(){
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
-    // 2. Leer Agenda Principal y fusionar o agregar eventos propios de Agenda
+    // 2. Leer Agenda Principal y fusionar
     try{
       const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
       const dataA = await resA.json();
@@ -1614,6 +1712,7 @@ async function sincronizarTodo(){
     tasks = Array.from(mapaEventos.values());
     localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
     renderCalendar();
+    if(document.getElementById("view-mensual").classList.contains("active")) renderizarCalendarioMensual();
     if(statusBadge) statusBadge.textContent = `✅ Cronograma (${totalCronoLeidos}) + Agenda (${tasks.length} total)`;
   } finally {
     if(btn) btn.innerHTML = '<span>🔄 Sincronizar</span><span class="lock-tag">🔒</span>';
@@ -1764,7 +1863,6 @@ async function guardarEventoManual(){
   try{
     const envios = [];
 
-    // 1. Enviar a Agenda Principal
     envios.push(enviarPostSeguro(AGENDA_API_URL, {
       accion: (isEditing && filaAgenda) ? "editar_evento" : "crear_evento",
       fila: filaAgenda,
@@ -1779,7 +1877,6 @@ async function guardarEventoManual(){
       archivos: archivosManualesTemporales
     }));
 
-    // 2. Enviar a Cronograma Escuela
     if(isEditing && filaCrono){
       envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("editar_evento", {
         fila: filaCrono,
@@ -2220,10 +2317,113 @@ function cargarScriptExterno(url){
   });
 }
 
+function normalizarPropuestaIA(ev, anioRef){
+  const textoFechaRaw = String(ev.fecha || ev.fechaInicio || ev.rango || "").trim();
+  const rangoInfo = extraerRangoFechasDesdeTexto(textoFechaRaw, anioRef)
+    || extraerRangoFechasDesdeTexto(ev.fechaFin || "", anioRef);
+
+  const fechaIni = rangoInfo ? rangoInfo.inicio : (parsearFecha(textoFechaRaw, "", anioRef) || "");
+  const fechaFin = rangoInfo ? rangoInfo.fin : (parsearFecha(ev.fechaFin || textoFechaRaw, "", anioRef) || fechaIni);
+  const diasExpandidos = (fechaIni && fechaFin) ? obtenerFechasRango(fechaIni, fechaFin) : [];
+  const estadoFecha = evaluarCompletitudFecha(textoFechaRaw, fechaIni);
+
+  return {
+    asunto: String(ev.asunto || ev.actividad || ev.hito || "Hito Calendarizado").trim(),
+    fechaTexto: textoFechaRaw,
+    fecha: fechaIni,
+    fechaFin,
+    diasExpandidos,
+    fechaCompleta: estadoFecha.completa,
+    motivoFecha: estadoFecha.motivo,
+    fechaConfirmadaUsuario: false,
+    hora: String(ev.hora || "").trim(),
+    organizador: String(ev.organizador || ev.responsables || "Calendario Escolar").trim(),
+    prioridad: ["Alta","Media","Baja"].includes(ev.prioridad) ? ev.prioridad : "Media",
+    sintesis: String(ev.sintesis || ev.observaciones || "").trim(),
+    accion: String(ev.accion || ev.accionReq || "Registrar en cronograma").trim()
+  };
+}
+
+function actualizarFechaPropuestaIA(idx, nuevaFechaIni, esEdicionManual = true){
+  const item = eventosDetectadosIA[idx];
+  if(!item) return;
+  item.fecha = nuevaFechaIni;
+  if(!item.fechaFin || item.fechaFin < nuevaFechaIni){
+    item.fechaFin = nuevaFechaIni;
+  }
+  item.diasExpandidos = esFechaIsoValida(item.fecha)
+    ? obtenerFechasRango(item.fecha, item.fechaFin || item.fecha)
+    : [];
+  if(esEdicionManual && esFechaIsoValida(nuevaFechaIni)){
+    item.fechaConfirmadaUsuario = true;
+    item.fechaCompleta = true;
+    item.motivoFecha = "";
+  } else {
+    const chk = evaluarCompletitudFecha(item.fechaTexto, item.fecha);
+    item.fechaCompleta = chk.completa && item.fechaConfirmadaUsuario;
+    item.motivoFecha = chk.motivo;
+  }
+  renderizarListaEventosIA();
+}
+
+function actualizarFechaFinPropuestaIA(idx, nuevaFechaFin){
+  const item = eventosDetectadosIA[idx];
+  if(!item) return;
+  item.fechaFin = nuevaFechaFin || item.fecha;
+  if(esFechaIsoValida(item.fecha) && esFechaIsoValida(item.fechaFin)){
+    item.diasExpandidos = obtenerFechasRango(item.fecha, item.fechaFin);
+    if(item.fechaConfirmadaUsuario){
+      item.fechaCompleta = true;
+      item.motivoFecha = "";
+    }
+  }
+  renderizarListaEventosIA();
+}
+
+function renderizarListaEventosIA(){
+  const lista = document.getElementById("iaListaEventos");
+  if(!eventosDetectadosIA.length){
+    lista.innerHTML = "<div class='no-events'>No se detectaron eventos accionables.</div>";
+    return;
+  }
+
+  lista.innerHTML = eventosDetectadosIA.map((ev, idx) => {
+    const necesitaAtencion = !ev.fechaCompleta;
+    const textoAlerta = ev.motivoFecha || "Falta confirmar fecha completa (día, mes y año) para este hito.";
+    return `
+      <div class="ia-card ${necesitaAtencion ? 'fecha-faltante' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+          <b>📌 Hito ${idx + 1} ${ev.diasExpandidos.length > 1 ? `(${ev.diasExpandidos.length} días)` : ""}</b>
+          ${ev.fechaTexto ? `<span style="font-size:0.75rem;color:var(--text-light);font-weight:600">Texto: "${ev.fechaTexto}"</span>` : ""}
+        </div>
+        ${necesitaAtencion ? `
+          <div class="ia-alerta-fecha">⚠️ Fecha incompleta: ${textoAlerta}</div>
+        ` : ""}
+        <input class="form-input" value="${ev.asunto}" onchange="eventosDetectadosIA[${idx}].asunto=this.value">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">${necesitaAtencion ? '⚠️ Completa Fecha Inicio *' : 'Fecha Inicio'}</label>
+            <input type="date" class="form-input ${necesitaAtencion ? 'fecha-incompleta' : ''}" value="${ev.fecha}" onchange="actualizarFechaPropuestaIA(${idx}, this.value, true)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fecha Término</label>
+            <input type="date" class="form-input" value="${ev.fechaFin || ev.fecha}" onchange="actualizarFechaFinPropuestaIA(${idx}, this.value)">
+          </div>
+        </div>
+        <div class="grid-2">
+          <input type="time" class="form-input" value="${ev.hora}" onchange="eventosDetectadosIA[${idx}].hora=this.value">
+          <input class="form-input" value="${ev.organizador}" onchange="eventosDetectadosIA[${idx}].organizador=this.value">
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
 async function analizarPendientesIA(){
   if(!iaPendientes) return;
   const btn = document.getElementById("btnAnalizarSeguroIA");
   const st = document.getElementById("iaEstado");
+  const anioRef = document.getElementById("iaAnioReferencia").value || "2027";
   btn.disabled = true;
   st.style.display = "block";
   st.textContent = "⏳ Extrayendo texto localmente...";
@@ -2243,7 +2443,7 @@ async function analizarPendientesIA(){
           const content = await page.getTextContent();
           txt += " " + content.items.map(it => it.str).join(" ");
         }
-        partes.push({ text: `PDF (${nom}):\n${txt}` });
+        partes.push({ text: `Año de referencia: ${anioRef}\nPDF (${nom}):\n${txt}` });
       } else {
         await cargarScriptExterno("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
         const urlObj = URL.createObjectURL(b);
@@ -2251,33 +2451,29 @@ async function analizarPendientesIA(){
         const ret = await worker.recognize(urlObj);
         await worker.terminate();
         URL.revokeObjectURL(urlObj);
-        partes.push({ text: `Imagen (${nom}):\n${ret.data.text}` });
+        partes.push({ text: `Año de referencia: ${anioRef}\nImagen (${nom}):\n${ret.data.text}` });
       }
     }
 
-    st.textContent = "⚡ Analizando compromiso con IA...";
+    st.textContent = "⚡ Analizando hitos y fechas con IA...";
     const resp = await fetch(AGENDA_API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ accion: "analizar_con_gemini", acceso: atob("MjUwNzg="), partes })
+      body: JSON.stringify({ accion: "analizar_con_gemini", acceso: atob("MjUwNzg="), anioReferencia: anioRef, partes })
     });
     const data = await resp.json();
-    eventosDetectadosIA = data.eventos || [];
-    const lista = document.getElementById("iaListaEventos");
-    lista.innerHTML = eventosDetectadosIA.map((ev, idx) => `
-      <div class="ia-card">
-        <b>📌 Propuesta ${idx + 1}</b>
-        <input class="form-input" value="${ev.asunto || ''}" onchange="eventosDetectadosIA[${idx}].asunto=this.value">
-        <div class="grid-2">
-          <input type="date" class="form-input" value="${ev.fecha || formatDateKey(new Date())}" onchange="eventosDetectadosIA[${idx}].fecha=this.value">
-          <input type="time" class="form-input" value="${ev.hora || '09:00'}" onchange="eventosDetectadosIA[${idx}].hora=this.value">
-        </div>
-        <input class="form-input" value="${ev.organizador || 'UTP'}" onchange="eventosDetectadosIA[${idx}].organizador=this.value">
-      </div>
-    `).join("") || "<div class='no-events'>No se detectaron eventos accionables.</div>";
+    const rawEventos = Array.isArray(data.eventos) ? data.eventos : [];
+    eventosDetectadosIA = rawEventos.map(ev => normalizarPropuestaIA(ev, anioRef));
 
+    renderizarListaEventosIA();
     document.getElementById("iaContenedorResultados").style.display = "flex";
-    st.textContent = "✅ Análisis completado.";
+
+    const incompletos = eventosDetectadosIA.filter(e => !e.fechaCompleta).length;
+    if(incompletos > 0){
+      st.textContent = `⚠️ ${eventosDetectadosIA.length} hito(s) detectado(s): ${incompletos} requieren que completes/confirmes la fecha antes de agendar.`;
+    } else {
+      st.textContent = `✅ ${eventosDetectadosIA.length} hito(s) detectado(s) con fecha completa.`;
+    }
   }catch(e){
     st.textContent = "❌ Error: " + e.message;
   }finally{
@@ -2287,29 +2483,97 @@ async function analizarPendientesIA(){
 
 async function guardarEventosDetectadosIA(){
   const btn = document.getElementById("btnAgendarTodoIA");
+  const modoRango = document.getElementById("iaModoRango").value;
+  const anioRef = document.getElementById("iaAnioReferencia").value || "2027";
+  const st = document.getElementById("iaEstado");
+
+  const pendientesFecha = [];
+  eventosDetectadosIA.forEach((ev, idx) => {
+    const chk = evaluarCompletitudFecha(ev.fechaTexto, ev.fecha);
+    const listaFaltantes = [];
+    if(!esFechaIsoValida(ev.fecha)) listaFaltantes.push("fecha válida");
+    if(!chk.completa && !ev.fechaConfirmadaUsuario) listaFaltantes.push("confirmar fecha completa");
+    if(listaFaltantes.length > 0){
+      pendientesFecha.push(`Hito ${idx + 1} ("${ev.asunto}"): falta ${listaFaltantes.join(" y ")}.`);
+    }
+  });
+
+  if(pendientesFecha.length > 0){
+    renderizarListaEventosIA();
+    st.style.display = "block";
+    st.textContent = "⚠️ Completa las fechas marcadas antes de agendar: " + pendientesFecha.join(" ");
+    alert("Hay eventos sin fecha completa o sin confirmar:\n\n" + pendientesFecha.join("\n"));
+    return;
+  }
+
   btn.disabled = true;
   btn.textContent = "⏳ Guardando en Agenda y Cronograma...";
+
   try{
-    for(const ev of eventosDetectadosIA){
-      const fKey = parsearFecha(ev.fecha) || formatDateKey(new Date());
-      const hora = ev.hora || "09:00";
-      const baseDatos = {
-        fechaDoc: fKey,
-        fechaTermino: fKey,
-        hora,
-        asunto: ev.asunto || "Compromiso IA",
-        remitente: ev.organizador || "UTP",
-        prioridad: ev.prioridad || "Media",
-        sintesis: ev.sintesis || "",
-        accionReq: ev.accion || "Gestionar"
-      };
-      await Promise.all([
-        enviarPostSeguro(AGENDA_API_URL, { accion: "crear_evento", ...baseDatos }),
-        enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("crear_evento", baseDatos))
-      ]);
+    const nuevosLocales = [];
+    const envios = [];
+
+    for(const rawEv of eventosDetectadosIA){
+      const ev = normalizarPropuestaIA(rawEv, anioRef);
+      const dias = (modoRango === "expandir")
+        ? obtenerFechasRango(ev.fecha, ev.fechaFin || ev.fecha)
+        : [ev.fecha];
+
+      envios.push(enviarPostSeguro(AGENDA_API_URL, {
+        accion: "crear_evento",
+        fechaDoc: ev.fecha,
+        fechaTermino: modoRango === "inicio_fin" ? (ev.fechaFin || ev.fecha) : ev.fecha,
+        hora: ev.hora,
+        asunto: ev.asunto,
+        remitente: ev.organizador,
+        prioridad: ev.prioridad,
+        sintesis: ev.sintesis || ev.fechaTexto,
+        accionReq: ev.accion
+      }));
+
+      for(const dia of dias){
+        const datosDia = {
+          fechaDoc: dia,
+          fechaTermino: dia,
+          hora: ev.hora,
+          asunto: ev.asunto,
+          remitente: ev.organizador,
+          prioridad: ev.prioridad,
+          sintesis: ev.sintesis || ev.fechaTexto,
+          accionReq: ev.accion
+        };
+        envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("crear_evento", datosDia)));
+
+        nuevosLocales.push({
+          id: `ia_${dia}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+          groupId: `grp_${dia}_${normalizarTexto(ev.asunto)}`,
+          filaCrono: "",
+          filaAgenda: "",
+          date: dia,
+          startDate: ev.fecha,
+          endDate: ev.fechaFin || ev.fecha,
+          time: ev.hora,
+          timeMinutos: 500,
+          subject: ev.asunto,
+          sender: ev.organizador,
+          detail: ev.sintesis || ev.fechaTexto,
+          accion: ev.accion,
+          priority: ev.prioridad,
+          status: "pending",
+          respaldos: []
+        });
+      }
     }
+
+    await Promise.all(envios);
+
+    tasks = [...tasks, ...nuevosLocales];
+    localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
+    renderCalendar();
+    if(document.getElementById("view-mensual").classList.contains("active")) renderizarCalendarioMensual();
+
     cerrarModalIA();
-    setTimeout(() => sincronizarTodo(), 1200);
+    setTimeout(() => sincronizarTodo(), 1800);
   } finally {
     btn.disabled = false;
     btn.textContent = "💾 Agendar en Agenda y Cronograma";
