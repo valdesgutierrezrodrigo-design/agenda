@@ -38,6 +38,71 @@ body{
   flex-direction:column;
 }
 
+/* ===== PANTALLA DE BLOQUEO (EXCEPTO INTRANET) ===== */
+body.locked-mode .container,
+body.locked-mode .focus-btn,
+body.locked-mode #btnLockAgenda,
+body.locked-mode #dateDisplay{
+  filter:blur(14px);
+  pointer-events:none;
+  user-select:none;
+}
+
+.lock-screen-overlay{
+  position:fixed;
+  inset:0;
+  top:82px;
+  background:rgba(7,17,32,0.78);
+  backdrop-filter:blur(10px);
+  z-index:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1.5rem;
+}
+body:not(.locked-mode) .lock-screen-overlay{display:none;}
+
+.lock-card{
+  background:linear-gradient(145deg,#0F172A 0%,#1E293B 100%);
+  border:2px solid #D4AF37;
+  border-radius:16px;
+  padding:2.2rem 2rem;
+  max-width:410px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.65), 0 0 25px rgba(212,175,55,0.25);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.lock-icon{
+  width:64px;height:64px;
+  margin:0 auto;
+  border-radius:50%;
+  background:rgba(212,175,55,0.15);
+  border:2px solid #FDE047;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;
+}
+.lock-card h2{font-size:1.3rem;color:#FDE047;font-weight:700;}
+.lock-card p{font-size:0.86rem;color:#CBD5E1;line-height:1.4;}
+.lock-input{
+  width:100%;
+  padding:0.75rem 1rem;
+  border-radius:10px;
+  border:2px solid #38BDF8;
+  background:#091526;
+  color:#fff;
+  text-align:center;
+  font-size:1.4rem;
+  letter-spacing:6px;
+  font-weight:700;
+  outline:none;
+}
+.lock-input:focus{border-color:#FDE047;box-shadow:0 0 14px rgba(253,224,71,0.4);}
+.lock-error{color:#FCA5A5;font-size:0.84rem;font-weight:700;display:none;}
+
 /* ===== HEADER ===== */
 .header{
   background:linear-gradient(135deg,#071120 0%,#132746 100%);
@@ -48,7 +113,7 @@ body{
   box-shadow:0 4px 20px rgba(0,0,0,0.45);
   border-bottom:2px solid #D4AF37;
   position:relative;
-  z-index:50;
+  z-index:900;
   flex-wrap:wrap;
   gap:1rem;
 }
@@ -99,11 +164,7 @@ body{
   border:2px solid #FDE047;
 }
 .btn-header.date-btn{border-color:#38BDF8;}
-.btn-header.read-btn{border-color:#34D399;}
-.btn-header.read-btn.active-mode{background:#10B981;color:#fff;box-shadow:0 0 12px rgba(16,185,129,0.5);}
-.btn-header.admin-btn{border-color:#F87171;}
-.btn-header.admin-btn.active-mode{background:#EF4444;color:#fff;box-shadow:0 0 12px rgba(239,68,68,0.5);}
-
+.btn-header.lock-btn{border-color:#F87171;}
 .btn-header:hover{
   background:rgba(255,255,255,0.2);
   transform:translateY(-2px);
@@ -124,8 +185,8 @@ body{
 .btn-low{background:#fff;color:#059669;border:2px solid var(--low);}
 .btn-low:hover{background:var(--low);color:#fff;}
 
-/* ===== MENÚ GESTIÓN DESPLEGABLE ===== */
-.gestion-dropdown{position:relative;}
+/* ===== MENÚ GESTIÓN / INTRANET DESPLEGABLE (SIEMPRE ACCESIBLE) ===== */
+.gestion-dropdown{position:relative;z-index:950;}
 .gestion-menu-panel{
   position:absolute;
   top:calc(100% + 8px);
@@ -141,7 +202,7 @@ body{
   display:none;
   flex-direction:column;
   gap:0.25rem;
-  z-index:200;
+  z-index:960;
 }
 .gestion-menu-panel.open{display:flex;}
 .gestion-menu-item{
@@ -181,7 +242,7 @@ body{
 
 .container.focus-active{grid-template-columns:minmax(0, 1fr);}
 
-/* ===== SIDEBAR CON TODOS LOS BOTONES JUNTOS ===== */
+/* ===== SIDEBAR ===== */
 .sidebar{
   background:var(--card);
   border-radius:var(--radius);
@@ -270,16 +331,19 @@ body{
 .search-item{padding:0.55rem 0.75rem;border-bottom:1px solid var(--border);cursor:pointer;font-size:0.82rem;}
 .search-item:hover{background:#EFF6FF;}
 
-/* ===== LUZ PERIMETRAL BRILLANTE EN AMBOS SENTIDOS ===== */
+/* ===== LUZ PERIMETRAL LED NEÓN BRILLANTE (EN AMBOS SENTIDOS) ===== */
 .main-wrapper{
   position:relative;
-  padding:6px;
-  border-radius:calc(var(--radius) + 6px);
+  padding:8px;
+  border-radius:calc(var(--radius) + 8px);
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  background:#0F172A;
-  box-shadow:0 0 32px rgba(56,189,248,0.45), 0 0 18px rgba(250,204,21,0.3);
+  background:#060D1A;
+  box-shadow:
+    0 0 28px rgba(0, 217, 245, 0.55),
+    0 0 50px rgba(255, 184, 0, 0.35),
+    inset 0 0 18px rgba(255, 255, 255, 0.25);
   min-width:0;
 }
 
@@ -288,23 +352,22 @@ body{
   position:absolute;
   top:50%;
   left:50%;
-  width:280%;
-  height:280%;
+  width:260%;
+  height:260%;
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 15deg,
-    #FF2A5F 45deg,
-    #FFB800 80deg,
-    #00F5A0 115deg,
-    #00D9F5 150deg,
-    #A855F7 185deg,
-    transparent 215deg,
+    transparent 230deg,
+    #0284C7 265deg,
+    #00F5FF 295deg,
+    #FFFFFF 315deg,
+    #FACC15 335deg,
+    #FF5500 352deg,
     transparent 360deg
   );
-  animation:spinClockwise 16s linear infinite;
+  animation:spinClockwise 6.5s linear infinite;
   z-index:0;
-  filter:brightness(1.5) saturate(1.8);
+  filter:saturate(1.9) contrast(1.35);
 }
 
 .main-wrapper::after{
@@ -312,23 +375,23 @@ body{
   position:absolute;
   top:50%;
   left:50%;
-  width:280%;
-  height:280%;
+  width:260%;
+  height:260%;
   background:conic-gradient(
     from 180deg,
     transparent 0deg,
-    transparent 20deg,
-    #38BDF8 55deg,
-    #FDE047 95deg,
-    #34D399 135deg,
-    #F43F5E 175deg,
-    transparent 210deg,
+    transparent 235deg,
+    #9333EA 270deg,
+    #FF1E56 300deg,
+    #FFFFFF 318deg,
+    #00FF9D 338deg,
+    #00D9F5 354deg,
     transparent 360deg
   );
-  animation:spinCounterClockwise 16s linear infinite;
+  animation:spinCounterClockwise 8.5s linear infinite;
   z-index:0;
-  mix-blend-mode:screen;
-  filter:brightness(1.5) saturate(1.7);
+  mix-blend-mode:lighter;
+  filter:saturate(1.9) contrast(1.3);
 }
 
 @keyframes spinClockwise{
@@ -347,7 +410,7 @@ body{
   border-radius:var(--radius);
   padding:1.3rem 1.4rem;
   z-index:1;
-  box-shadow:var(--shadow-lg);
+  box-shadow:0 0 18px rgba(0,0,0,0.45);
   flex:1;
   display:flex;
   flex-direction:column;
@@ -368,17 +431,18 @@ body{
 }
 .calendar-title{font-size:1.35rem;font-weight:700;color:var(--text)}
 
-.mode-banner{
-  font-size:0.8rem;
+.sync-badge{
+  font-size:0.78rem;
   font-weight:700;
   padding:0.25rem 0.65rem;
   border-radius:6px;
   display:inline-flex;
   align-items:center;
   gap:0.35rem;
+  background:#D1FAE5;
+  color:#065F46;
+  border:1px solid #34D399;
 }
-.mode-banner.read{background:#D1FAE5;color:#065F46;border:1px solid #34D399;}
-.mode-banner.admin{background:#FEE2E2;color:#991B1B;border:1px solid #F87171;}
 
 /* ===== CALENDAR GRID 100% SIMÉTRICO ===== */
 .calendar-grid{
@@ -659,6 +723,7 @@ body{
 @media(max-width:700px){
   .calendar-grid{grid-template-columns:minmax(0, 1fr)}
   .header{flex-direction:column;gap:0.8rem;text-align:center}
+  .lock-screen-overlay{top:130px;}
 }
 
 /* ===== MODAL ===== */
@@ -773,7 +838,19 @@ body{
 }
 </style>
 </head>
-<body>
+<body class="locked-mode">
+
+<!-- PANTALLA DE BLOQUEO DE AGENDA (DEJA LIBRE GESTIÓN / INTRANET) -->
+<div class="lock-screen-overlay" id="lockScreenOverlay">
+  <div class="lock-card">
+    <div class="lock-icon">🔐</div>
+    <h2>Agenda Protegida</h2>
+    <p>Ingresa tu clave de acceso para visualizar y gestionar la Agenda y el Cronograma Escolar.<br><small style="color:#94A3B8">El menú <b>Gestión (Intranet)</b> permanece disponible arriba.</small></p>
+    <input type="password" class="lock-input" id="lockPasswordInput" placeholder="•••••" autocomplete="off" onkeydown="if(event.key==='Enter') verificarClaveGlobal()">
+    <div class="lock-error" id="lockErrorMsg">Clave incorrecta. Intenta nuevamente.</div>
+    <button type="button" class="btn btn-primary" style="width:100%;padding:0.7rem;font-size:0.95rem" onclick="verificarClaveGlobal()">🔓 Desbloquear Agenda</button>
+  </div>
+</div>
 
 <header class="header">
   <div class="header-left">
@@ -805,17 +882,17 @@ body{
     </div>
     <div class="header-title">
       <h1>Agenda Carlos Condell</h1>
-      <p>San Bernardo • RBD 25078</p>
+      <p>San Bernardo • Unidad Técnico-Pedagógica</p>
     </div>
   </div>
   <div class="header-right">
-    <button class="btn btn-header read-btn active-mode" id="btnReadMode" onclick="setReadMode()">📖 Lectura</button>
-    <button class="btn btn-header admin-btn" id="btnAdminMode" onclick="promptAdminMode()">🔐 Admin</button>
+    <!-- INTRANET / GESTIÓN SIEMPRE DISPONIBLE -->
     <div class="gestion-dropdown" id="gestionDropdown">
-      <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión ▾</button>
+      <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión (Intranet) ▾</button>
       <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
     </div>
-    <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Jueves, 3 Dic 2026</button>
+    <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Hoy</button>
+    <button class="btn btn-header lock-btn" id="btnLockAgenda" onclick="bloquearAgenda()" title="Bloquear Agenda">🔒 Bloquear</button>
   </div>
 </header>
 
@@ -825,10 +902,9 @@ body{
     <div>
       <div class="clock-card" style="margin-bottom:0.85rem">
         <div class="clock-time" id="clockTime">00:00<span class="clock-seconds">:00</span></div>
-        <div class="clock-date" id="clockDate">Jueves, 3 de diciembre de 2026</div>
+        <div class="clock-date" id="clockDate">Cargando fecha...</div>
       </div>
 
-      <!-- TODOS LOS BOTONES JUNTOS EN UN SOLO BLOQUE -->
       <div class="sidebar-buttons-group">
         <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)">📅 Vista Semanal</button>
         <button class="nav-item" data-view="mensual" onclick="switchView('mensual', this)">📆 Calendario Mensual</button>
@@ -836,7 +912,7 @@ body{
         <button class="nav-item" data-view="bitacora" onclick="switchView('bitacora', this)">📋 Bitácora General</button>
         <button class="nav-item btn-nuevo" onclick="abrirModalNuevo()">➕ Nuevo Evento</button>
         <button class="nav-item btn-ia" onclick="abrirModalIA()">✨ Asistente AIA</button>
-        <button class="nav-item btn-sync" id="btnSync" onclick="sincronizarDesdeSheets()">🔄 Sincronizar</button>
+        <button class="nav-item btn-sync" id="btnSync" onclick="sincronizarTodo()">🔄 Sincronizar</button>
         <button class="nav-item btn-backup" onclick="descargarRespaldoJSON()">💾 Respaldo</button>
       </div>
     </div>
@@ -858,7 +934,7 @@ body{
         <div class="calendar-header">
           <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap">
             <h2 class="calendar-title" id="weekRangeTitle">Semana</h2>
-            <span class="mode-banner read" id="modeIndicator">📖 Modo Lectura</span>
+            <span class="sync-badge" id="cronoSyncStatus">🔗 Agenda + Cronograma Vinculados</span>
           </div>
           <div style="display:flex;gap:0.5rem">
             <button class="btn btn-secondary" onclick="changeWeek(-7)">◀ Ant</button>
@@ -869,7 +945,7 @@ body{
         <div class="calendar-grid" id="calendarGrid"></div>
       </div>
 
-      <!-- VISTA CALENDARIO MENSUAL (CON FESTIVOS DE CHILE 2026-2027) -->
+      <!-- VISTA CALENDARIO MENSUAL -->
       <div id="view-mensual" class="secondary-view">
         <div class="calendar-header">
           <div>
@@ -891,7 +967,7 @@ body{
         <div class="cal-grid-month" id="calMensualGrid"></div>
       </div>
 
-      <!-- VISTA PANEL TÉCNICO (BIBLIOTECA GOOGLE DRIVE A-Z) -->
+      <!-- VISTA PANEL TÉCNICO -->
       <div id="view-tecnico" class="secondary-view">
         <div class="calendar-header">
           <div>
@@ -905,7 +981,7 @@ body{
           </div>
         </div>
         <div style="display:flex;gap:0.6rem;margin-bottom:0.85rem;align-items:center">
-          <input type="text" id="biblioFiltroInput" class="form-input" placeholder="🔍 Filtrar por nombre, archivo, tipo (pdf/word/excel), color o fecha..." oninput="renderizarBibliotecaPanelTecnico()">
+          <input type="text" id="biblioFiltroInput" class="form-input" placeholder="🔍 Filtrar por nombre, archivo, tipo (pdf/word/excel)..." oninput="renderizarBibliotecaPanelTecnico()">
           <span id="biblioMatchCount" style="font-weight:700;font-size:0.84rem;color:var(--primary);white-space:nowrap">0 botón(es)</span>
         </div>
         <div class="biblio-list" id="biblioGridContainer"></div>
@@ -934,23 +1010,6 @@ body{
 
 <button class="focus-btn" onclick="toggleFocus()" title="Alternar Modo Enfoque">🎯</button>
 
-<!-- MODAL CLAVE ADMINISTRADOR (25078) -->
-<div class="modal-overlay" id="modalPinOverlay" style="z-index:2500">
-  <div class="modal" style="max-width:380px">
-    <div class="modal-header">
-      <h3 class="modal-title" id="pinModalTitulo">🔐 Acceso Protegido</h3>
-      <button class="modal-close" onclick="cerrarModalPin()">✕</button>
-    </div>
-    <p id="pinModalDescripcion" style="font-size:0.88rem;color:var(--text-light)">Ingresa clave de acceso:</p>
-    <input type="password" class="form-input" id="pinModalInput" placeholder="•••••" style="text-align:center;font-size:1.3rem;letter-spacing:4px;font-weight:700" onkeydown="if(event.key==='Enter') confirmarModalPin()">
-    <div id="pinModalError" style="display:none;color:var(--urgent);font-size:0.84rem;font-weight:700;text-align:center">❌ Clave incorrecta. Intenta nuevamente.</div>
-    <div class="modal-actions">
-      <button type="button" class="btn btn-secondary" onclick="cerrarModalPin()">Cancelar</button>
-      <button type="button" class="btn btn-urgent" onclick="confirmarModalPin()">🔓 Ingresar</button>
-    </div>
-  </div>
-</div>
-
 <!-- MODAL DETALLE DE EVENTO -->
 <div class="modal-overlay" id="modalDetailOverlay">
   <div class="modal">
@@ -963,17 +1022,17 @@ body{
       <button class="modal-close" onclick="closeDetailModal()">✕</button>
     </div>
     <div class="grid-2">
-      <div class="form-group"><span class="form-label">Convocante</span><div id="dtSender" style="background:#F8FAFC;padding:0.55rem;border-radius:8px;border:1px solid var(--border)">-</div></div>
+      <div class="form-group"><span class="form-label">Responsable / Convoca</span><div id="dtSender" style="background:#F8FAFC;padding:0.55rem;border-radius:8px;border:1px solid var(--border)">-</div></div>
       <div class="form-group"><span class="form-label">Fecha y Hora</span><div id="dtDateTime" style="background:#F8FAFC;padding:0.55rem;border-radius:8px;border:1px solid var(--border)">-</div></div>
     </div>
-    <div class="form-group"><span class="form-label">Síntesis</span><div id="dtDetail" style="background:#F8FAFC;padding:0.65rem;border-radius:8px;border:1px solid var(--border);white-space:pre-wrap">-</div></div>
+    <div class="form-group"><span class="form-label">Observaciones / Síntesis</span><div id="dtDetail" style="background:#F8FAFC;padding:0.65rem;border-radius:8px;border:1px solid var(--border);white-space:pre-wrap">-</div></div>
     <div class="form-group"><span class="form-label">Acción Requerida</span><div id="dtAccion" style="background:#EFF6FF;padding:0.65rem;border-radius:8px;border-left:4px solid var(--primary);white-space:pre-wrap">-</div></div>
     <div class="form-group" id="dtRespaldosContainer" style="display:none">
       <span class="form-label">Documentos Adjuntos</span>
       <div id="dtRespaldosList" style="display:flex;gap:0.5rem;flex-wrap:wrap"></div>
     </div>
     <div class="modal-actions" style="border-top:1px solid var(--border);padding-top:0.75rem;justify-content:space-between">
-      <button class="btn btn-urgent" onclick="eliminarEventoActual()">🗑️ Eliminar</button>
+      <button class="btn btn-urgent" onclick="eliminarEventoActual()">🗑️ Eliminar de Ambos</button>
       <div style="display:flex;gap:0.5rem">
         <button class="btn btn-secondary" onclick="prepararEdicionActual()">✏️ Editar</button>
         <button class="btn btn-low" id="btnToggleRealizado" onclick="toggleRealizadoActual(true)">✓ Realizado</button>
@@ -982,15 +1041,15 @@ body{
   </div>
 </div>
 
-<!-- MODAL NUEVO / EDITAR EVENTO -->
+<!-- MODAL NUEVO / EDITAR EVENTO (VINCULADO A AGENDA Y CRONOGRAMA) -->
 <div class="modal-overlay" id="modalAssistantOverlay">
   <div class="modal">
     <div class="modal-header">
-      <h3 class="modal-title" id="modalTitleStr">➕ Nuevo Evento Laboral</h3>
+      <h3 class="modal-title" id="modalTitleStr">➕ Nuevo Evento (Agenda + Cronograma)</h3>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="form-group">
-      <label class="form-label">Asunto / Compromiso *</label>
+      <label class="form-label">Actividad / Compromiso *</label>
       <input type="text" class="form-input" id="fAsunto" placeholder="Ej: Reunión UTP, Consejo de Profesores...">
     </div>
     <div class="grid-2">
@@ -998,8 +1057,8 @@ body{
       <div class="form-group"><label class="form-label">Fecha Término</label><input type="date" class="form-input" id="fFechaFin"></div>
     </div>
     <div class="grid-2">
-      <div class="form-group"><label class="form-label">Hora *</label><input type="time" class="form-input" id="fHora" value="09:00"></div>
-      <div class="form-group"><label class="form-label">Organiza / Convoca</label><input type="text" class="form-input" id="fOrganizador" placeholder="Ej: Dirección, UTP, SLEP..."></div>
+      <div class="form-group"><label class="form-label">Hora</label><input type="time" class="form-input" id="fHora" value="09:00"></div>
+      <div class="form-group"><label class="form-label">Responsables / Convoca</label><input type="text" class="form-input" id="fOrganizador" placeholder="Ej: Dirección, UTP, Docentes..."></div>
     </div>
     <div class="form-group">
       <label class="form-label">Prioridad</label>
@@ -1009,28 +1068,28 @@ body{
         <div class="priority-option Baja" id="prioBaja" onclick="selectPriority('Baja')">🟢 Baja</div>
       </div>
     </div>
-    <div class="form-group"><label class="form-label">Síntesis</label><textarea class="form-textarea" id="fDetalle"></textarea></div>
+    <div class="form-group"><label class="form-label">Observaciones / Síntesis</label><textarea class="form-textarea" id="fDetalle"></textarea></div>
     <div class="form-group"><label class="form-label">Acción Requerida</label><textarea class="form-textarea" id="fAccion"></textarea></div>
     <div class="form-group">
-      <label class="form-label">📎 Respaldos (PDF o imágenes)</label>
+      <label class="form-label">📎 Respaldos (PDF o imágenes para Agenda)</label>
       <input type="file" id="fArchivos" multiple accept="image/*,application/pdf" onchange="procesarArchivosManuales(this)">
       <div id="listaArchivosManuales" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.35rem"></div>
     </div>
     <div class="modal-actions">
       <button type="button" class="btn btn-urgent" onclick="closeModal()">Cancelar</button>
-      <button type="button" id="btnGuardarEvento" class="btn btn-primary" onclick="guardarEventoManual()">💾 Guardar Evento</button>
+      <button type="button" id="btnGuardarEvento" class="btn btn-primary" onclick="guardarEventoManual()">💾 Guardar en Agenda y Cronograma</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL ASISTENTE AIA (OCR LOCAL + GROQ) -->
+<!-- MODAL ASISTENTE AIA (OCR LOCAL + GROQ -> AGENDA + CRONOGRAMA) -->
 <div class="modal-overlay" id="modalIAOverlay">
   <div class="modal" style="max-width:680px">
     <div class="modal-header">
       <h3 class="modal-title">✨ Asistente AIA (OCR Local + Groq)</h3>
       <button class="modal-close" onclick="cerrarModalIA()">✕</button>
     </div>
-    <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y extrae propuestas de eventos.</p>
+    <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y agenda propuestas en <b>Agenda</b> y <b>Cronograma</b> simultáneamente.</p>
     <input type="file" id="inputArchivoIA" accept="image/*,application/pdf" multiple style="display:none" onchange="procesarArchivoSeleccionado(this)">
     <div style="display:flex;gap:0.6rem">
       <button type="button" class="btn btn-secondary" style="flex:1" onclick="document.getElementById('inputArchivoIA').click()">📁 1. Cargar Archivo(s)</button>
@@ -1041,7 +1100,7 @@ body{
     <div id="iaEstado" style="display:none;font-size:0.85rem;background:#FEF3C7;padding:0.5rem 0.75rem;border-radius:8px;color:#92400E;font-weight:600"></div>
     <div id="iaContenedorResultados" style="display:none;flex-direction:column;gap:0.65rem">
       <div id="iaListaEventos" style="display:flex;flex-direction:column;gap:0.65rem;max-height:320px;overflow-y:auto"></div>
-      <button type="button" id="btnAgendarTodoIA" class="btn btn-low" onclick="guardarEventosDetectadosIA()">💾 Agendar Propuesta en Agenda</button>
+      <button type="button" id="btnAgendarTodoIA" class="btn btn-low" onclick="guardarEventosDetectadosIA()">💾 Agendar en Agenda y Cronograma</button>
     </div>
   </div>
 </div>
@@ -1120,12 +1179,46 @@ body{
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqrexVeiBqxvqyaV5xEtuyzpJVPivCrBX/exec";
+const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 
-const CLAVE_ADMIN = "25078";
-let esModoAdmin = false;
+/* ===== VALIDACIÓN DE CONTRASEÑA OCULTA (SHA-256) ===== */
+const ACCESS_HASH = "e6a41b7a79f49e8a9c5a2c61bb4c6684f840d5370f74b3178a944eb1742c557b";
+let agendaDesbloqueada = false;
+
+async function sha256Hex(texto){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verificarClaveGlobal(){
+  const inp = document.getElementById("lockPasswordInput");
+  const err = document.getElementById("lockErrorMsg");
+  const val = inp.value.trim();
+  if(!val) return;
+  const h = await sha256Hex(val);
+  if(h === ACCESS_HASH){
+    agendaDesbloqueada = true;
+    sessionStorage.setItem("agenda_condell_auth", "1");
+    document.body.classList.remove("locked-mode");
+    inp.value = "";
+    err.style.display = "none";
+    renderCalendar();
+    sincronizarTodo();
+  } else {
+    err.style.display = "block";
+    inp.value = "";
+    inp.focus();
+  }
+}
+
+function bloquearAgenda(){
+  agendaDesbloqueada = false;
+  sessionStorage.removeItem("agenda_condell_auth");
+  document.body.classList.add("locked-mode");
+  setTimeout(() => document.getElementById("lockPasswordInput").focus(), 80);
+}
 
 const holidaysChile = {
   "2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo",
@@ -1140,7 +1233,7 @@ const holidaysChile = {
   "2027-12-08": "Inmaculada Concepción", "2027-12-25": "Navidad"
 };
 
-let tasks = JSON.parse(localStorage.getItem("agenda_carlos_condell_local") || "[]");
+let tasks = JSON.parse(localStorage.getItem("agenda_carlos_condell_unified_cache") || "[]");
 let eventosEliminados = JSON.parse(localStorage.getItem("agenda_carlos_condell_eliminados") || "[]");
 let documentosBiblioteca = JSON.parse(localStorage.getItem("agenda_panel_tecnico_drive_cache") || "[]");
 
@@ -1157,7 +1250,7 @@ let archivosExistentesEnEdicion = [];
 let grupoVisorActual = null;
 let indiceArchivoVisorActual = 0;
 
-/* ===== UTILIDADES DE FECHA Y TEXTO ===== */
+/* ===== UTILIDADES DE FECHA (SOPORTA ISO, SLASH Y TEXTO EN ESPAÑOL) ===== */
 function formatDateKey(d){
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,'0') + "-" + String(d.getDate()).padStart(2,'0');
 }
@@ -1173,11 +1266,26 @@ function normalizarTexto(txt){
 function parsearFecha(str){
   if(!str) return null;
   if(str instanceof Date) return formatDateKey(str);
-  str = String(str).trim();
-  const mIso = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+  const s = String(str).trim();
+
+  const mIso = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
   if(mIso) return `${mIso[1]}-${mIso[2].padStart(2,'0')}-${mIso[3].padStart(2,'0')}`;
-  const mSlash = str.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+
+  const mSlash = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
   if(mSlash) return `${mSlash[3]}-${mSlash[2].padStart(2,'0')}-${mSlash[1].padStart(2,'0')}`;
+
+  const mesesMap = {
+    enero:"01", febrero:"02", marzo:"03", abril:"04", mayo:"05", junio:"06",
+    julio:"07", agosto:"08", septiembre:"09", setiembre:"09", octubre:"10", noviembre:"11", diciembre:"12"
+  };
+  const norm = normalizarTexto(s);
+  const mTexto = norm.match(/(\d{1,2})\s+de\s+([a-z]+)(?:\s+de)?\s+(\d{4})/);
+  if(mTexto && mesesMap[mTexto[2]]){
+    return `${mTexto[3]}-${mesesMap[mTexto[2]]}-${mTexto[1].padStart(2,'0')}`;
+  }
+
+  const dt = new Date(s);
+  if(!isNaN(dt.getTime())) return formatDateKey(dt);
   return null;
 }
 function obtenerFechasRango(ini, fin){
@@ -1214,79 +1322,10 @@ function updateLiveClock(){
 setInterval(updateLiveClock, 1000);
 updateLiveClock();
 
-/* ===== CONTROL DE MODO LECTURA / ADMIN ===== */
-let pinCallbackActual = null;
-let pinClaveEsperada = "";
-
-function pedirClaveEnModal(titulo, desc, clave, onOk){
-  pinClaveEsperada = clave;
-  pinCallbackActual = onOk;
-  document.getElementById("pinModalTitulo").textContent = titulo;
-  document.getElementById("pinModalDescripcion").textContent = desc;
-  const inp = document.getElementById("pinModalInput");
-  inp.value = "";
-  document.getElementById("pinModalError").style.display = "none";
-  document.getElementById("modalPinOverlay").classList.add("active");
-  setTimeout(()=>inp.focus(), 60);
-}
-function cerrarModalPin(){
-  document.getElementById("modalPinOverlay").classList.remove("active");
-  pinCallbackActual = null;
-}
-function confirmarModalPin(){
-  const inp = document.getElementById("pinModalInput");
-  if(inp.value.trim() === pinClaveEsperada){
-    const cb = pinCallbackActual;
-    cerrarModalPin();
-    if(cb) cb();
-  } else {
-    document.getElementById("pinModalError").style.display = "block";
-    inp.value = "";
-    inp.focus();
-  }
-}
-
-function setReadMode(){
-  esModoAdmin = false;
-  document.getElementById("btnReadMode").classList.add("active-mode");
-  document.getElementById("btnAdminMode").classList.remove("active-mode");
-  const ind = document.getElementById("modeIndicator");
-  ind.className = "mode-banner read";
-  ind.textContent = "📖 Modo Lectura";
-  renderCalendar();
-}
-
-function promptAdminMode(){
-  if(esModoAdmin) return;
-  pedirClaveEnModal("🔐 Acceso Administrador", "Ingresa clave RBD (25078) para editar o eliminar:", CLAVE_ADMIN, ()=>{
-    esModoAdmin = true;
-    document.getElementById("btnAdminMode").classList.add("active-mode");
-    document.getElementById("btnReadMode").classList.remove("active-mode");
-    const ind = document.getElementById("modeIndicator");
-    ind.className = "mode-banner admin";
-    ind.textContent = "🔓 Modo Administrador Activo";
-    renderCalendar();
-  });
-}
-
-function ejecutarConClaveAdmin(fn){
-  if(esModoAdmin){ fn(); return; }
-  pedirClaveEnModal("🔐 Acceso Administrador", "Ingresa clave RBD (25078) para continuar:", CLAVE_ADMIN, ()=>{
-    esModoAdmin = true;
-    document.getElementById("btnAdminMode").classList.add("active-mode");
-    document.getElementById("btnReadMode").classList.remove("active-mode");
-    const ind = document.getElementById("modeIndicator");
-    ind.className = "mode-banner admin";
-    ind.textContent = "🔓 Modo Administrador Activo";
-    renderCalendar();
-    fn();
-  });
-}
-
-/* ===== MENÚ GESTIÓN ===== */
+/* ===== MENÚ GESTIÓN / INTRANET (ACCESIBLE SIEMPRE) ===== */
 const GESTION_BASE = [
-  { icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
   { icon: "📅", nombre: "CRONOGRAMA ESCUELA", url: "https://docs.google.com/spreadsheets/d/1_aqo98x_q2YSwZynTorhcqM7U7P6LZbZFBI0FdO58B8/edit?gid=0#gid=0", base: true },
+  { icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
   { icon: "📓", nombre: "Bitácora ECCC", url: "https://docs.google.com/spreadsheets/d/1Br1o2RDQQzvCXru2vSGlmhib-MXVTpvQCVHAo3o0yEI/edit", base: true },
   { icon: "📘", nombre: "LECCIONARIOS_A", url: "https://docs.google.com/spreadsheets/d/10K6uzbyuKpRTJsIGi6i23gM4kVPwxGXsWlaS3fWArfo/edit", base: true },
   { icon: "📘", nombre: "LECCIONARIOS_B", url: "https://docs.google.com/spreadsheets/d/1hpL0fFKeF4bFW2cfw4YkPVibvdpJmd4dZgRW54a5pHA/edit", base: true },
@@ -1304,10 +1343,10 @@ function toggleMenuGestion(e){
       <span class="gestion-item-label">${it.icon || "🔗"} ${it.nombre}</span>
       ${!it.base ? `<button class="gestion-item-del" onclick="event.preventDefault();event.stopPropagation();eliminarItemGestion('${it.id}')">✕</button>` : ""}
     </a>
-  `).join("") + `
+  `).join("") + (agendaDesbloqueada ? `
     <hr class="gestion-divider">
     <button class="btn btn-primary" style="width:100%;font-size:0.82rem;padding:0.4rem" onclick="document.getElementById('gestionMenuPanel').classList.remove('open');document.getElementById('modalGestionAddOverlay').classList.add('active')">➕ Agregar Enlace</button>
-  `;
+  ` : "");
   panel.classList.toggle("open");
 }
 
@@ -1363,7 +1402,7 @@ function renderCalendar(){
     const hol = holidaysChile[key];
     const isToday = (key === todayKey);
     const dayTasks = tasks
-      .filter(t => t.date === key && (t.category || "Laboral").toLowerCase() === "laboral")
+      .filter(t => t.date === key)
       .sort((a,b) => (a.timeMinutos || 9999) - (b.timeMinutos || 9999));
 
     let cardsHtml = "";
@@ -1373,9 +1412,9 @@ function renderCalendar(){
       cardsHtml = dayTasks.map(t => {
         const prio = t.priority || "Media";
         const isDone = (t.status === "managed");
-        const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Crono";
+        const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Cronograma";
         const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
-        const orgText = t.sender || "General";
+        const orgText = t.sender || "Cronograma Escolar";
 
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
@@ -1383,10 +1422,8 @@ function renderCalendar(){
               <div class="event-title">${isDone ? '✓ ' : ''}${t.subject}${clipTag}</div>
               <div class="admin-card-actions" onclick="event.stopPropagation()">
                 <button class="icon-action-btn check-btn ${isDone ? 'done' : ''}" onclick="toggleRealizadoDirecto('${t.id}')" title="Realizado / Pendiente">✓</button>
-                ${esModoAdmin ? `
-                  <button class="icon-action-btn edit-btn" onclick="abrirEdicionPorId('${t.id}')" title="Editar">✏️</button>
-                  <button class="icon-action-btn del-btn" onclick="eliminarPorId('${t.id}')" title="Eliminar">🗑️</button>
-                ` : ""}
+                <button class="icon-action-btn edit-btn" onclick="abrirEdicionPorId('${t.id}')" title="Editar en Agenda y Cronograma">✏️</button>
+                <button class="icon-action-btn del-btn" onclick="eliminarPorId('${t.id}')" title="Eliminar de Agenda y Cronograma">🗑️</button>
               </div>
             </div>
             <div class="event-info-row">
@@ -1410,92 +1447,43 @@ function renderCalendar(){
   }).join("");
 }
 
-/* ===== SINCRONIZACIÓN BIDIRECCIONAL CON SHEETS Y CRONOGRAMA ===== */
-async function sincronizarDesdeSheets(){
+/* ===== SINCRONIZACIÓN UNIFICADA: CRONOGRAMA ESCUELA + AGENDA PRINCIPAL ===== */
+async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
+  const statusBadge = document.getElementById("cronoSyncStatus");
   if(btn) btn.textContent = "⏳ Sincronizando...";
+  if(statusBadge) statusBadge.textContent = "⏳ Sincronizando Cronograma y Agenda...";
+
   try{
-    const vistos = new Set();
-    const remoteTasks = [];
+    const mapaEventos = new Map();
 
-    try{
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      const rawRows = Array.isArray(data) ? data : (data.datos || []);
-      rawRows.forEach((row, idx) => {
-        const filaNum = row.fila || (Array.isArray(row) ? row[0] : (idx + 2));
-        const asunto = String(row.asunto || (Array.isArray(row) ? row[4] : "(Sin asunto)")).trim();
-        const fDoc = row.fechaDoc || (Array.isArray(row) ? row[1] : null);
-        const fValida = parsearFecha(fDoc);
-        if(!fValida) return;
-        const fFinValida = parsearFecha(row.fechaTermino) || fValida;
-
-        const claveUnica = `${fValida}_${normalizarTexto(asunto)}`;
-        if(eventosEliminados.some(e => e.clave === claveUnica || String(e.fila) === String(filaNum))) return;
-        if(vistos.has(claveUnica)) return;
-        vistos.add(claveUnica);
-
-        const horaRaw = String(row.hora || "").match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-        const horaFinal = horaRaw ? `${horaRaw[1].padStart(2,'0')}:${horaRaw[2]}` : "";
-        const mins = horaRaw ? (parseInt(horaRaw[1])*60 + parseInt(horaRaw[2])) : 9999;
-        const estado = String(row.estado || (Array.isArray(row) ? row[3] : "")).toLowerCase();
-        const isManaged = (estado === "finalizado" || estado === "gestionado" || estado === "realizado");
-
-        let adjuntos = [];
-        const rawResp = row.respaldos || (Array.isArray(row) ? row[8] : null);
-        if(rawResp){
-          try{ adjuntos = typeof rawResp === "string" ? JSON.parse(rawResp) : rawResp; }
-          catch(e){ adjuntos = [{ url: String(rawResp), nombre: "Documento" }]; }
-        }
-
-        const rango = obtenerFechasRango(fValida, fFinValida);
-        rango.forEach((dia, rIdx) => {
-          remoteTasks.push({
-            id: `remote_${filaNum}_${rIdx}`,
-            groupId: `remote_grp_${filaNum}`,
-            fila: filaNum,
-            origen: "agenda",
-            date: dia,
-            startDate: fValida,
-            endDate: fFinValida,
-            time: horaFinal,
-            timeMinutos: mins,
-            subject: asunto,
-            sender: row.remitente || (Array.isArray(row) ? row[5] : "General"),
-            detail: row.sintesis || (Array.isArray(row) ? row[6] : ""),
-            accion: row.accionReq || (Array.isArray(row) ? row[7] : ""),
-            priority: row.prioridad || (Array.isArray(row) ? row[2] : "Media"),
-            category: "Laboral",
-            status: isManaged ? "managed" : "pending",
-            respaldos: Array.isArray(adjuntos) ? adjuntos : [adjuntos]
-          });
-        });
-      });
-    }catch(e){ console.warn("Sync principal:", e); }
-
-    const eventosCrono = [];
+    // 1. Leer Cronograma Escuela (Fuente Principal)
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
       const listaC = Array.isArray(dataC) ? dataC : (dataC.datos || dataC.eventos || []);
+
       listaC.forEach((item, idx) => {
         const fVal = parsearFecha(item.fecha);
         const tit = String(item.titulo || item.actividad || "").trim();
         if(!fVal || !tit) return;
+
         const clave = `${fVal}_${normalizarTexto(tit)}`;
-        if(vistos.has(clave) || eventosEliminados.some(e => e.clave === clave)) return;
-        vistos.add(clave);
+        if(eventosEliminados.some(e => e.clave === clave)) return;
 
         const horaRaw = String(item.hora || item.observaciones || "").match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         const horaFinal = horaRaw ? `${horaRaw[1].padStart(2,'0')}:${horaRaw[2]}` : "";
         const mins = horaRaw ? (parseInt(horaRaw[1])*60 + parseInt(horaRaw[2])) : 500;
         const filaCrono = item.fila || (idx + 2);
+        const estadoStr = normalizarTexto(item.estado || "");
+        const isDone = (estadoStr === "realizado" || estadoStr === "finalizado" || estadoStr === "gestionado");
+        const partesObs = String(item.observaciones || "").split("|").map(s => s.trim());
 
-        eventosCrono.push({
-          id: `crono_${filaCrono}_${idx}`,
-          groupId: `crono_grp_${filaCrono}`,
+        mapaEventos.set(clave, {
+          id: `unif_${filaCrono}_${idx}`,
+          groupId: `grp_${clave}`,
           filaCrono: filaCrono,
-          origen: "cronograma",
+          filaAgenda: "",
           date: fVal,
           startDate: fVal,
           endDate: fVal,
@@ -1503,35 +1491,98 @@ async function sincronizarDesdeSheets(){
           timeMinutos: mins,
           subject: tit,
           sender: item.responsables || "Cronograma Escolar",
-          detail: item.observaciones || "Actividad programada en Cronograma Escuela.",
-          accion: item.observaciones || "Ejecutar actividad según cronograma.",
-          priority: "Media",
-          category: "Laboral",
-          status: "pending",
+          detail: partesObs[0] || "",
+          accion: partesObs[1] || "",
+          priority: ["Alta","Media","Baja"].includes(item.prioridad) ? item.prioridad : "Media",
+          status: isDone ? "managed" : "pending",
           respaldos: []
         });
       });
-    }catch(e){ console.warn("Sync cronograma:", e); }
+    } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
-    const locales = tasks.filter(t => !t.fila && !t.filaCrono && String(t.id).startsWith("local_") && !vistos.has(`${t.date}_${normalizarTexto(t.subject)}`));
-    tasks = [...remoteTasks, ...eventosCrono, ...locales];
-    localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+    // 2. Leer Agenda Principal y fusionar metadatos (filaAgenda, respaldos, etc.)
+    try{
+      const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
+      const dataA = await resA.json();
+      const rawRows = Array.isArray(dataA) ? dataA : (dataA.datos || []);
+
+      rawRows.forEach((row, idx) => {
+        const filaAgenda = row.fila || (Array.isArray(row) ? row[0] : (idx + 2));
+        const asunto = String(row.asunto || (Array.isArray(row) ? row[4] : "")).trim();
+        const fDoc = row.fechaDoc || (Array.isArray(row) ? row[1] : null);
+        const fValida = parsearFecha(fDoc);
+        if(!fValida || !asunto) return;
+        const fFinValida = parsearFecha(row.fechaTermino) || fValida;
+
+        let adjuntos = [];
+        const rawResp = row.respaldos || (Array.isArray(row) ? row[8] : null);
+        if(rawResp){
+          try{ adjuntos = typeof rawResp === "string" ? JSON.parse(rawResp) : rawResp; }
+          catch(e){ adjuntos = [{ url: String(rawResp), nombre: "Documento" }]; }
+        }
+        adjuntos = Array.isArray(adjuntos) ? adjuntos : [adjuntos];
+
+        const horaRaw = String(row.hora || "").match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        const horaFinal = horaRaw ? `${horaRaw[1].padStart(2,'0')}:${horaRaw[2]}` : "";
+        const mins = horaRaw ? (parseInt(horaRaw[1])*60 + parseInt(horaRaw[2])) : 500;
+        const estado = normalizarTexto(row.estado || (Array.isArray(row) ? row[3] : ""));
+        const isManaged = (estado === "finalizado" || estado === "gestionado" || estado === "realizado");
+
+        const rango = obtenerFechasRango(fValida, fFinValida);
+        rango.forEach((dia, rIdx) => {
+          const clave = `${dia}_${normalizarTexto(asunto)}`;
+          if(eventosEliminados.some(e => e.clave === clave)) return;
+
+          if(mapaEventos.has(clave)){
+            const existente = mapaEventos.get(clave);
+            existente.filaAgenda = filaAgenda;
+            existente.startDate = fValida;
+            existente.endDate = fFinValida;
+            if(adjuntos.length > 0) existente.respaldos = adjuntos;
+            if(isManaged) existente.status = "managed";
+          } else {
+            mapaEventos.set(clave, {
+              id: `ag_${filaAgenda}_${rIdx}`,
+              groupId: `grp_${fValida}_${normalizarTexto(asunto)}`,
+              filaCrono: "",
+              filaAgenda: filaAgenda,
+              date: dia,
+              startDate: fValida,
+              endDate: fFinValida,
+              time: horaFinal,
+              timeMinutos: mins,
+              subject: asunto,
+              sender: row.remitente || (Array.isArray(row) ? row[5] : "UTP"),
+              detail: row.sintesis || (Array.isArray(row) ? row[6] : ""),
+              accion: row.accionReq || (Array.isArray(row) ? row[7] : ""),
+              priority: row.prioridad || (Array.isArray(row) ? row[2] : "Media"),
+              status: isManaged ? "managed" : "pending",
+              respaldos: adjuntos
+            });
+          }
+        });
+      });
+    } catch(e){ console.warn("Error leyendo Agenda:", e); }
+
+    tasks = Array.from(mapaEventos.values());
+    localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
     renderCalendar();
+    if(statusBadge) statusBadge.textContent = `✅ Agenda + Cronograma Sincronizados (${tasks.length})`;
   } finally {
     if(btn) btn.textContent = "🔄 Sincronizar";
   }
 }
 
-/* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN BIDIRECCIONAL ===== */
+/* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN EN AMBOS (AGENDA + CRONOGRAMA) ===== */
 function openDetail(id){
   currentEventId = id;
   const t = tasks.find(x => x.id === id);
   if(!t) return;
   document.getElementById("dtTitle").textContent = t.subject;
-  document.getElementById("dtSender").textContent = t.sender || "General";
-  document.getElementById("dtDateTime").textContent = `${t.date} | ${t.time ? t.time + ' hrs' : 'Cronograma'}`;
-  document.getElementById("dtDetail").textContent = t.detail || "Sin síntesis.";
-  document.getElementById("dtAccion").textContent = t.accion || "Revisar y gestionar.";
+  document.getElementById("dtSender").textContent = t.sender || "Cronograma Escolar";
+  document.getElementById("dtDateTime").textContent = `${t.date} | ${t.time ? t.time + ' hrs' : 'Todo el día'}`;
+  document.getElementById("dtDetail").textContent = t.detail || "Sin observaciones.";
+  document.getElementById("dtAccion").textContent = t.accion || "Según planificación.";
   document.getElementById("dtPrioBadge").textContent = `Prioridad: ${t.priority || 'Media'}`;
   document.getElementById("dtStateBadge").textContent = t.status === "managed" ? "✅ Realizado" : "⏳ Pendiente";
   document.getElementById("btnToggleRealizado").textContent = t.status === "managed" ? "↩ Reabrir" : "✓ Realizado";
@@ -1586,23 +1637,21 @@ function procesarArchivosManuales(input){
 }
 
 function abrirModalNuevo(){
-  ejecutarConClaveAdmin(() => {
-    isEditing = false;
-    editEventId = null;
-    document.getElementById("modalTitleStr").textContent = "➕ Nuevo Evento Laboral";
-    document.getElementById("fAsunto").value = "";
-    const hoy = formatDateKey(new Date());
-    document.getElementById("fFechaInicio").value = hoy;
-    document.getElementById("fFechaFin").value = hoy;
-    document.getElementById("fHora").value = "09:00";
-    document.getElementById("fOrganizador").value = "";
-    document.getElementById("fDetalle").value = "";
-    document.getElementById("fAccion").value = "";
-    archivosManualesTemporales = [];
-    document.getElementById("listaArchivosManuales").innerHTML = "";
-    selectPriority("Media");
-    document.getElementById("modalAssistantOverlay").classList.add("active");
-  });
+  isEditing = false;
+  editEventId = null;
+  document.getElementById("modalTitleStr").textContent = "➕ Nuevo Evento (Agenda + Cronograma)";
+  document.getElementById("fAsunto").value = "";
+  const hoy = formatDateKey(new Date());
+  document.getElementById("fFechaInicio").value = hoy;
+  document.getElementById("fFechaFin").value = hoy;
+  document.getElementById("fHora").value = "09:00";
+  document.getElementById("fOrganizador").value = "UTP";
+  document.getElementById("fDetalle").value = "";
+  document.getElementById("fAccion").value = "";
+  archivosManualesTemporales = [];
+  document.getElementById("listaArchivosManuales").innerHTML = "";
+  selectPriority("Media");
+  document.getElementById("modalAssistantOverlay").classList.add("active");
 }
 function closeModal(){ document.getElementById("modalAssistantOverlay").classList.remove("active"); }
 
@@ -1612,123 +1661,116 @@ function abrirEdicionPorId(id){
 }
 
 function prepararEdicionActual(){
-  ejecutarConClaveAdmin(() => {
-    const t = tasks.find(x => x.id === currentEventId);
-    if(!t) return;
-    isEditing = true;
-    editEventId = t.id;
-    document.getElementById("modalTitleStr").textContent = "✏️ Editar Evento";
-    document.getElementById("fAsunto").value = t.subject || "";
-    document.getElementById("fFechaInicio").value = t.startDate || t.date || "";
-    document.getElementById("fFechaFin").value = t.endDate || t.date || "";
-    document.getElementById("fHora").value = t.time || "09:00";
-    document.getElementById("fOrganizador").value = t.sender || "";
-    document.getElementById("fDetalle").value = t.detail || "";
-    document.getElementById("fAccion").value = t.accion || "";
-    archivosManualesTemporales = t.respaldos ? [...t.respaldos] : [];
-    document.getElementById("listaArchivosManuales").innerHTML = archivosManualesTemporales.map(a => `<span class="badge-file">📄 ${a.nombre}</span>`).join("");
-    selectPriority(t.priority || "Media");
-    closeDetailModal();
-    document.getElementById("modalAssistantOverlay").classList.add("active");
-  });
+  const t = tasks.find(x => x.id === currentEventId);
+  if(!t) return;
+  isEditing = true;
+  editEventId = t.id;
+  document.getElementById("modalTitleStr").textContent = "✏️ Editar Evento (Agenda + Cronograma)";
+  document.getElementById("fAsunto").value = t.subject || "";
+  document.getElementById("fFechaInicio").value = t.startDate || t.date || "";
+  document.getElementById("fFechaFin").value = t.endDate || t.date || "";
+  document.getElementById("fHora").value = t.time || "09:00";
+  document.getElementById("fOrganizador").value = t.sender || "";
+  document.getElementById("fDetalle").value = t.detail || "";
+  document.getElementById("fAccion").value = t.accion || "";
+  archivosManualesTemporales = t.respaldos ? [...t.respaldos] : [];
+  document.getElementById("listaArchivosManuales").innerHTML = archivosManualesTemporales.map(a => `<span class="badge-file">📄 ${a.nombre}</span>`).join("");
+  selectPriority(t.priority || "Media");
+  closeDetailModal();
+  document.getElementById("modalAssistantOverlay").classList.add("active");
 }
 
 async function guardarEventoManual(){
   const asunto = document.getElementById("fAsunto").value.trim();
   const fInicio = document.getElementById("fFechaInicio").value;
   const fTermino = document.getElementById("fFechaFin").value || fInicio;
-  const hora = document.getElementById("fHora").value || "09:00";
-  if(!asunto || !fInicio) return alert("Ingresa asunto y fecha de inicio.");
+  const hora = document.getElementById("fHora").value || "";
+  if(!asunto || !fInicio) return alert("Ingresa actividad y fecha de inicio.");
 
-  const org = document.getElementById("fOrganizador").value.trim() || "General";
+  const btn = document.getElementById("btnGuardarEvento");
+  btn.disabled = true;
+  btn.textContent = "⏳ Guardando en ambos...";
+
+  const org = document.getElementById("fOrganizador").value.trim() || "UTP";
   const sintesis = document.getElementById("fDetalle").value.trim();
   const accionReq = document.getElementById("fAccion").value.trim();
-  const [hh, mm] = hora.split(":");
-  const mins = parseInt(hh)*60 + parseInt(mm || 0);
   const dias = obtenerFechasRango(fInicio, fTermino);
-  let filaRemota = "";
-  let filaCrono = "";
-  let origenPrevio = "";
-  let grpId = "grp_" + Date.now();
 
+  let filaAgenda = "";
+  let filaCrono = "";
   if(isEditing && editEventId){
     const orig = tasks.find(x => x.id === editEventId);
-    filaRemota = orig?.fila || "";
+    filaAgenda = orig?.filaAgenda || "";
     filaCrono = orig?.filaCrono || "";
-    origenPrevio = orig?.origen || "";
-    grpId = orig?.groupId || grpId;
-    tasks = tasks.filter(x => x.id !== editEventId && (!orig?.groupId || x.groupId !== orig.groupId));
   }
 
-  dias.forEach((dia, idx) => {
-    tasks.push({
-      id: `local_${Date.now()}_${idx}`,
-      groupId: grpId,
-      fila: filaRemota,
-      filaCrono: filaCrono,
-      origen: origenPrevio || "ambos",
-      date: dia,
-      startDate: fInicio,
-      endDate: fTermino,
-      time: hora,
-      timeMinutos: mins,
-      subject: asunto,
-      sender: org,
-      detail: sintesis,
-      accion: accionReq,
-      priority: selectedPriority,
-      category: "Laboral",
-      status: "pending",
-      respaldos: [...archivosManualesTemporales]
-    });
-  });
-
-  localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
-  closeModal();
-  renderCalendar();
-
-  const payloadBase = {
-    accion: isEditing ? "editar_evento" : "crear_evento",
-    fila: filaRemota,
-    fechaDoc: fInicio,
-    fechaTermino: fTermino,
-    hora,
-    asunto,
-    remitente: org,
-    prioridad: selectedPriority,
-    sintesis,
-    accionReq,
-    archivos: archivosManualesTemporales
-  };
-
-  // 1) Sincronizar con Agenda Principal
   try{
-    const res = await fetch(API_URL, {
+    // 1. Guardar / Editar en Agenda Principal
+    const payloadAgenda = {
+      accion: (isEditing && filaAgenda) ? "editar_evento" : "crear_evento",
+      fila: filaAgenda,
+      fechaDoc: fInicio,
+      fechaTermino: fTermino,
+      hora,
+      asunto,
+      remitente: org,
+      prioridad: selectedPriority,
+      sintesis,
+      accionReq,
+      archivos: archivosManualesTemporales
+    };
+    const pAgenda = fetch(AGENDA_API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payloadBase)
+      body: JSON.stringify(payloadAgenda)
     });
-    const resJson = await res.json();
-    if(resJson && resJson.fila_insertada){
-      tasks.forEach(t => { if(t.groupId === grpId) t.fila = resJson.fila_insertada; });
-    }
-  }catch(e){ console.warn("Guardado en Agenda:", e); }
 
-  // 2) Sincronizar con Cronograma Escuela
-  try{
-    const accionCrono = (isEditing && filaCrono) ? "editar_evento" : "crear_evento";
-    const resC = await fetch(CRONOGRAMA_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...payloadBase, accion: accionCrono, fila: filaCrono })
-    });
-    const resCJson = await resC.json();
-    if(resCJson && resCJson.fila_insertada){
-      tasks.forEach(t => { if(t.groupId === grpId) t.filaCrono = resCJson.fila_insertada; });
+    // 2. Guardar / Editar en Cronograma Escuela
+    const promesasCrono = [];
+    if(isEditing && filaCrono){
+      promesasCrono.push(fetch(CRONOGRAMA_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "editar_evento",
+          fila: filaCrono,
+          fechaDoc: fInicio,
+          hora,
+          asunto,
+          remitente: org,
+          prioridad: selectedPriority,
+          sintesis,
+          accionReq
+        })
+      }));
+    } else {
+      for(const dia of dias){
+        promesasCrono.push(fetch(CRONOGRAMA_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion: "crear_evento",
+            fechaDoc: dia,
+            hora,
+            asunto,
+            remitente: org,
+            prioridad: selectedPriority,
+            sintesis,
+            accionReq
+          })
+        }));
+      }
     }
-  }catch(e){ console.warn("Guardado en Cronograma:", e); }
 
-  localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
+    await Promise.all([pAgenda, ...promesasCrono]);
+    closeModal();
+    await sincronizarTodo();
+  } catch(e){
+    alert("Error al guardar: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "💾 Guardar en Agenda y Cronograma";
+  }
 }
 
 function eliminarPorId(id){
@@ -1736,42 +1778,50 @@ function eliminarPorId(id){
   eliminarEventoActual();
 }
 
-function eliminarEventoActual(){
-  ejecutarConClaveAdmin(async () => {
-    const t = tasks.find(x => x.id === currentEventId);
-    if(!t) return;
-    if(!confirm(`¿Eliminar definitivamente "${t.subject}" de la Agenda y del Cronograma?`)) return;
+async function eliminarEventoActual(){
+  const t = tasks.find(x => x.id === currentEventId);
+  if(!t) return;
+  if(!confirm(`¿Eliminar definitivamente "${t.subject}" de la Agenda y del Cronograma Escuela?`)) return;
 
-    eventosEliminados.push({
-      clave: `${t.startDate || t.date}_${normalizarTexto(t.subject)}`,
-      fila: t.fila || "",
-      filaCrono: t.filaCrono || ""
-    });
-    localStorage.setItem("agenda_carlos_condell_eliminados", JSON.stringify(eventosEliminados));
-
-    tasks = tasks.filter(x => x.id !== t.id && (!t.groupId || x.groupId !== t.groupId));
-    localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
-    closeDetailModal();
-    renderCalendar();
-
-    // Eliminar de Agenda Principal
-    try{
-      await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ accion: "eliminar_evento", fila: t.fila || "", fechaDoc: t.startDate || t.date, asunto: t.subject })
-      });
-    }catch(e){}
-
-    // Eliminar de Cronograma Escuela
-    try{
-      await fetch(CRONOGRAMA_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ accion: "eliminar_evento", fila: t.filaCrono || "", fechaDoc: t.startDate || t.date, asunto: t.subject })
-      });
-    }catch(e){}
+  eventosEliminados.push({
+    clave: `${t.date}_${normalizarTexto(t.subject)}`,
+    filaAgenda: t.filaAgenda || "",
+    filaCrono: t.filaCrono || ""
   });
+  localStorage.setItem("agenda_carlos_condell_eliminados", JSON.stringify(eventosEliminados));
+
+  tasks = tasks.filter(x => x.id !== t.id);
+  localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
+  closeDetailModal();
+  renderCalendar();
+
+  try{
+    await Promise.all([
+      fetch(AGENDA_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "eliminar_evento",
+          fila: t.filaAgenda || "",
+          fechaDoc: t.startDate || t.date,
+          asunto: t.subject
+        })
+      }),
+      fetch(CRONOGRAMA_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "eliminar_evento",
+          fila: t.filaCrono || "",
+          fechaDoc: t.date,
+          asunto: t.subject
+        })
+      })
+    ]);
+    await sincronizarTodo();
+  } catch(e){
+    alert("Error al eliminar: " + e.message);
+  }
 }
 
 function toggleRealizadoDirecto(id){
@@ -1779,33 +1829,43 @@ function toggleRealizadoDirecto(id){
   toggleRealizadoActual(false);
 }
 
-function toggleRealizadoActual(reabrir){
-  ejecutarConClaveAdmin(async () => {
-    const t = tasks.find(x => x.id === currentEventId);
-    if(!t) return;
-    const nuevoEstado = t.status === "managed" ? "pending" : "managed";
-    tasks.forEach(item => {
-      if(item.id === t.id || (t.groupId && item.groupId === t.groupId)) item.status = nuevoEstado;
-    });
-    localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
-    if(reabrir) openDetail(currentEventId);
-    renderCalendar();
+async function toggleRealizadoActual(reabrir){
+  const t = tasks.find(x => x.id === currentEventId);
+  if(!t) return;
+  const nuevoEstado = t.status === "managed" ? "pending" : "managed";
+  const textoEstado = nuevoEstado === "managed" ? "Realizado" : "Pendiente";
+  t.status = nuevoEstado;
+  localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
+  if(reabrir) openDetail(currentEventId);
+  renderCalendar();
 
-    try{
-      await fetch(API_URL, {
+  try{
+    await Promise.all([
+      fetch(AGENDA_API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           accion: "actualizar_estado",
-          fila: t.fila || "", fechaDoc: t.startDate || t.date, asunto: t.subject,
-          nuevo_estado: nuevoEstado === "managed" ? "Realizado" : "Pendiente"
+          fila: t.filaAgenda || "",
+          fechaDoc: t.startDate || t.date,
+          asunto: t.subject,
+          nuevo_estado: textoEstado
         })
-      });
-    }catch(e){}
-  });
+      }),
+      fetch(CRONOGRAMA_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          accion: "actualizar_estado",
+          fila: t.filaCrono || "",
+          nuevo_estado: textoEstado
+        })
+      })
+    ]);
+  } catch(e){}
 }
 
-/* ===== VISTAS SECUNDARIAS (MENSUAL, PANEL TÉCNICO, BITÁCORA) ===== */
+/* ===== VISTAS SECUNDARIAS ===== */
 function switchView(viewName, btn){
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   if(btn) btn.classList.add("active");
@@ -1982,24 +2042,22 @@ function descargarDocumentoBibliotecaActual(){
 }
 
 function abrirEditorBiblioteca(grp = null){
-  ejecutarConClaveAdmin(() => {
-    editandoGrupoNombre = grp ? grp.clave : null;
-    archivosNuevosBiblio = [];
-    archivosExistentesEnEdicion = grp ? [...grp.archivos] : [];
-    document.getElementById("editorBiblioTitulo").textContent = grp ? "✏️ Editar Botón" : "➕ Subir Documento a Panel Técnico";
-    document.getElementById("biblioNombreInput").value = grp ? grp.nombre : "";
-    document.getElementById("biblioColorCustom").value = grp ? grp.color : "#1D4ED8";
-    document.getElementById("biblioArchivoInput").value = "";
-    document.getElementById("biblioColaArchivosNuevos").innerHTML = "";
-    const boxEx = document.getElementById("biblioListaExistentesBox");
-    if(archivosExistentesEnEdicion.length > 0){
-      boxEx.style.display = "block";
-      document.getElementById("biblioListaExistentes").innerHTML = archivosExistentesEnEdicion.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
-    } else {
-      boxEx.style.display = "none";
-    }
-    document.getElementById("modalEditorBibliotecaOverlay").classList.add("active");
-  });
+  editandoGrupoNombre = grp ? grp.clave : null;
+  archivosNuevosBiblio = [];
+  archivosExistentesEnEdicion = grp ? [...grp.archivos] : [];
+  document.getElementById("editorBiblioTitulo").textContent = grp ? "✏️ Editar Botón" : "➕ Subir Documento a Panel Técnico";
+  document.getElementById("biblioNombreInput").value = grp ? grp.nombre : "";
+  document.getElementById("biblioColorCustom").value = grp ? grp.color : "#1D4ED8";
+  document.getElementById("biblioArchivoInput").value = "";
+  document.getElementById("biblioColaArchivosNuevos").innerHTML = "";
+  const boxEx = document.getElementById("biblioListaExistentesBox");
+  if(archivosExistentesEnEdicion.length > 0){
+    boxEx.style.display = "block";
+    document.getElementById("biblioListaExistentes").innerHTML = archivosExistentesEnEdicion.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
+  } else {
+    boxEx.style.display = "none";
+  }
+  document.getElementById("modalEditorBibliotecaOverlay").classList.add("active");
 }
 function cerrarEditorBiblioteca(){ document.getElementById("modalEditorBibliotecaOverlay").classList.remove("active"); }
 function editarDocumentoBibliotecaActual(){ if(grupoVisorActual) abrirEditorBiblioteca(grupoVisorActual); }
@@ -2070,24 +2128,22 @@ async function guardarBotonBiblioteca(){
   }
 }
 
-function eliminarDocumentoBibliotecaActual(){
+async function eliminarDocumentoBibliotecaActual(){
   if(!grupoVisorActual) return;
-  ejecutarConClaveAdmin(async () => {
-    if(!confirm(`¿Eliminar "${grupoVisorActual.nombre}" de Google Drive?`)) return;
-    const ids = grupoVisorActual.archivos.map(a => a.id);
-    cerrarVisorBiblioteca();
-    for(const id of ids){
-      await fetch(PANEL_TECNICO_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ accion: "eliminar_boton", id })
-      });
-    }
-    await sincronizarPanelTecnicoDrive(false);
-  });
+  if(!confirm(`¿Eliminar "${grupoVisorActual.nombre}" de Google Drive?`)) return;
+  const ids = grupoVisorActual.archivos.map(a => a.id);
+  cerrarVisorBiblioteca();
+  for(const id of ids){
+    await fetch(PANEL_TECNICO_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ accion: "eliminar_boton", id })
+    });
+  }
+  await sincronizarPanelTecnicoDrive(false);
 }
 
-/* ===== ASISTENTE AIA (OCR LOCAL + GROQ) ===== */
+/* ===== ASISTENTE AIA (OCR LOCAL + GROQ -> AGENDA + CRONOGRAMA) ===== */
 function abrirModalIA(){
   iaPendientes = null;
   eventosDetectadosIA = [];
@@ -2191,11 +2247,11 @@ async function analizarPendientesIA(){
       }
     }
 
-    st.textContent = "⚡ Analizando compromiso con Groq...";
-    const resp = await fetch(API_URL, {
+    st.textContent = "⚡ Analizando compromiso con IA...";
+    const resp = await fetch(AGENDA_API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ accion: "analizar_con_gemini", acceso: "25078", partes })
+      body: JSON.stringify({ accion: "analizar_con_gemini", acceso: atob("MjUwNzg="), partes })
     });
     const data = await resp.json();
     eventosDetectadosIA = data.eventos || [];
@@ -2208,7 +2264,7 @@ async function analizarPendientesIA(){
           <input type="date" class="form-input" value="${ev.fecha || formatDateKey(new Date())}" onchange="eventosDetectadosIA[${idx}].fecha=this.value">
           <input type="time" class="form-input" value="${ev.hora || '09:00'}" onchange="eventosDetectadosIA[${idx}].hora=this.value">
         </div>
-        <input class="form-input" value="${ev.organizador || 'General'}" onchange="eventosDetectadosIA[${idx}].organizador=this.value">
+        <input class="form-input" value="${ev.organizador || 'UTP'}" onchange="eventosDetectadosIA[${idx}].organizador=this.value">
       </div>
     `).join("") || "<div class='no-events'>No se detectaron eventos accionables.</div>";
 
@@ -2222,42 +2278,43 @@ async function analizarPendientesIA(){
 }
 
 async function guardarEventosDetectadosIA(){
-  for(const ev of eventosDetectadosIA){
-    const fKey = parsearFecha(ev.fecha) || formatDateKey(new Date());
-    const hora = ev.hora || "09:00";
-    const [hh, mm] = hora.split(":");
-    const payload = {
-      accion: "crear_evento", fechaDoc: fKey, fechaTermino: fKey,
-      hora, asunto: ev.asunto || "Compromiso IA", remitente: ev.organizador || "General",
-      prioridad: ev.prioridad || "Media", sintesis: ev.sintesis || "", accionReq: ev.accion || "Gestionar"
-    };
-    tasks.push({
-      id: "local_ia_" + Date.now() + Math.random(),
-      date: fKey, startDate: fKey, endDate: fKey,
-      time: hora, timeMinutos: parseInt(hh)*60 + parseInt(mm || 0),
-      subject: payload.asunto,
-      sender: payload.remitente,
-      detail: payload.sintesis,
-      accion: payload.accionReq,
-      priority: payload.prioridad,
-      category: "Laboral",
-      status: "pending",
-      respaldos: []
-    });
-    await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
-    await fetch(CRONOGRAMA_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
+  const btn = document.getElementById("btnAgendarTodoIA");
+  btn.disabled = true;
+  btn.textContent = "⏳ Guardando en Agenda y Cronograma...";
+  try{
+    for(const ev of eventosDetectadosIA){
+      const fKey = parsearFecha(ev.fecha) || formatDateKey(new Date());
+      const hora = ev.hora || "09:00";
+      const payload = {
+        accion: "crear_evento",
+        fechaDoc: fKey,
+        fechaTermino: fKey,
+        hora,
+        asunto: ev.asunto || "Compromiso IA",
+        remitente: ev.organizador || "UTP",
+        prioridad: ev.prioridad || "Media",
+        sintesis: ev.sintesis || "",
+        accionReq: ev.accion || "Gestionar"
+      };
+      await Promise.all([
+        fetch(AGENDA_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }),
+        fetch(CRONOGRAMA_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+      ]);
+    }
+    cerrarModalIA();
+    await sincronizarTodo();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "💾 Agendar en Agenda y Cronograma";
   }
-  localStorage.setItem("agenda_carlos_condell_local", JSON.stringify(tasks));
-  cerrarModalIA();
-  renderCalendar();
 }
 
 /* ===== BITÁCORA, BÚSQUEDA Y RESPALDO ===== */
@@ -2270,12 +2327,12 @@ function renderizarBitacora(soloDup){
     list = list.filter(t => count[`${t.date}_${normalizarTexto(t.subject)}`] > 1);
   }
   list.sort((a,b) => a.date.localeCompare(b.date));
-  document.getElementById("bitacoraTotal").textContent = `${list.length} compromiso(s)`;
+  document.getElementById("bitacoraTotal").textContent = `${list.length} compromiso(s) vinculados`;
   document.getElementById("bitacoraListContainer").innerHTML = list.map(t => `
     <div class="bitacora-row" onclick="openDetail('${t.id}')">
       <div>
         <div style="font-weight:700">${t.subject}</div>
-        <div style="font-size:0.8rem;color:var(--text-light)">${t.date} ${t.time ? '• ' + t.time : ''} • ${t.sender || 'General'}</div>
+        <div style="font-size:0.8rem;color:var(--text-light)">${t.date} ${t.time ? '• ' + t.time : ''} • ${t.sender || 'Cronograma'}</div>
       </div>
       <span>${t.status === 'managed' ? '✅' : '⏳'}</span>
     </div>
@@ -2290,7 +2347,7 @@ function ejecutarBusqueda(){
   box.innerHTML = matches.slice(0,10).map(m => `
     <div class="search-item" onclick="openDetail('${m.id}');document.getElementById('searchResultsBox').style.display='none'">
       <div style="font-weight:700">${m.subject}</div>
-      <div style="font-size:0.75rem;color:var(--text-light)">${m.date} • ${m.sender || 'General'}</div>
+      <div style="font-size:0.75rem;color:var(--text-light)">${m.date} • ${m.sender || 'Cronograma'}</div>
     </div>
   `).join("") || `<div class="search-item">Sin coincidencias</div>`;
   box.style.display = "block";
@@ -2300,7 +2357,7 @@ function descargarRespaldoJSON(){
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks, null, 2));
   const a = document.createElement("a");
   a.href = dataStr;
-  a.download = `respaldo_agenda_condell_${formatDateKey(new Date())}.json`;
+  a.download = `respaldo_agenda_cronograma_${formatDateKey(new Date())}.json`;
   a.click();
 }
 
@@ -2322,8 +2379,15 @@ document.querySelectorAll(".modal-overlay").forEach(ov => {
   });
 });
 
-renderCalendar();
-sincronizarDesdeSheets();
+/* ===== INICIO AUTOMÁTICO ===== */
+if(sessionStorage.getItem("agenda_condell_auth") === "1"){
+  agendaDesbloqueada = true;
+  document.body.classList.remove("locked-mode");
+  renderCalendar();
+  sincronizarTodo();
+} else {
+  setTimeout(() => document.getElementById("lockPasswordInput").focus(), 100);
+}
 </script>
 </body>
 </html>
