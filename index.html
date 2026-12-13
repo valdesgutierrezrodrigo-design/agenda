@@ -1151,7 +1151,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 </div>
 
 <script>
-const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8/exec";
+const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbw4cDgyenP3MA-DFTOnfoarZwsu2lFKKNclPgsywCI1H9mRxp1Eswu9XTRFVjVZCKva/exec";
 const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 const INTRANET_API_URL = "https://script.google.com/macros/s/AKfycbzDkfnjcQ1v379ePt8l_oWTAmQhw5xhRUwhrDRacwe0b2LQReNZgJyjvZEcr4yb8QcT/exec";
@@ -1508,6 +1508,49 @@ function construirPayloadCronograma(accion, datos){
     estado: datos.estado || "Pendiente",
     nuevo_estado: datos.nuevo_estado || ""
   };
+}
+
+function leerJsonpCronograma(urlBase, timeoutMs = 10000){
+  return new Promise((resolve, reject) => {
+    const cbName = "cbCrono_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    const script = document.createElement("script");
+    const sep = urlBase.includes("?") ? "&" : "?";
+    let terminado = false;
+
+    const limpiar = () => {
+      if(script.parentNode) script.parentNode.removeChild(script);
+      try{ delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+    };
+
+    const timer = setTimeout(() => {
+      if(!terminado){
+        terminado = true;
+        limpiar();
+        reject(new Error("Tiempo de espera agotado al leer Cronograma"));
+      }
+    }, timeoutMs);
+
+    window[cbName] = (data) => {
+      if(!terminado){
+        terminado = true;
+        clearTimeout(timer);
+        limpiar();
+        resolve(data);
+      }
+    };
+
+    script.onerror = () => {
+      if(!terminado){
+        terminado = true;
+        clearTimeout(timer);
+        limpiar();
+        reject(new Error("Error de red al cargar script JSONP del Cronograma"));
+      }
+    };
+
+    script.src = `${urlBase}${sep}callback=${encodeURIComponent(cbName)}&t=${Date.now()}`;
+    document.body.appendChild(script);
+  });
 }
 
 let currentMonday = getMonday(new Date());
@@ -2165,8 +2208,7 @@ async function sincronizarTodo(){
     let totalCronoLeidos = 0;
 
     try{
-      const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
-      const dataC = await resC.json();
+      const dataC = await leerJsonpCronograma(CRONOGRAMA_API_URL);
       const listaC = Array.isArray(dataC)
         ? dataC
         : (dataC.datos || dataC.eventos || dataC.filas || dataC.cronograma || dataC.registros || []);
