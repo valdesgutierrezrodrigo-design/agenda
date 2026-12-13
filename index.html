@@ -121,7 +121,7 @@ body{
 .btn-low{background:#fff;color:#059669;border:2px solid var(--low);}
 .btn-low:hover{background:var(--low);color:#fff;}
 
-/* ===== MENÚ GESTIÓN DIRECTIVA DESPLEGABLE (PROTEGIDO CON CLAVE 1976) ===== */
+/* ===== MENÚ GESTIÓN / INTRANET DESPLEGABLE ===== */
 .gestion-dropdown{position:relative;z-index:950;}
 .gestion-menu-panel{
   position:absolute;
@@ -170,7 +170,7 @@ body{
   margin:1.1rem auto;
   padding:0 0.5rem;
   display:grid;
-  grid-template-columns:255px minmax(0, 1fr);
+  grid-template-columns:250px minmax(0, 1fr);
   gap:1.15rem;
   align-items:stretch;
   flex:1;
@@ -182,7 +182,7 @@ body{
 .sidebar{
   background:var(--card);
   border-radius:var(--radius);
-  padding:1.05rem;
+  padding:1.1rem;
   box-shadow:var(--shadow-lg);
   border:2px solid #334155;
   display:flex;
@@ -194,28 +194,19 @@ body{
 .clock-card{
   background:linear-gradient(135deg,#091526 0%,#162B4D 100%);
   border-radius:10px;
-  padding:0.85rem 0.45rem;
+  padding:0.95rem 0.5rem;
   text-align:center;
-  border:1.5px solid #D4AF37;
+  border:2px solid #D4AF37;
   box-shadow:inset 0 2px 6px rgba(0,0,0,0.4);
 }
-.clock-time{font-size:1.95rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
-.clock-seconds{font-size:0.95rem;color:#FDE047;font-weight:700;}
-.clock-date{
-  font-size:0.68rem;
-  color:#CBD5E1;
-  margin-top:0.32rem;
-  font-weight:500;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  letter-spacing:-0.1px;
-}
+.clock-time{font-size:2rem;font-weight:700;color:#fff;font-family:'Courier New',monospace;letter-spacing:1px;}
+.clock-seconds{font-size:1rem;color:#FDE047;font-weight:700;}
+.clock-date{font-size:0.76rem;color:#CBD5E1;margin-top:0.35rem;font-weight:500;text-transform:capitalize;}
 
 .sidebar-buttons-group{
   display:flex;
   flex-direction:column;
-  gap:0.42rem;
+  gap:0.45rem;
 }
 
 .nav-item{
@@ -223,7 +214,7 @@ body{
   align-items:center;
   justify-content:space-between;
   gap:0.5rem;
-  padding:0.56rem 0.85rem;
+  padding:0.58rem 0.85rem;
   border-radius:8px;
   cursor:pointer;
   transition:all 0.2s;
@@ -283,18 +274,19 @@ body.buttons-unlocked .lock-tag{display:none;}
 .search-item{padding:0.55rem 0.75rem;border-bottom:1px solid var(--border);cursor:pointer;font-size:0.82rem;}
 .search-item:hover{background:#EFF6FF;}
 
-/* ===== LUZ PERIMETRAL SUTIL Y ELEGANTE ===== */
+/* ===== LUZ PERIMETRAL LED NEÓN BRILLANTE (EN AMBOS SENTIDOS) ===== */
 .main-wrapper{
   position:relative;
-  padding:3px;
-  border-radius:calc(var(--radius) + 3px);
+  padding:8px;
+  border-radius:calc(var(--radius) + 8px);
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  background:#0F2342;
+  background:#060D1A;
   box-shadow:
-    0 0 12px rgba(56, 189, 248, 0.25),
-    0 6px 20px rgba(0, 0, 0, 0.35);
+    0 0 28px rgba(0, 217, 245, 0.55),
+    0 0 50px rgba(255, 184, 0, 0.35),
+    inset 0 0 18px rgba(255, 255, 255, 0.25);
   min-width:0;
 }
 
@@ -308,15 +300,17 @@ body.buttons-unlocked .lock-tag{display:none;}
   background:conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 245deg,
-    #0284C7 280deg,
-    #38BDF8 310deg,
-    #FDE047 335deg,
+    transparent 230deg,
+    #0284C7 265deg,
+    #00F5FF 295deg,
+    #FFFFFF 315deg,
+    #FACC15 335deg,
+    #FF5500 352deg,
     transparent 360deg
   );
-  animation:spinClockwise 8s linear infinite;
+  animation:spinClockwise 6.5s linear infinite;
   z-index:0;
-  opacity:0.85;
+  filter:saturate(1.9) contrast(1.35);
 }
 
 .main-wrapper::after{
@@ -329,15 +323,18 @@ body.buttons-unlocked .lock-tag{display:none;}
   background:conic-gradient(
     from 180deg,
     transparent 0deg,
-    transparent 250deg,
-    #6366F1 285deg,
-    #10B981 315deg,
-    #38BDF8 340deg,
+    transparent 235deg,
+    #9333EA 270deg,
+    #FF1E56 300deg,
+    #FFFFFF 318deg,
+    #00FF9D 338deg,
+    #00D9F5 354deg,
     transparent 360deg
   );
-  animation:spinCounterClockwise 10s linear infinite;
+  animation:spinCounterClockwise 8.5s linear infinite;
   z-index:0;
-  opacity:0.65;
+  mix-blend-mode:lighter;
+  filter:saturate(1.9) contrast(1.3);
 }
 
 @keyframes spinClockwise{
@@ -356,7 +353,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   border-radius:var(--radius);
   padding:1.25rem 1.35rem;
   z-index:1;
-  box-shadow:0 0 10px rgba(0,0,0,0.2);
+  box-shadow:0 0 18px rgba(0,0,0,0.45);
   flex:1;
   display:flex;
   flex-direction:column;
@@ -593,7 +590,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 .secondary-view{display:none;flex:1;flex-direction:column;}
 .secondary-view.active{display:flex;}
 
-/* ===== ESTILOS INTRANET DOCENTES Y GESTIÓN ===== */
+/* ===== ESTILOS INTRANET DOCENTES Y GESTIÓN UTP ===== */
 .intranet-login-box{
   max-width:460px;
   margin:2rem auto;
@@ -742,7 +739,6 @@ body.buttons-unlocked .lock-tag{display:none;}
 }
 .clean-table tr:hover{background:#F8FAFC;}
 
-/* Cuadro resumen de dos entradas para Planificaciones */
 .matriz-doble-entrada th{
   text-align:center;
   background:#EFF6FF;
@@ -1047,7 +1043,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
   <div class="header-right">
     <div class="gestion-dropdown" id="gestionDropdown">
-      <button class="btn btn-header" onclick="abrirGestionDirectiva(event)">🔐 Gestión Directiva ▾</button>
+      <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión (Intranet) ▾</button>
       <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
     </div>
     <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Hoy</button>
@@ -1112,10 +1108,10 @@ body.buttons-unlocked .lock-tag{display:none;}
             <span style="font-size:0.82rem;color:var(--text-light)" id="intranetSubStatus">Planificaciones Mensuales (marzo a noviembre), Material para Fotocopia y Formatos Oficiales</span>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary" onclick="abrirAdminIntranet()">➕ Ingresar Usuario</button>
-            <button type="button" class="btn btn-medium" onclick="abrirAdminIntranet()">🚫 Bloquear Usuario</button>
-            <button type="button" class="btn btn-urgent" onclick="abrirAdminIntranet()">🗑️ Eliminar Usuario</button>
-            <button type="button" class="btn btn-secondary" id="btnIntranetAdminToggle" onclick="abrirAdminIntranet()">📊 Estadísticas e Impresiones (UTP)</button>
+            <button type="button" class="btn btn-primary" onclick="abrirAdminIntranet()">➕ Ingresar Usuario 🔐</button>
+            <button type="button" class="btn btn-medium" onclick="abrirAdminIntranet()">🚫 Bloquear Usuario 🔐</button>
+            <button type="button" class="btn btn-urgent" onclick="abrirAdminIntranet()">🗑️ Eliminar Usuario 🔐</button>
+            <button type="button" class="btn btn-secondary" id="btnIntranetAdminToggle" onclick="abrirAdminIntranet()">📊 Estadísticas e Impresiones (UTP) 🔐</button>
             <button type="button" class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
           </div>
         </div>
@@ -1180,7 +1176,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="meses-tracker-grid" id="docenteMesesTracker"></div>
           </div>
 
-          <!-- APARTADO 1 DOCENTE: PLANIFICACIONES -->
           <div class="intranet-card" style="border-color:#2563EB">
             <h4 style="font-size:0.96rem;color:var(--primary-dark)">📘 Mis Planificaciones Subidas (con fecha de ingreso)</h4>
             <div class="table-wrap">
@@ -1201,7 +1196,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- APARTADO 2 DOCENTE: MATERIAL PARA IMPRESIÓN / FOTOCOPIAS -->
           <div class="intranet-card" style="border-color:#10B981">
             <h4 style="font-size:0.96rem;color:#065F46">🖨️ Mi Material para Impresión / Fotocopias (con fecha de ingreso)</h4>
             <div class="table-wrap">
@@ -1224,7 +1218,7 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
         </div>
 
-        <!-- PANTALLA 3: PANEL ADMINISTRADOR UTP -->
+        <!-- PANTALLA 3: PANEL ADMINISTRADOR UTP (PROTEGIDO CON CLAVE 1976) -->
         <div id="intranetAdminPanel" style="display:none;flex-direction:column;gap:1rem">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;background:#FEF3C7;padding:0.85rem 1rem;border-radius:10px;border:1.5px solid #F59E0B">
             <div>
@@ -1244,7 +1238,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="kpi-card"><div class="kpi-num" style="color:#D97706" id="kpiFotocopiasPend">0</div><div class="kpi-lbl">Fotocopias Pendientes</div></div>
           </div>
 
-          <!-- NÓMINA DE FUNCIONARIOS (RUT CON DV, NOMBRES, APELLIDO PATERNO, APELLIDO MATERNO) -->
           <div class="intranet-card" style="border-color:#2563EB">
             <h4 style="font-size:0.96rem;color:var(--primary-dark)">👥 Registro y Gestión de Usuarios (RUT con DV, Nombres, Apellido Paterno y Apellido Materno)</h4>
             <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr)) 1.2fr auto;gap:0.55rem;align-items:end">
@@ -1290,7 +1283,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- APARTADO SEPARADO UTP: PLANIFICACIONES (CUADRO RESUMEN DOS ENTRADAS + DETALLE) -->
           <div class="intranet-card" style="border-color:var(--primary)">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
               <h4 style="font-size:0.98rem;color:var(--primary-dark)">📘 Apartado Planificaciones — Cuadro Resumen de Dos Entradas (Marzo a Noviembre)</h4>
@@ -1341,7 +1333,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- APARTADO SEPARADO UTP: MATERIAL PARA IMPRESIÓN / FOTOCOPIAS -->
           <div class="intranet-card" style="border-color:#10B981">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
               <h4 style="font-size:0.98rem;color:#065F46">🖨️ Apartado Material para Impresión / Fotocopias</h4>
@@ -1387,7 +1378,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- GESTIÓN DE FORMATOS OFICIALES -->
           <div class="intranet-card">
             <h4 style="font-size:0.96rem">📂 Formatos Oficiales para Docentes (Planificaciones, Material Pedagógico y Evaluaciones)</h4>
             <div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr auto;gap:0.6rem;align-items:end">
@@ -1567,7 +1557,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL CONTRASEÑA PARA BOTONES -->
+<!-- MODAL CONTRASEÑA PARA BOTONES Y UTP (1976) -->
 <div class="modal-overlay" id="modalAuthButtonsOverlay" style="z-index:2500">
   <div class="modal" style="max-width:390px">
     <div class="modal-header">
@@ -1743,11 +1733,11 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL AGREGAR ENLACE A GESTIÓN DIRECTIVA -->
+<!-- MODAL AGREGAR ENLACE A GESTIÓN -->
 <div class="modal-overlay" id="modalGestionAddOverlay" style="z-index:1250">
   <div class="modal" style="max-width:440px">
     <div class="modal-header">
-      <h3 class="modal-title">🔐 Agregar Acceso a Gestión Directiva</h3>
+      <h3 class="modal-title">📁 Agregar Acceso a Gestión</h3>
       <button class="modal-close" onclick="document.getElementById('modalGestionAddOverlay').classList.remove('active')">✕</button>
     </div>
     <div class="form-group">
@@ -1766,16 +1756,16 @@ body.buttons-unlocked .lock-tag{display:none;}
 </div>
 
 <script>
-const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/exec";
+const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8/exec";
 const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 const INTRANET_API_URL = "https://script.google.com/macros/s/AKfycbzDkfnjcQ1v379ePt8l_oWTAmQhw5xhRUwhrDRacwe0b2LQReNZgJyjvZEcr4yb8QcT/exec";
 
-/* ===== VALIDACIÓN DE CONTRASEÑAS (BOTONES GENERALES Y GESTIÓN DIRECTIVA 1976) ===== */
+/* ===== VALIDACIÓN DE CONTRASEÑAS (BOTONES GENERALES Y UTP 1976) ===== */
 const BUTTONS_KEY_B64 = "MTk2MA==";
-const GESTION_KEY_B64 = "MTk3Ng==";
+const UTP_KEY_B64 = "MTk3Ng==";
 let botonesDesbloqueados = (sessionStorage.getItem("agenda_condell_btns_auth") === "1");
-let gestionDesbloqueada = (sessionStorage.getItem("agenda_condell_gestion_auth") === "1");
+let utpDesbloqueado = (sessionStorage.getItem("agenda_condell_utp_auth") === "1");
 let accionPendienteAuth = null;
 let claveEsperadaAuth = BUTTONS_KEY_B64;
 let tipoAuthActual = "botones";
@@ -1824,6 +1814,20 @@ function ejecutarProtegido(fn){
   );
 }
 
+function ejecutarProtegidoUTP(fn){
+  if(utpDesbloqueado){
+    fn();
+    return;
+  }
+  solicitarClavePersonalizada(
+    UTP_KEY_B64,
+    "utp",
+    "🔐 Acceso UTP (Clave 1976)",
+    "Ingresa la clave 1976 para abrir la gestión y estadísticas de UTP:",
+    fn
+  );
+}
+
 function cerrarModalAuth(){
   document.getElementById("modalAuthButtonsOverlay").classList.remove("active");
   accionPendienteAuth = null;
@@ -1839,9 +1843,9 @@ function confirmarClaveBotones(){
       botonesDesbloqueados = true;
       sessionStorage.setItem("agenda_condell_btns_auth", "1");
       actualizarEstadoVisualBloqueo();
-    } else if(tipoAuthActual === "gestion"){
-      gestionDesbloqueada = true;
-      sessionStorage.setItem("agenda_condell_gestion_auth", "1");
+    } else if(tipoAuthActual === "utp"){
+      utpDesbloqueado = true;
+      sessionStorage.setItem("agenda_condell_utp_auth", "1");
     }
     const cb = accionPendienteAuth;
     cerrarModalAuth();
@@ -1856,9 +1860,9 @@ function confirmarClaveBotones(){
 function alternarBloqueoBotones(){
   if(botonesDesbloqueados){
     botonesDesbloqueados = false;
-    gestionDesbloqueada = false;
+    utpDesbloqueado = false;
     sessionStorage.removeItem("agenda_condell_btns_auth");
-    sessionStorage.removeItem("agenda_condell_gestion_auth");
+    sessionStorage.removeItem("agenda_condell_utp_auth");
     actualizarEstadoVisualBloqueo();
     switchView("semanal", document.querySelector('[data-view="semanal"]'));
   } else {
@@ -1891,7 +1895,7 @@ let iaPendientes = null;
 let eventosDetectadosIA = [];
 let editandoGrupoNombre = null;
 let archivosNuevosBiblio = [];
-let archivosExistentesBiblio = [];
+let ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8 = [];
 let grupoVisorActual = null;
 let indiceArchivoVisorActual = 0;
 
@@ -1906,10 +1910,8 @@ let intranetFormatosLista = [];
 
 /* ===== UTILIDADES DE FECHA Y CRONOGRAMA ===== */
 const dayNames = ["Lunes","Martes","Miércoles","Jueves","Viernes"];
-const diasSemanaCompletos = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-const mesesMinusculas = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const mesesMap = {
   enero:"01", febrero:"02", marzo:"03", abril:"04", mayo:"05", junio:"06",
   julio:"07", agosto:"08", septiembre:"09", setiembre:"09", octubre:"10", noviembre:"11", diciembre:"12"
@@ -1940,8 +1942,6 @@ function formatearRutVisual(r){
   const dv = limpio.slice(-1);
   return cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv;
 }
-
-/* Formateo limpio de fecha de subida con barras: DD/MM/YYYY HH:mm (o DD/MM/YYYY) */
 function formatearFechaSubidaLimpia(raw){
   if(!raw) return "-";
   const s = String(raw).trim();
@@ -1972,22 +1972,18 @@ function formatearFechaSubidaLimpia(raw){
   }
   return s;
 }
-
-/* Fecha corta (DD/MM/YYYY) entre paréntesis en rojo para el cuadro resumen */
 function for9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(raw){
   if(!raw) return "";
   const limpia = formatearFechaSubidaLimpia(raw);
   const soloFecha = limpia.split(" ")[0];
   return soloFecha ? `(${soloFecha})` : "";
 }
-
 function esFechaIsoValida(fStr){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fStr || ""))) return false;
   const [y, m, d] = fStr.split("-").map(Number);
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && (dt.getMonth() + 1) === m && dt.getDate() === d;
 }
-
 function evaluarCompletitudFecha(textoOriginal, fechaIso){
   const faltantes = [];
   if(!esFechaIsoValida(fechaIso)){
@@ -2011,7 +2007,6 @@ function evaluarCompletitudFecha(textoOriginal, fechaIso){
   }
   return { completa: true, motivo: "" };
 }
-
 function parsearFecha(str, mesFallback = "", anioFallback = ""){
   if(!str && !mesFallback) return null;
   if(str instanceof Date && !isNaN(str.getTime())) return formatDateKey(str);
@@ -2046,7 +2041,7 @@ function parsearFecha(str, mesFallback = "", anioFallback = ""){
   return null;
 }
 
-function extraerRangoDesdeTexto(textoFecha, anioDefault = "2027"){
+function extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFecha, anioDefault = "2027"){
   const norm = normalizarTexto(textoFecha);
   const anio = String(anioDefault || "2027").match(/\d{4}/)?.[0] || "2027";
   const mesesKeys = Object.keys(mesesMap).join("|");
@@ -2058,12 +2053,10 @@ function extraerRangoDesdeTexto(textoFecha, anioDefault = "2027"){
     const mes = mesesMap[mRangoMismoMes[3]];
     const y = mRangoMismoMes[4] || anio;
     if(d1 <= d2){
-      const f1 = `${y}-${mes}-${String(d1).padStart(2,'0')}`;
-      const f2 = `${y}-${mes}-${String(d2).padStart(2,'0')}`;
       return {
-        inicio: f1,
-        fin: f2,
-        dias: obtenerFechasRango(f1, f2)
+        inicio: `${y}-${mes}-${String(d1).padStart(2,'0')}`,
+        fin: `${y}-${mes}-${String(d2).padStart(2,'0')}`,
+        dias: obtenerFechasRango(`${y}-${mes}-${String(d1).padStart(2,'0')}`, `${y}-${mes}-${String(d2).padStart(2,'0')}`)
       };
     }
   }
@@ -2100,7 +2093,6 @@ function obtenerFechasRango(ini, fin){
   }
   return lista;
 }
-
 function extraerCampoFila(obj, claves, indiceFallback = -1){
   if(Array.isArray(obj)){
     if(indiceFallback >= 0 && obj[indiceFallback] !== undefined && obj[indiceFallback] !== null){
@@ -2117,13 +2109,12 @@ function extraerCampoFila(obj, claves, indiceFallback = -1){
   }
   return "";
 }
-
 function construirPayloadCronograma(accion, datos){
   const fIso = parsearFecha(datos.fechaDoc || datos.fecha) || formatDateKey(new Date());
   const [yStr, mStr, dStr] = fIso.split("-");
   const dtObj = new Date(Number(yStr), Number(mStr) - 1, Number(dStr));
   const diasSemanaEs = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-  const fechaLegible = `${diasSemanaEs[dtObj.getDay()]}, ${Number(dStr)} de ${mesesMinusculas[Number(mStr) - 1]} ${yStr}`;
+  const fechaLegible = `${diasSemanaEs[dtObj.getDay()]}, ${Number(dStr)} de ${mesesLargos[Number(mStr) - 1].toLowerCase()} ${yStr}`;
   const mesNombre = mesesLargos[Number(mStr) - 1];
   const horaLimpia = String(datos.hora || "").trim();
   const obsCompuesta = [datos.sintesis, datos.accionReq].filter(Boolean).join(" | ");
@@ -2153,27 +2144,22 @@ function construirPayloadCronograma(accion, datos){
 let currentMonday = getMonday(new Date());
 let mesCalendarioActual = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), 1);
 
-/* ===== RELOJ EN VIVO (FECHA EN UNA SOLA LÍNEA Y MES EN MINÚSCULA) ===== */
+/* ===== RELOJ EN VIVO ===== */
 function updateLiveClock(){
   const now = new Date();
   const h = String(now.getHours()).padStart(2,'0');
   const m = String(now.getMinutes()).padStart(2,'0');
   const s = String(now.getSeconds()).padStart(2,'0');
   document.getElementById("clockTime").innerHTML = `${h}:${m}<span class="clock-seconds">:${s}</span>`;
-
-  const diaSem = diasSemanaCompletos[now.getDay()];
-  const diaNum = now.getDate();
-  const mesMin = mesesMinusculas[now.getMonth()];
-  const anioNum = now.getFullYear();
-  const fechaFormateada = `${diaSem}, ${diaNum} de ${mesMin} de ${anioNum}`;
-
-  document.getElementById("clockDate").textContent = fechaFormateada;
-  document.getElementById("dateDisplay").textContent = "📅 " + fechaFormateada;
+  const opts = {weekday:'long',year:'numeric',month:'long',day:'numeric'};
+  const fStr = now.toLocaleDateString('es-CL', opts);
+  document.getElementById("clockDate").textContent = fStr;
+  document.getElementById("dateDisplay").textContent = "📅 " + fStr.charAt(0).toUpperCase() + fStr.slice(1);
 }
 setInterval(updateLiveClock, 1000);
 updateLiveClock();
 
-/* ===== MENÚ GESTIÓN DIRECTIVA (PROTEGIDO CON CONTRASEÑA ADICIONAL 1976) ===== */
+/* ===== MENÚ GESTIÓN / INTRANET ===== */
 const GESTION_BASE = [
   { icon: "📅", nombre: "CRONOGRAMA ESCUELA", url: "https://docs.google.com/spreadsheets/d/1_aqo98x_q2YSwZynTorhcqM7U7P6LZbZFBI0FdO58B8/edit?gid=0#gid=0", base: true },
   { icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
@@ -2185,22 +2171,8 @@ const GESTION_BASE = [
 ];
 let gestionCustom = JSON.parse(localStorage.getItem("agenda_gestion_custom_items_v1") || "[]");
 
-function abrirGestionDirectiva(e){
+function toggleMenuGestion(e){
   if(e) e.stopPropagation();
-  if(gestionDesbloqueada){
-    toggleMenuGestion();
-    return;
-  }
-  solicitarClavePersonalizada(
-    GESTION_KEY_B64,
-    "gestion",
-    "🔐 Gestión Directiva",
-    "Ingresa la clave adicional de Gestión Directiva para acceder a los archivos reservados:",
-    () => toggleMenuGestion()
-  );
-}
-
-function toggleMenuGestion(){
   const panel = document.getElementById("gestionMenuPanel");
   const todos = [...GESTION_BASE, ...gestionCustom];
   panel.innerHTML = todos.map(it => `
@@ -2210,7 +2182,7 @@ function toggleMenuGestion(){
     </a>
   `).join("") + `
     <hr class="gestion-divider">
-    <button class="btn btn-primary" style="width:100%;font-size:0.82rem;padding:0.4rem" onclick="document.getElementById('gestionMenuPanel').classList.remove('open');document.getElementById('modalGestionAddOverlay').classList.add('active')">➕ Agregar Enlace</button>
+    <button class="btn btn-primary" style="width:100%;font-size:0.82rem;padding:0.4rem" onclick="document.getElementById('gestionMenuPanel').classList.remove('open');ejecutarProtegido(() => document.getElementById('modalGestionAddOverlay').classList.add('active'))">➕ Agregar Enlace</button>
   `;
   panel.classList.toggle("open");
 }
@@ -2228,9 +2200,11 @@ function guardarItemGestion(){
 }
 
 function eliminarItemGestion(id){
-  gestionCustom = gestionCustom.filter(x => x.id !== id);
-  localStorage.setItem("agenda_gestion_custom_items_v1", JSON.stringify(gestionCustom));
-  toggleMenuGestion();
+  ejecutarProtegido(() => {
+    gestionCustom = gestionCustom.filter(x => x.id !== id);
+    localStorage.setItem("agenda_gestion_custom_items_v1", JSON.stringify(gestionCustom));
+    toggleMenuGestion();
+  });
 }
 
 document.addEventListener("click", e => {
@@ -2238,7 +2212,7 @@ document.addEventListener("click", e => {
   if(drop && !drop.contains(e.target)) document.getElementById("gestionMenuPanel").classList.remove("open");
 });
 
-/* ===== INTRANET DOCENTES (ACCESO POR RUT + PLANIFICACIONES MAR-NOV + FOTOCOPIAS + FORMATOS) ===== */
+/* ===== INTRANET DOCENTES Y PANEL UTP (CLAVE 1976) ===== */
 function verificarUrlIntranetConfigurada(){
   if(!INTRANET_API_URL || INTRANET_API_URL.includes("PEGA_AQUI")){
     alert("Configura primero la URL del Web App de tu hoja 'Intranet' en la constante INTRANET_API_URL del código.");
@@ -2512,9 +2486,9 @@ async function eliminarEntregaDocente(id, esAdmin){
   }, 1200);
 }
 
-/* ===== PANEL ADMINISTRADOR UTP ===== */
+/* Acceso a botones de UTP protegido con clave 1976 */
 function abrirAdminIntranet(){
-  ejecutarProtegido(() => {
+  ejecutarProtegidoUTP(() => {
     if(!verificarUrlIntranetConfigurada()) return;
     document.getElementById("intranetLoginPanel").style.display = "none";
     document.getElementById("intranetDocentePanel").style.display = "none";
@@ -2604,8 +2578,6 @@ async function toggleEstadoImpresion(id){
   setTimeout(() => cargarDatosAdminIntranet(), 1000);
 }
 
-/* Cuadro resumen de dos entradas: funcionarios en vertical, meses en horizontal,
-   casillas con el nombre del planner y debajo la fecha en rojo entre () */
 function renderizarTablaPlanificacionesAdmin(){
   const tbodyMatriz = document.getElementById("adminMatrizPlanifTbody");
   const tbodyDetalle = document.getElementById("adminPlanifDetalleTbody");
@@ -2893,13 +2865,12 @@ async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
   const statusBadge = document.getElementById("cronoSyncStatus");
   if(btn) btn.innerHTML = "<span>⏳ Sincronizando...</span>";
-  if(statusBadge) statusBadge.textContent = "⏳ Vinculando Cronograma Escuela y Agenda...";
+  if(statusBadge) statusBadge.textContent = "⏳ Leyendo Cronograma Escuela y Agenda...";
 
   try{
     const mapaVinculado = new Map();
     let totalCronoLeidos = 0;
 
-    /* 1. Leer eventos desde Cronograma Escuela */
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
@@ -2928,7 +2899,7 @@ async function sincronizarTodo(){
         if(mesCampo) ultimoMesValido = mesCampo;
         if(anioCampo) ultimoAnioValido = anioCampo;
 
-        const rangoInfo = extraerRangoDesdeTexto(fRaw, anioCampo || ultimoAnioValido || new Date().getFullYear());
+        const rangoInfo = extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(fRaw, anioCampo || ultimoAnioValido || new Date().getFullYear());
         let diasDelEvento = rangoInfo ? rangoInfo.dias : [];
 
         if(diasDelEvento.length === 0){
@@ -2978,7 +2949,6 @@ async function sincronizarTodo(){
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
-    /* 2. Leer eventos desde Agenda y vincularlos mutuamente con Cronograma */
     try{
       const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
       const dataA = await resA.json();
@@ -3497,16 +3467,16 @@ function descargarDocumentoBibliotecaActual(){
 function abrirEditorBiblioteca(grp = null){
   editandoGrupoNombre = grp ? grp.clave : null;
   archivosNuevosBiblio = [];
-  archivosExistentesBiblio = grp ? [...grp.archivos] : [];
+  ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8 = grp ? [...grp.archivos] : [];
   document.getElementById("editorBiblioTitulo").textContent = grp ? "✏️ Editar Botón" : "➕ Subir Documento a Panel Técnico";
   document.getElementById("biblioNombreInput").value = grp ? grp.nombre : "";
   document.getElementById("biblioColorCustom").value = grp ? grp.color : "#1D4ED8";
   document.getElementById("biblioArchivoInput").value = "";
   document.getElementById("biblioColaArchivosNuevos").innerHTML = "";
   const boxEx = document.getElementById("biblioListaExistentesBox");
-  if(archivosExistentesBiblio.length > 0){
+  if(ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.length > 0){
     boxEx.style.display = "block";
-    document.getElementById("biblioListaExistentes").innerHTML = archivosExistentesBiblio.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
+    document.getElementById("biblioListaExistentes").innerHTML = ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
   } else {
     boxEx.style.display = "none";
   }
@@ -3532,8 +3502,8 @@ async function guardarBotonBiblioteca(){
   btn.textContent = "⏳ Guardando en Drive...";
 
   try{
-    if(editandoGrupoNombre && archivosExistentesBiblio.length > 0){
-      for(const arch of archivosExistentesBiblio){
+    if(editandoGrupoNombre && ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.length > 0){
+      for(const arch of ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8){
         await enviarPostSeguro(PANEL_TECNICO_API_URL, {
           accion: "guardar_boton",
           id: arch.id,
@@ -3547,7 +3517,12 @@ async function guardarBotonBiblioteca(){
 
     for(let i=0; i<archivosNuevosBiblio.length; i++){
       const file = archivosNuevosBiblio[i];
-      const base64 = await leerArchivoBase64(file);
+      const base64 = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result.split(",")[1]);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
       await enviarPostSeguro(PANEL_TECNICO_API_URL, {
         accion: "guardar_boton",
         id: `biblio_${Date.now()}_${i}`,
@@ -3650,8 +3625,8 @@ function cargarScriptExterno(url){
 
 function normalizarPropuestaIA(ev, anioRef){
   const textoFechaRaw = String(ev.fecha || ev.fechaInicio || ev.rango || "").trim();
-  const rangoInfo = extraerRangoDesdeTexto(textoFechaRaw, anioRef)
-    || extraerRangoDesdeTexto(ev.fechaFin || "", anioRef);
+  const rangoInfo = extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFechaRaw, anioRef)
+    || extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ev.fechaFin || "", anioRef);
 
   const fechaIni = rangoInfo ? rangoInfo.inicio : (parsearFecha(textoFechaRaw, "", anioRef) || "");
   const fechaFin = rangoInfo ? rangoInfo.fin : (parsearFecha(ev.fechaFin || textoFechaRaw, "", anioRef) || fechaIni);
