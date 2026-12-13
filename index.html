@@ -752,7 +752,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   text-align:left;
 }
 .matriz-doble-entrada td.celda-planner{
-  min-width:132px;
+  min-width:138px;
   text-align:center;
   vertical-align:middle;
   background:#FAFCFF;
@@ -767,7 +767,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   border-radius:5px;
   padding:0.18rem 0.4rem;
   text-decoration:none;
-  max-width:155px;
+  max-width:165px;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
@@ -1401,7 +1401,7 @@ body.buttons-unlocked .lock-tag{display:none;}
               </div>
               <div class="form-group">
                 <label class="form-label">Nombre del Formato *</label>
-                <input type="text" class="form-input" id="adminFmtTitulo" placeholder="Ej: Planner Marzo o Formato Evaluación">
+                <input type="text" class="form-input" id="adminFmtTitulo" placeholder="Ej: planner marzo o Formato Evaluación">
               </div>
               <div class="form-group">
                 <label class="form-label">Archivo *</label>
@@ -1941,7 +1941,7 @@ function formatearRutVisual(r){
   return cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv;
 }
 
-/* Formateo limpio de fecha de subida: DD-MM-YYYY HH:mm (o DD-MM-YYYY) */
+/* Formateo limpio de fecha de subida con barras: DD/MM/YYYY HH:mm (o DD/MM/YYYY) */
 function formatearFechaSubidaLimpia(raw){
   if(!raw) return "-";
   const s = String(raw).trim();
@@ -1951,7 +1951,7 @@ function formatearFechaSubidaLimpia(raw){
     const mm = mIso[2].padStart(2, "0");
     const yyyy = mIso[1];
     const hhmm = mIso[4] ? ` ${mIso[4].padStart(2, "0")}:${mIso[5]}` : "";
-    return `${dd}-${mm}-${yyyy}${hhmm}`;
+    return `${dd}/${mm}/${yyyy}${hhmm}`;
   }
   const mLat = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
   if(mLat){
@@ -1959,7 +1959,7 @@ function formatearFechaSubidaLimpia(raw){
     const mm = mLat[2].padStart(2, "0");
     const yyyy = mLat[3];
     const hhmm = mLat[4] ? ` ${mLat[4].padStart(2, "0")}:${mLat[5]}` : "";
-    return `${dd}-${mm}-${yyyy}${hhmm}`;
+    return `${dd}/${mm}/${yyyy}${hhmm}`;
   }
   const dt = new Date(s);
   if(!isNaN(dt.getTime())){
@@ -1968,12 +1968,12 @@ function formatearFechaSubidaLimpia(raw){
     const yyyy = dt.getFullYear();
     const hasTime = /\d{1,2}:\d{2}/.test(s);
     const hhmm = hasTime ? ` ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}` : "";
-    return `${dd}-${mm}-${yyyy}${hhmm}`;
+    return `${dd}/${mm}/${yyyy}${hhmm}`;
   }
   return s;
 }
 
-/* Fecha corta (DD-MM-YYYY) para poner en rojo entre paréntesis en el cuadro resumen */
+/* Fecha corta (DD/MM/YYYY) entre paréntesis en rojo para el cuadro resumen */
 function for9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(raw){
   if(!raw) return "";
   const limpia = formatearFechaSubidaLimpia(raw);
@@ -2605,7 +2605,7 @@ async function toggleEstadoImpresion(id){
 }
 
 /* Cuadro resumen de dos entradas: funcionarios en vertical, meses en horizontal,
-   casillas con el planner y debajo la fecha en rojo entre () */
+   casillas con el nombre del planner y debajo la fecha en rojo entre () */
 function renderizarTablaPlanificacionesAdmin(){
   const tbodyMatriz = document.getElementById("adminMatrizPlanifTbody");
   const tbodyDetalle = document.getElementById("adminPlanifDetalleTbody");
@@ -2626,14 +2626,15 @@ function renderizarTablaPlanificacionesAdmin(){
           return `<td style="text-align:center;color:#94A3B8">·</td>`;
         }
         const ultimo = matches[0];
-        const nombrePlanner = ultimo.archivoNombre || ultimo.titulo || "Planner";
+        const nombreBase = String(ultimo.archivoNombre || ultimo.titulo || `planner ${m.toLowerCase()}`)
+          .replace(/\.[^/.]+$/, "");
         const fechaRoja = for9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ultimo.fecha);
         const enlace = ultimo.urlVer || ultimo.urlDescargar || "#";
         const extraCount = matches.length > 1 ? ` <span style="font-size:0.68rem;color:#475569">(+${matches.length - 1})</span>` : "";
 
         return `
           <td class="celda-planner">
-            <a class="planner-cell-file" href="${enlace}" target="_blank" title="${nombrePlanner}">${nombrePlanner}</a>${extraCount}
+            <a class="planner-cell-file" href="${enlace}" target="_blank" title="${ultimo.archivoNombre || nombreBase}">${nombreBase}</a>${extraCount}
             <span class="planner-cell-date">${fechaRoja}</span>
           </td>
         `;
@@ -3011,7 +3012,6 @@ async function sincronizarTodo(){
           const existente = mapaVinculado.get(vKey);
 
           if(existente){
-            /* Vinculación mutua: conserva ambos IDs de fila y combina datos */
             existente.filaAgenda = filaAgenda;
             existente.startDate = fValida;
             existente.endDate = fFinValida;
