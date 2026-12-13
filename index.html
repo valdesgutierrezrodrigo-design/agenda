@@ -741,6 +741,49 @@ body.buttons-unlocked .lock-tag{display:none;}
   vertical-align:middle;
 }
 .clean-table tr:hover{background:#F8FAFC;}
+
+/* Cuadro resumen de dos entradas para Planificaciones */
+.matriz-doble-entrada th{
+  text-align:center;
+  background:#EFF6FF;
+  color:var(--primary-dark);
+}
+.matriz-doble-entrada th:first-child{
+  text-align:left;
+}
+.matriz-doble-entrada td.celda-planner{
+  min-width:132px;
+  text-align:center;
+  vertical-align:middle;
+  background:#FAFCFF;
+}
+.planner-cell-file{
+  display:inline-block;
+  font-size:0.76rem;
+  font-weight:700;
+  color:var(--primary-dark);
+  background:#EFF6FF;
+  border:1px solid #BFDBFE;
+  border-radius:5px;
+  padding:0.18rem 0.4rem;
+  text-decoration:none;
+  max-width:155px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.planner-cell-file:hover{
+  background:var(--primary);
+  color:#fff;
+}
+.planner-cell-date{
+  display:block;
+  margin-top:0.2rem;
+  font-size:0.72rem;
+  font-weight:700;
+  color:#DC2626;
+}
+
 .pill-status{
   padding:0.2rem 0.55rem;
   border-radius:99px;
@@ -1013,7 +1056,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 </header>
 
 <div class="container" id="mainContainer">
-  
+
   <aside class="sidebar" id="sidebarPanel">
     <div>
       <div class="clock-card" style="margin-bottom:0.85rem">
@@ -1044,7 +1087,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 
   <div class="main-wrapper">
     <main class="main-content">
-      
+
       <!-- VISTA SEMANAL -->
       <div id="view-semanal">
         <div class="calendar-header">
@@ -1137,22 +1180,44 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="meses-tracker-grid" id="docenteMesesTracker"></div>
           </div>
 
-          <div class="intranet-card">
-            <h4 style="font-size:0.96rem">✅ Confirmación de Archivos Subidos (Planificaciones y Fotocopias)</h4>
+          <!-- APARTADO 1 DOCENTE: PLANIFICACIONES -->
+          <div class="intranet-card" style="border-color:#2563EB">
+            <h4 style="font-size:0.96rem;color:var(--primary-dark)">📘 Mis Planificaciones Subidas (con fecha de ingreso)</h4>
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
                   <tr>
-                    <th>Fecha Envío</th>
-                    <th>Tipo</th>
-                    <th>Mes / Curso-Letra</th>
+                    <th>Fecha Subida</th>
+                    <th>Mes</th>
                     <th>Descripción</th>
                     <th>Archivo</th>
                     <th>Estado / Ver</th>
                   </tr>
                 </thead>
-                <tbody id="docenteEntregasTbody">
-                  <tr><td colspan="6" style="text-align:center;color:var(--text-light)">Sin archivos registrados.</td></tr>
+                <tbody id="docentePlanifTbody">
+                  <tr><td colspan="5" style="text-align:center;color:var(--text-light)">Sin planificaciones registradas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- APARTADO 2 DOCENTE: MATERIAL PARA IMPRESIÓN / FOTOCOPIAS -->
+          <div class="intranet-card" style="border-color:#10B981">
+            <h4 style="font-size:0.96rem;color:#065F46">🖨️ Mi Material para Impresión / Fotocopias (con fecha de ingreso)</h4>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Fecha Subida</th>
+                    <th>Curso / Letra</th>
+                    <th>Copias</th>
+                    <th>Descripción</th>
+                    <th>Archivo</th>
+                    <th>Estado / Ver</th>
+                  </tr>
+                </thead>
+                <tbody id="docenteFotocopiasTbody">
+                  <tr><td colspan="6" style="text-align:center;color:var(--text-light)">Sin material de impresión registrado.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1225,10 +1290,61 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- BANDEJA DE MATERIAL PARA IMPRESIÓN / FOTOCOPIA -->
+          <!-- APARTADO SEPARADO UTP: PLANIFICACIONES (CUADRO RESUMEN DOS ENTRADAS + DETALLE) -->
+          <div class="intranet-card" style="border-color:var(--primary)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+              <h4 style="font-size:0.98rem;color:var(--primary-dark)">📘 Apartado Planificaciones — Cuadro Resumen de Dos Entradas (Marzo a Noviembre)</h4>
+              <select class="form-select" id="adminFiltroMesPlanif" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem" onchange="renderizarTablaPlanificacionesAdmin()">
+                <option value="">Todos los meses (Marzo – Noviembre)</option>
+                <option value="Marzo">Marzo</option>
+                <option value="Abril">Abril</option>
+                <option value="Mayo">Mayo</option>
+                <option value="Junio">Junio</option>
+                <option value="Julio">Julio</option>
+                <option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option>
+                <option value="Octubre">Octubre</option>
+                <option value="Noviembre">Noviembre</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="clean-table matriz-doble-entrada">
+                <thead>
+                  <tr>
+                    <th>Funcionario</th>
+                    <th>Marzo</th><th>Abril</th><th>Mayo</th><th>Junio</th><th>Julio</th><th>Agosto</th><th>Septiembre</th><th>Octubre</th><th>Noviembre</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMatrizPlanifTbody">
+                  <tr><td colspan="10" style="text-align:center;color:var(--text-light)">Cargando cuadro resumen...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Fecha Subida</th>
+                    <th>Funcionario</th>
+                    <th>Mes</th>
+                    <th>Descripción</th>
+                    <th>Archivo</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPlanifDetalleTbody">
+                  <tr><td colspan="6" style="text-align:center;color:var(--text-light)">Sin planificaciones recibidas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- APARTADO SEPARADO UTP: MATERIAL PARA IMPRESIÓN / FOTOCOPIAS -->
           <div class="intranet-card" style="border-color:#10B981">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
-              <h4 style="font-size:0.98rem;color:#065F46">🖨️ Material Solicitado para Fotocopia / Impresión</h4>
+              <h4 style="font-size:0.98rem;color:#065F46">🖨️ Apartado Material para Impresión / Fotocopias</h4>
               <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
                 <select class="form-select" id="adminFiltroCursoImp" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem" onchange="renderizarTablaImpresionesAdmin()">
                   <option value="">Todos los cursos</option>
@@ -1254,8 +1370,8 @@ body.buttons-unlocked .lock-tag{display:none;}
               <table class="clean-table">
                 <thead>
                   <tr>
-                    <th>Fecha</th>
-                    <th>Docente</th>
+                    <th>Fecha Subida</th>
+                    <th>Funcionario</th>
                     <th>Curso y Letra</th>
                     <th>Copias</th>
                     <th>Descripción</th>
@@ -1266,58 +1382,6 @@ body.buttons-unlocked .lock-tag{display:none;}
                 </thead>
                 <tbody id="adminImpresionesTbody">
                   <tr><td colspan="8" style="text-align:center;color:var(--text-light)">Sin solicitudes de impresión.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- ESTADÍSTICA DE PLANIFICACIONES MENSUALES (MARZO A NOVIEMBRE) -->
-          <div class="intranet-card" style="border-color:var(--primary)">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
-              <h4 style="font-size:0.98rem;color:var(--primary-dark)">📘 Estadística y Cumplimiento de Planificaciones (Marzo a Noviembre)</h4>
-              <select class="form-select" id="adminFiltroMesPlanif" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem" onchange="renderizarTablaPlanificacionesAdmin()">
-                <option value="">Todos los meses (Marzo – Noviembre)</option>
-                <option value="Marzo">Marzo</option>
-                <option value="Abril">Abril</option>
-                <option value="Mayo">Mayo</option>
-                <option value="Junio">Junio</option>
-                <option value="Julio">Julio</option>
-                <option value="Agosto">Agosto</option>
-                <option value="Septiembre">Septiembre</option>
-                <option value="Octubre">Octubre</option>
-                <option value="Noviembre">Noviembre</option>
-              </select>
-            </div>
-
-            <div class="table-wrap">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th>Docente</th>
-                    <th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th>
-                    <th>Total</th>
-                  </tr>
-                </thead>
-                <tbody id="adminMatrizPlanifTbody">
-                  <tr><td colspan="11" style="text-align:center;color:var(--text-light)">Cargando estadística...</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="table-wrap">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Docente</th>
-                    <th>Mes</th>
-                    <th>Descripción</th>
-                    <th>Archivo</th>
-                    <th>Acciones</th>
-                  </tr>
-                </thead>
-                <tbody id="adminPlanifDetalleTbody">
-                  <tr><td colspan="6" style="text-align:center;color:var(--text-light)">Sin planificaciones recibidas.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1337,7 +1401,7 @@ body.buttons-unlocked .lock-tag{display:none;}
               </div>
               <div class="form-group">
                 <label class="form-label">Nombre del Formato *</label>
-                <input type="text" class="form-input" id="adminFmtTitulo" placeholder="Ej: Formato Planificación Mensual 2026">
+                <input type="text" class="form-input" id="adminFmtTitulo" placeholder="Ej: Planner Marzo o Formato Evaluación">
               </div>
               <div class="form-group">
                 <label class="form-label">Archivo *</label>
@@ -1352,11 +1416,12 @@ body.buttons-unlocked .lock-tag{display:none;}
                     <th>Categoría</th>
                     <th>Nombre del Formato</th>
                     <th>Archivo</th>
+                    <th>Fecha Subida</th>
                     <th>Acciones</th>
                   </tr>
                 </thead>
                 <tbody id="adminFormatosTbody">
-                  <tr><td colspan="4" style="text-align:center;color:var(--text-light)">Sin formatos cargados aún.</td></tr>
+                  <tr><td colspan="5" style="text-align:center;color:var(--text-light)">Sin formatos cargados aún.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1701,7 +1766,7 @@ body.buttons-unlocked .lock-tag{display:none;}
 </div>
 
 <script>
-const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8/exec";
+const CRONOGRAMA_API_URL = "https://script.google.com/macros/s/AKfycbyGdPdKqoNU-VsRcAmv77yhd8kB5XazlhjHqrahJ91ZuNL8Y2px8iYciYeHN8sfSh5eXH8/exec";
 const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ6m5R6mD3c7aSHhVi6Jdwh691UlyNmn7JilXHiiIkojOanvvsSY/exec";
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 const INTRANET_API_URL = "https://script.google.com/macros/s/AKfycbzDkfnjcQ1v379ePt8l_oWTAmQhw5xhRUwhrDRacwe0b2LQReNZgJyjvZEcr4yb8QcT/exec";
@@ -1826,7 +1891,7 @@ let iaPendientes = null;
 let eventosDetectadosIA = [];
 let editandoGrupoNombre = null;
 let archivosNuevosBiblio = [];
-let ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8 = [];
+let archivosExistentesBiblio = [];
 let grupoVisorActual = null;
 let indiceArchivoVisorActual = 0;
 
@@ -1872,12 +1937,54 @@ function formatearRutVisual(r){
   const dv = limpio.slice(-1);
   return cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv;
 }
+
+/* Formateo limpio de fecha de subida: DD-MM-YYYY HH:mm (o DD-MM-YYYY) */
+function formatearFechaSubidaLimpia(raw){
+  if(!raw) return "-";
+  const s = String(raw).trim();
+  const mIso = s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2}))?/);
+  if(mIso){
+    const dd = mIso[3].padStart(2, "0");
+    const mm = mIso[2].padStart(2, "0");
+    const yyyy = mIso[1];
+    const hhmm = mIso[4] ? ` ${mIso[4].padStart(2, "0")}:${mIso[5]}` : "";
+    return `${dd}-${mm}-${yyyy}${hhmm}`;
+  }
+  const mLat = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if(mLat){
+    const dd = mLat[1].padStart(2, "0");
+    const mm = mLat[2].padStart(2, "0");
+    const yyyy = mLat[3];
+    const hhmm = mLat[4] ? ` ${mLat[4].padStart(2, "0")}:${mLat[5]}` : "";
+    return `${dd}-${mm}-${yyyy}${hhmm}`;
+  }
+  const dt = new Date(s);
+  if(!isNaN(dt.getTime())){
+    const dd = String(dt.getDate()).padStart(2, "0");
+    const mm = String(dt.getMonth() + 1).padStart(2, "0");
+    const yyyy = dt.getFullYear();
+    const hasTime = /\d{1,2}:\d{2}/.test(s);
+    const hhmm = hasTime ? ` ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}` : "";
+    return `${dd}-${mm}-${yyyy}${hhmm}`;
+  }
+  return s;
+}
+
+/* Fecha corta (DD-MM-YYYY) para poner en rojo entre paréntesis en el cuadro resumen */
+function for9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(raw){
+  if(!raw) return "";
+  const limpia = formatearFechaSubidaLimpia(raw);
+  const soloFecha = limpia.split(" ")[0];
+  return soloFecha ? `(${soloFecha})` : "";
+}
+
 function esFechaIsoValida(fStr){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fStr || ""))) return false;
   const [y, m, d] = fStr.split("-").map(Number);
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && (dt.getMonth() + 1) === m && dt.getDate() === d;
 }
+
 function evaluarCompletitudFecha(textoOriginal, fechaIso){
   const faltantes = [];
   if(!esFechaIsoValida(fechaIso)){
@@ -1901,6 +2008,7 @@ function evaluarCompletitudFecha(textoOriginal, fechaIso){
   }
   return { completa: true, motivo: "" };
 }
+
 function parsearFecha(str, mesFallback = "", anioFallback = ""){
   if(!str && !mesFallback) return null;
   if(str instanceof Date && !isNaN(str.getTime())) return formatDateKey(str);
@@ -1935,7 +2043,7 @@ function parsearFecha(str, mesFallback = "", anioFallback = ""){
   return null;
 }
 
-function extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFecha, anioDefault = "2027"){
+function extraerRangoDesdeTexto(textoFecha, anioDefault = "2027"){
   const norm = normalizarTexto(textoFecha);
   const anio = String(anioDefault || "2027").match(/\d{4}/)?.[0] || "2027";
   const mesesKeys = Object.keys(mesesMap).join("|");
@@ -1947,10 +2055,12 @@ function extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFecha, anioDefault = "2027")
     const mes = mesesMap[mRangoMismoMes[3]];
     const y = mRangoMismoMes[4] || anio;
     if(d1 <= d2){
+      const f1 = `${y}-${mes}-${String(d1).padStart(2,'0')}`;
+      const f2 = `${y}-${mes}-${String(d2).padStart(2,'0')}`;
       return {
-        inicio: `${y}-${mes}-${String(d1).padStart(2,'0')}`,
-        fin: `${y}-${mes}-${String(d2).padStart(2,'0')}`,
-        dias: obtenerFechasRango(`${y}-${mes}-${String(d1).padStart(2,'0')}`, `${y}-${mes}-${String(d2).padStart(2,'0')}`)
+        inicio: f1,
+        fin: f2,
+        dias: obtenerFechasRango(f1, f2)
       };
     }
   }
@@ -1987,6 +2097,7 @@ function obtenerFechasRango(ini, fin){
   }
   return lista;
 }
+
 function extraerCampoFila(obj, claves, indiceFallback = -1){
   if(Array.isArray(obj)){
     if(indiceFallback >= 0 && obj[indiceFallback] !== undefined && obj[indiceFallback] !== null){
@@ -2003,6 +2114,7 @@ function extraerCampoFila(obj, claves, indiceFallback = -1){
   }
   return "";
 }
+
 function construirPayloadCronograma(accion, datos){
   const fIso = parsearFecha(datos.fechaDoc || datos.fecha) || formatDateKey(new Date());
   const [yStr, mStr, dStr] = fIso.split("-");
@@ -2213,14 +2325,14 @@ function r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(){
   };
   Object.keys(mapCats).forEach(cat => {
     const el = mapCats[cat];
-    const items = docenteFormatosActuales.filter(f => normalizarTexto(f.categoria) === normalizarTexto(cat));
+    const items = docenteFormatosActuales.filter(f => normalizarTexto(f.categoria).includes(normalizarTexto(cat)) || normalizarTexto(cat).includes(normalizarTexto(f.categoria)));
     if(items.length === 0){
       el.innerHTML = `<span style="color:var(--text-light);font-style:italic">Sin formato cargado aún.</span>`;
     } else {
       el.innerHTML = items.map(f => `
         <div class="formato-item">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600" title="${f.titulo}">📄 ${f.titulo}</span>
-          <a class="btn btn-primary" style="padding:0.2rem 0.45rem;font-size:0.74rem;flex-shrink:0" href="${f.urlDescargar || f.urlVer}" target="_blank">⬇️</a>
+          <a class="btn btn-primary" style="padding:0.2rem 0.45rem;font-size:0.74rem;flex-shrink:0" href="${f.urlDescargar || f.urlVer}" target="_blank" title="Descargar">⬇️</a>
         </div>
       `).join("");
     }
@@ -2242,35 +2354,51 @@ function r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(){
 }
 
 function r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(lista){
-  const tbody = document.getElementById("docenteEntregasTbody");
-  if(!lista || lista.length === 0){
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light)">Aún no has subido planificaciones ni material de impresión.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = lista.map(ent => {
-    const esFoto = normalizarTexto(ent.tipo).includes("fotocopia");
-    const detalleUbic = esFoto
-      ? `<b>${ent.curso} ${ent.letra}</b> (${ent.copias || 1} copias)`
-      : `<b>Mes: ${ent.mes || "-"}</b>`;
-    const estadoBadge = esFoto
-      ? `<span class="pill-status ${normalizarTexto(ent.estadoImpresion) === 'impreso' ? 'activo' : 'pendiente'}">${ent.estadoImpresion || 'Pendiente'}</span>`
-      : `<span class="pill-status activo">✅ Recibida</span>`;
+  const tbodyPlan = document.getElementById("docentePlanifTbody");
+  const tbodyFoto = document.getElementById("docenteFotocopiasTbody");
 
-    return `
+  const planifs = (lista || []).filter(e => !normalizarTexto(e.tipo).includes("fotocopia"));
+  const fotos = (lista || []).filter(e => normalizarTexto(e.tipo).includes("fotocopia"));
+
+  if(planifs.length === 0){
+    tbodyPlan.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-light)">Aún no has subido planificaciones.</td></tr>`;
+  } else {
+    tbodyPlan.innerHTML = planifs.map(ent => `
       <tr>
-        <td>${ent.fecha}</td>
-        <td><span class="pill-tipo ${esFoto ? 'fotocopia' : ''}">${esFoto ? '🖨️ Fotocopia' : '📘 Planificación'}</span></td>
-        <td>${detalleUbic}</td>
+        <td><b>${formatearFechaSubidaLimpia(ent.fecha)}</b></td>
+        <td><span class="pill-tipo">${ent.mes || "-"}</span></td>
         <td><b>${ent.titulo}</b></td>
         <td>${ent.archivoNombre}</td>
         <td style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap">
-          ${estadoBadge}
+          <span class="pill-status activo">✅ Recibida</span>
           <a class="btn btn-primary" style="padding:0.22rem 0.5rem;font-size:0.76rem" href="${ent.urlVer}" target="_blank">👁️</a>
           <button type="button" class="btn btn-urgent" style="padding:0.22rem 0.5rem;font-size:0.76rem" onclick="eliminarEntregaDocente('${ent.id}', false)">🗑️</button>
         </td>
       </tr>
-    `;
-  }).join("");
+    `).join("");
+  }
+
+  if(fotos.length === 0){
+    tbodyFoto.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-light)">Aún no has subido material para impresión / fotocopias.</td></tr>`;
+  } else {
+    tbodyFoto.innerHTML = fotos.map(ent => {
+      const impreso = normalizarTexto(ent.estadoImpresion) === "impreso";
+      return `
+        <tr>
+          <td><b>${formatearFechaSubidaLimpia(ent.fecha)}</b></td>
+          <td><span class="pill-tipo fotocopia">${ent.curso} ${ent.letra}</span></td>
+          <td style="font-weight:800;text-align:center">${ent.copias || 1}</td>
+          <td><b>${ent.titulo}</b></td>
+          <td>${ent.archivoNombre}</td>
+          <td style="display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap">
+            <span class="pill-status ${impreso ? 'activo' : 'pendiente'}">${impreso ? '✅ Impreso' : (ent.estadoImpresion || 'Pendiente')}</span>
+            <a class="btn btn-primary" style="padding:0.22rem 0.5rem;font-size:0.76rem" href="${ent.urlVer}" target="_blank">👁️</a>
+            <button type="button" class="btn btn-urgent" style="padding:0.22rem 0.5rem;font-size:0.76rem" onclick="eliminarEntregaDocente('${ent.id}', false)">🗑️</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
 }
 
 function abrirModalSubirPlanificacion(){
@@ -2413,7 +2541,7 @@ async function cargarDatosAdminIntranet(){
 
 function actualizarKpisAdmin(){
   const activos = intranetDocentesLista.filter(d => normalizarTexto(d.estado) !== "bloqueado");
-  const planifs = intranetEntregasLista.filter(e => normalizarTexto(e.tipo).includes("planific"));
+  const planifs = intranetEntregasLista.filter(e => !normalizarTexto(e.tipo).includes("fotocopia"));
   const fotocopiasPend = intranetEntregasLista.filter(e =>
     normalizarTexto(e.tipo).includes("fotocopia") && normalizarTexto(e.estadoImpresion) !== "impreso"
   );
@@ -2443,7 +2571,7 @@ function renderizarTablaImpresionesAdmin(){
   if(fEst) lista = lista.filter(e => normalizarTexto(e.estadoImpresion) === normalizarTexto(fEst));
 
   if(lista.length === 0){
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-light)">No hay material de fotocopia con los filtros seleccionados.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-light)">No hay material de impresión con los filtros seleccionados.</td></tr>`;
     return;
   }
 
@@ -2451,7 +2579,7 @@ function renderizarTablaImpresionesAdmin(){
     const impreso = normalizarTexto(ent.estadoImpresion) === "impreso";
     return `
       <tr>
-        <td>${ent.fecha}</td>
+        <td><b>${formatearFechaSubidaLimpia(ent.fecha)}</b></td>
         <td><b>${ent.docente}</b></td>
         <td><span class="pill-tipo fotocopia">${ent.curso} — Letra ${ent.letra}</span></td>
         <td style="font-weight:800;text-align:center">${ent.copias || 1}</td>
@@ -2473,28 +2601,45 @@ async function toggleEstadoImpresion(id){
   setTimeout(() => cargarDatosAdminIntranet(), 1000);
 }
 
+/* Cuadro resumen de dos entradas: funcionarios en vertical, meses en horizontal,
+   casillas con el planner y debajo la fecha en rojo entre () */
 function renderizarTablaPlanificacionesAdmin(){
   const tbodyMatriz = document.getElementById("adminMatrizPlanifTbody");
   const tbodyDetalle = document.getElementById("adminPlanifDetalleTbody");
   const mesFiltro = document.getElementById("adminFiltroMesPlanif")?.value || "";
 
-  const planifs = intranetEntregasLista.filter(e => normalizarTexto(e.tipo).includes("planific"));
+  const planifs = intranetEntregasLista.filter(e => !normalizarTexto(e.tipo).includes("fotocopia"));
 
   if(intranetDocentesLista.length === 0){
-    tbodyMatriz.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--text-light)">Agrega usuarios en la nómina inferior para ver la estadística.</td></tr>`;
+    tbodyMatriz.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-light)">Agrega funcionarios en la nómina inferior para ver el cuadro resumen.</td></tr>`;
   } else {
     tbodyMatriz.innerHTML = intranetDocentesLista.map(doc => {
-      let countMeses = 0;
       const celdas = MESES_PLANIFICACION.map(m => {
-        const tiene = planifs.some(p => p.rut === doc.rut && normalizarTexto(p.mes) === normalizarTexto(m));
-        if(tiene) countMeses++;
-        return `<td style="text-align:center">${tiene ? '✅' : '·'}</td>`;
+        const matches = planifs.filter(p =>
+          limpiarRutCliente(p.rut) === limpiarRutCliente(doc.rut) &&
+          normalizarTexto(p.mes) === normalizarTexto(m)
+        );
+        if(matches.length === 0){
+          return `<td style="text-align:center;color:#94A3B8">·</td>`;
+        }
+        const ultimo = matches[0];
+        const nombrePlanner = ultimo.archivoNombre || ultimo.titulo || "Planner";
+        const fechaRoja = for9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ultimo.fecha);
+        const enlace = ultimo.urlVer || ultimo.urlDescargar || "#";
+        const extraCount = matches.length > 1 ? ` <span style="font-size:0.68rem;color:#475569">(+${matches.length - 1})</span>` : "";
+
+        return `
+          <td class="celda-planner">
+            <a class="planner-cell-file" href="${enlace}" target="_blank" title="${nombrePlanner}">${nombrePlanner}</a>${extraCount}
+            <span class="planner-cell-date">${fechaRoja}</span>
+          </td>
+        `;
       }).join("");
+
       return `
         <tr>
           <td><b>${doc.nombre}</b><br><span style="font-size:0.72rem;color:var(--text-light)">${doc.curso || ''}</span></td>
           ${celdas}
-          <td style="font-weight:800;text-align:center;color:var(--primary-dark)">${countMeses}/9</td>
         </tr>
       `;
     }).join("");
@@ -2506,7 +2651,7 @@ function renderizarTablaPlanificacionesAdmin(){
   } else {
     tbodyDetalle.innerHTML = filtradas.map(ent => `
       <tr>
-        <td>${ent.fecha}</td>
+        <td><b>${formatearFechaSubidaLimpia(ent.fecha)}</b></td>
         <td><b>${ent.docente}</b></td>
         <td><span class="pill-tipo">${ent.mes || "-"}</span></td>
         <td>${ent.titulo}</td>
@@ -2524,7 +2669,7 @@ function renderizarTablaPlanificacionesAdmin(){
 function renderizarTablaFormatosAdmin(){
   const tbody = document.getElementById("adminFormatosTbody");
   if(intranetFormatosLista.length === 0){
-    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-light)">No hay formatos subidos todavía.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-light)">No hay formatos subidos todavía.</td></tr>`;
     return;
   }
   tbody.innerHTML = intranetFormatosLista.map(f => `
@@ -2532,6 +2677,7 @@ function renderizarTablaFormatosAdmin(){
       <td><span class="pill-tipo">${f.categoria}</span></td>
       <td><b>${f.titulo}</b></td>
       <td>${f.archivoNombre}</td>
+      <td>${formatearFechaSubidaLimpia(f.fecha)}</td>
       <td style="display:flex;gap:0.35rem">
         <a class="btn btn-primary" style="padding:0.22rem 0.5rem;font-size:0.76rem" href="${f.urlDescargar || f.urlVer}" target="_blank">⬇️</a>
         <button type="button" class="btn btn-urgent" style="padding:0.22rem 0.5rem;font-size:0.76rem" onclick="eliminarFormatoOficial('${f.id}')">🗑️</button>
@@ -2751,17 +2897,19 @@ async function sincronizarTodo(){
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
-      const listaC = Array.isArray(dataC) ? dataC : (dataC.datos || dataC.eventos || dataC.filas || []);
+      const listaC = Array.isArray(dataC)
+        ? dataC
+        : (dataC.datos || dataC.eventos || dataC.filas || dataC.cronograma || dataC.registros || []);
 
       let ultimaFechaValida = "";
       let ultimoMesValido = "";
       let ultimoAnioValido = "";
 
       listaC.forEach((item, idx) => {
-        const fRaw = extraerCampoFila(item, ["fecha", "fechadoc", "fecha_doc", "dia"], 0);
-        const tit = extraerCampoFila(item, ["actividad", "titulo", "asunto", "evento", "compromiso"], 1);
-        const respRaw = extraerCampoFila(item, ["responsables", "responsable", "remitente", "convoca"], 2);
-        const obsRaw = extraerCampoFila(item, ["observaciones", "observacion", "sintesis", "detalle"], 3);
+        const fRaw = extraerCampoFila(item, ["fecha", "fechadoc", "fecha_doc", "dia", "fecha_actividad", "fecha inicio"], 0);
+        const tit = extraerCampoFila(item, ["actividad", "titulo", "asunto", "evento", "compromiso", "hito", "nombre"], 1);
+        const respRaw = extraerCampoFila(item, ["responsables", "responsable", "remitente", "convoca", "encargado"], 2);
+        const obsRaw = extraerCampoFila(item, ["observaciones", "observacion", "sintesis", "detalle", "descripcion", "accion", "accion requerida"], 3);
         const horaCampo = extraerCampoFila(item, ["hora", "horario"], 4);
         const mesCampo = extraerCampoFila(item, ["mes"], 5);
         const anioCampo = extraerCampoFila(item, ["ano", "anio", "year"], 6);
@@ -2769,21 +2917,29 @@ async function sincronizarTodo(){
         const estCampo = extraerCampoFila(item, ["estado"], 8);
 
         const titNorm = normalizarTexto(tit);
-        if(!tit || titNorm === "actividad" || titNorm === "cronograma escuela carlos condell") return;
+        if(!tit || titNorm === "actividad" || titNorm === "asunto" || titNorm === "cronograma escuela carlos condell") return;
 
         if(mesCampo) ultimoMesValido = mesCampo;
         if(anioCampo) ultimoAnioValido = anioCampo;
 
-        let fVal = parsearFecha(fRaw, mesCampo || ultimoMesValido, anioCampo || ultimoAnioValido);
-        if(fVal){
-          ultimaFechaValida = fVal;
-        } else if(ultimaFechaValida && !fRaw){
-          fVal = ultimaFechaValida;
-        }
-        if(!fVal) return;
+        const rangoInfo = extraerRangoDesdeTexto(fRaw, anioCampo || ultimoAnioValido || new Date().getFullYear());
+        let diasDelEvento = rangoInfo ? rangoInfo.dias : [];
 
-        const clave = `${fVal}_${normalizarTexto(tit)}_${idx}`;
-        const horaMatch = `${horaCampo} ${obsRaw}`.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+        if(diasDelEvento.length === 0){
+          let fVal = parsearFecha(fRaw, mesCampo || ultimoMesValido, anioCampo || ultimoAnioValido);
+          if(fVal){
+            ultimaFechaValida = fVal;
+          } else if(ultimaFechaValida && !fRaw){
+            fVal = ultimaFechaValida;
+          }
+          if(fVal) diasDelEvento = [fVal];
+        } else {
+          ultimaFechaValida = diasDelEvento[diasDelEvento.length - 1];
+        }
+
+        if(diasDelEvento.length === 0) return;
+
+        const horaMatch = `${horaCampo} ${obsRaw} ${tit}`.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
         const horaFinal = horaMatch ? `${horaMatch[1].padStart(2,'0')}:${horaMatch[2]}` : "";
         const mins = horaMatch ? (parseInt(horaMatch[1])*60 + parseInt(horaMatch[2])) : 500;
         const filaCrono = item.fila || item.row || (idx + 2);
@@ -2791,25 +2947,28 @@ async function sincronizarTodo(){
         const isDone = (estadoStr === "realizado" || estadoStr === "finalizado" || estadoStr === "gestionado");
         const partesObs = obsRaw.split("|").map(s => s.trim());
 
-        mapaEventos.set(clave, {
-          id: `unif_${filaCrono}_${idx}`,
-          groupId: `grp_${fVal}_${normalizarTexto(tit)}`,
-          filaCrono: filaCrono,
-          filaAgenda: "",
-          date: fVal,
-          startDate: fVal,
-          endDate: fVal,
-          time: horaFinal,
-          timeMinutos: mins,
-          subject: tit,
-          sender: respRaw || "Cronograma Escuela",
-          detail: partesObs[0] || "",
-          accion: partesObs[1] || "",
-          priority: ["Alta","Media","Baja"].includes(prioCampo) ? prioCampo : "Media",
-          status: isDone ? "managed" : "pending",
-          respaldos: []
+        diasDelEvento.forEach((diaKey, dIdx) => {
+          const clave = `${diaKey}_${normalizarTexto(tit)}_${idx}_${dIdx}`;
+          mapaEventos.set(clave, {
+            id: `unif_${filaCrono}_${idx}_${dIdx}`,
+            groupId: `grp_${diasDelEvento[0]}_${normalizarTexto(tit)}`,
+            filaCrono: filaCrono,
+            filaAgenda: "",
+            date: diaKey,
+            startDate: diasDelEvento[0],
+            endDate: diasDelEvento[diasDelEvento.length - 1],
+            time: horaFinal,
+            timeMinutos: mins,
+            subject: tit,
+            sender: respRaw || "Cronograma Escuela",
+            detail: partesObs[0] || "",
+            accion: partesObs[1] || "",
+            priority: ["Alta","Media","Baja"].includes(prioCampo) ? prioCampo : "Media",
+            status: isDone ? "managed" : "pending",
+            respaldos: []
+          });
+          totalCronoLeidos++;
         });
-        totalCronoLeidos++;
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
@@ -2842,7 +3001,6 @@ async function sincronizarTodo(){
 
         const rango = obtenerFechasRango(fValida, fFinValida);
         rango.forEach((dia, rIdx) => {
-          const prefijoCoincidencia = `${dia}_${normalizarTexto(asunto)}_`;
           let coincidencias = 0;
 
           mapaEventos.forEach((existente) => {
@@ -2857,7 +3015,7 @@ async function sincronizarTodo(){
           });
 
           if(coincidencias === 0){
-            mapaEventos.set(`${prefijoCoincidencia}ag_${filaAgenda}_${rIdx}`, {
+            mapaEventos.set(`${dia}_${normalizarTexto(asunto)}_ag_${filaAgenda}_${rIdx}`, {
               id: `ag_${filaAgenda}_${rIdx}`,
               groupId: `grp_${fValida}_${normalizarTexto(asunto)}`,
               filaCrono: "",
@@ -3332,16 +3490,16 @@ function descargarDocumentoBibliotecaActual(){
 function abrirEditorBiblioteca(grp = null){
   editandoGrupoNombre = grp ? grp.clave : null;
   archivosNuevosBiblio = [];
-  ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8 = grp ? [...grp.archivos] : [];
+  archivosExistentesBiblio = grp ? [...grp.archivos] : [];
   document.getElementById("editorBiblioTitulo").textContent = grp ? "✏️ Editar Botón" : "➕ Subir Documento a Panel Técnico";
   document.getElementById("biblioNombreInput").value = grp ? grp.nombre : "";
   document.getElementById("biblioColorCustom").value = grp ? grp.color : "#1D4ED8";
   document.getElementById("biblioArchivoInput").value = "";
   document.getElementById("biblioColaArchivosNuevos").innerHTML = "";
   const boxEx = document.getElementById("biblioListaExistentesBox");
-  if(ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.length > 0){
+  if(archivosExistentesBiblio.length > 0){
     boxEx.style.display = "block";
-    document.getElementById("biblioListaExistentes").innerHTML = ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
+    document.getElementById("biblioListaExistentes").innerHTML = archivosExistentesBiblio.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
   } else {
     boxEx.style.display = "none";
   }
@@ -3367,8 +3525,8 @@ async function guardarBotonBiblioteca(){
   btn.textContent = "⏳ Guardando en Drive...";
 
   try{
-    if(editandoGrupoNombre && ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.length > 0){
-      for(const arch of ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8){
+    if(editandoGrupoNombre && archivosExistentesBiblio.length > 0){
+      for(const arch of archivosExistentesBiblio){
         await enviarPostSeguro(PANEL_TECNICO_API_URL, {
           accion: "guardar_boton",
           id: arch.id,
@@ -3485,8 +3643,8 @@ function cargarScriptExterno(url){
 
 function normalizarPropuestaIA(ev, anioRef){
   const textoFechaRaw = String(ev.fecha || ev.fechaInicio || ev.rango || "").trim();
-  const rangoInfo = extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFechaRaw, anioRef)
-    || extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ev.fechaFin || "", anioRef);
+  const rangoInfo = extraerRangoDesdeTexto(textoFechaRaw, anioRef)
+    || extraerRangoDesdeTexto(ev.fechaFin || "", anioRef);
 
   const fechaIni = rangoInfo ? rangoInfo.inicio : (parsearFecha(textoFechaRaw, "", anioRef) || "");
   const fechaFin = rangoInfo ? rangoInfo.fin : (parsearFecha(ev.fechaFin || textoFechaRaw, "", anioRef) || fechaIni);
