@@ -38,7 +38,6 @@ body{
   flex-direction:column;
 }
 
-/* ===== HEADER ===== */
 .header{
   background:linear-gradient(135deg,#071120 0%,#132746 100%);
   padding:0.85rem 1.5rem;
@@ -75,7 +74,6 @@ body{
 
 .header-right{display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center}
 
-/* ===== BOTONES CON BORDES DE COLOR ===== */
 .btn{
   padding:0.5rem 0.95rem;
   border-radius:8px;
@@ -101,10 +99,7 @@ body{
 .btn-header.date-btn{border-color:#38BDF8;}
 .btn-header.lock-btn{border-color:#F87171;}
 .btn-header.lock-btn.unlocked{border-color:#34D399;background:rgba(16,185,129,0.2);}
-.btn-header:hover{
-  background:rgba(255,255,255,0.2);
-  transform:translateY(-2px);
-}
+.btn-header:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px);}
 
 .btn-primary{background:#fff;color:var(--primary);border:2px solid var(--primary);}
 .btn-primary:hover{background:var(--primary);color:#fff;transform:translateY(-2px);}
@@ -121,7 +116,6 @@ body{
 .btn-low{background:#fff;color:#059669;border:2px solid var(--low);}
 .btn-low:hover{background:var(--low);color:#fff;}
 
-/* ===== MENÚ GESTIÓN / INTRANET DESPLEGABLE ===== */
 .gestion-dropdown{position:relative;z-index:950;}
 .gestion-menu-panel{
   position:absolute;
@@ -163,7 +157,6 @@ body{
 .gestion-item-del:hover{background:var(--urgent-bg);color:var(--urgent);}
 .gestion-divider{border:0;border-top:1px solid var(--border);margin:0.3rem 0;}
 
-/* ===== LAYOUT ANCHO COMPLETO Y SIMÉTRICO ===== */
 .container{
   width:98vw;
   max-width:1920px;
@@ -175,10 +168,8 @@ body{
   align-items:stretch;
   flex:1;
 }
-
 .container.focus-active{grid-template-columns:minmax(0, 1fr);}
 
-/* ===== SIDEBAR ===== */
 .sidebar{
   background:var(--card);
   border-radius:var(--radius);
@@ -203,11 +194,7 @@ body{
 .clock-seconds{font-size:1rem;color:#FDE047;font-weight:700;}
 .clock-date{font-size:0.76rem;color:#CBD5E1;margin-top:0.35rem;font-weight:500;text-transform:capitalize;}
 
-.sidebar-buttons-group{
-  display:flex;
-  flex-direction:column;
-  gap:0.45rem;
-}
+.sidebar-buttons-group{display:flex;flex-direction:column;gap:0.45rem;}
 
 .nav-item{
   display:flex;
@@ -239,10 +226,7 @@ body{
 .nav-item:hover{background:#F1F5F9;transform:translateX(3px);}
 .nav-item.active{background:var(--primary);color:#fff;border-color:var(--primary-dark);}
 
-.lock-tag{
-  font-size:0.72rem;
-  opacity:0.75;
-}
+.lock-tag{font-size:0.72rem;opacity:0.75;}
 body.buttons-unlocked .lock-tag{display:none;}
 
 .sidebar-title{font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-light);margin-bottom:0.4rem;font-weight:700;}
@@ -274,7 +258,6 @@ body.buttons-unlocked .lock-tag{display:none;}
 .search-item{padding:0.55rem 0.75rem;border-bottom:1px solid var(--border);cursor:pointer;font-size:0.82rem;}
 .search-item:hover{background:#EFF6FF;}
 
-/* ===== LUZ PERIMETRAL LED NEÓN BRILLANTE (EN AMBOS SENTIDOS) ===== */
 .main-wrapper{
   position:relative;
   padding:8px;
@@ -283,69 +266,21 @@ body.buttons-unlocked .lock-tag{display:none;}
   display:flex;
   flex-direction:column;
   background:#060D1A;
-  box-shadow:
-    0 0 28px rgba(0, 217, 245, 0.55),
-    0 0 50px rgba(255, 184, 0, 0.35),
-    inset 0 0 18px rgba(255, 255, 255, 0.25);
+  box-shadow:0 0 28px rgba(0, 217, 245, 0.55),0 0 50px rgba(255, 184, 0, 0.35),inset 0 0 18px rgba(255, 255, 255, 0.25);
   min-width:0;
 }
-
 .main-wrapper::before{
-  content:'';
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:260%;
-  height:260%;
-  background:conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 230deg,
-    #0284C7 265deg,
-    #00F5FF 295deg,
-    #FFFFFF 315deg,
-    #FACC15 335deg,
-    #FF5500 352deg,
-    transparent 360deg
-  );
-  animation:spinClockwise 6.5s linear infinite;
-  z-index:0;
-  filter:saturate(1.9) contrast(1.35);
+  content:'';position:absolute;top:50%;left:50%;width:260%;height:260%;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 230deg,#0284C7 265deg,#00F5FF 295deg,#FFFFFF 315deg,#FACC15 335deg,#FF5500 352deg,transparent 360deg);
+  animation:spinClockwise 6.5s linear infinite;z-index:0;filter:saturate(1.9) contrast(1.35);
 }
-
 .main-wrapper::after{
-  content:'';
-  position:absolute;
-  top:50%;
-  left:50%;
-  width:260%;
-  height:260%;
-  background:conic-gradient(
-    from 180deg,
-    transparent 0deg,
-    transparent 235deg,
-    #9333EA 270deg,
-    #FF1E56 300deg,
-    #FFFFFF 318deg,
-    #00FF9D 338deg,
-    #00D9F5 354deg,
-    transparent 360deg
-  );
-  animation:spinCounterClockwise 8.5s linear infinite;
-  z-index:0;
-  mix-blend-mode:lighter;
-  filter:saturate(1.9) contrast(1.3);
+  content:'';position:absolute;top:50%;left:50%;width:260%;height:260%;
+  background:conic-gradient(from 180deg,transparent 0deg,transparent 235deg,#9333EA 270deg,#FF1E56 300deg,#FFFFFF 318deg,#00FF9D 338deg,#00D9F5 354deg,transparent 360deg);
+  animation:spinCounterClockwise 8.5s linear infinite;z-index:0;mix-blend-mode:lighter;filter:saturate(1.9) contrast(1.3);
 }
-
-@keyframes spinClockwise{
-  0%{transform:translate(-50%,-50%) rotate(0deg)}
-  100%{transform:translate(-50%,-50%) rotate(360deg)}
-}
-
-@keyframes spinCounterClockwise{
-  0%{transform:translate(-50%,-50%) rotate(360deg)}
-  100%{transform:translate(-50%,-50%) rotate(0deg)}
-}
+@keyframes spinClockwise{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinCounterClockwise{0%{transform:translate(-50%,-50%) rotate(360deg)}100%{transform:translate(-50%,-50%) rotate(0deg)}}
 
 .main-content{
   position:relative;
@@ -363,175 +298,64 @@ body.buttons-unlocked .lock-tag{display:none;}
 #view-semanal{display:flex;flex-direction:column;flex:1;min-width:0;}
 
 .calendar-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:1rem;
-  padding-bottom:0.75rem;
-  border-bottom:2px solid var(--border);
-  flex-wrap:wrap;
-  gap:1rem;
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:2px solid var(--border);
+  flex-wrap:wrap;gap:1rem;
 }
 .calendar-title{font-size:1.3rem;font-weight:700;color:var(--text)}
 
 .sync-badge{
-  font-size:0.78rem;
-  font-weight:700;
-  padding:0.25rem 0.65rem;
-  border-radius:6px;
-  display:inline-flex;
-  align-items:center;
-  gap:0.35rem;
-  background:#D1FAE5;
-  color:#065F46;
-  border:1px solid #34D399;
+  font-size:0.78rem;font-weight:700;padding:0.25rem 0.65rem;border-radius:6px;
+  display:inline-flex;align-items:center;gap:0.35rem;background:#D1FAE5;color:#065F46;border:1px solid #34D399;
 }
 
-/* ===== CALENDAR GRID 100% SIMÉTRICO ===== */
 .calendar-grid{
-  display:grid;
-  grid-template-columns:repeat(5, minmax(0, 1fr));
-  gap:0.8rem;
-  align-items:stretch;
-  flex:1;
-  width:100%;
+  display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:0.8rem;align-items:stretch;flex:1;width:100%;
 }
 
 .day-column{
-  background:#F8FAFC;
-  border-radius:10px;
-  padding:0.7rem;
-  border:2px solid var(--border);
-  transition:all 0.2s;
-  display:flex;
-  flex-direction:column;
-  height:100%;
-  min-width:0;
+  background:#F8FAFC;border-radius:10px;padding:0.7rem;border:2px solid var(--border);
+  transition:all 0.2s;display:flex;flex-direction:column;height:100%;min-width:0;
 }
 .day-column:hover{border-color:#94A3B8}
-.day-column.today{
-  border-color:var(--primary);
-  background:linear-gradient(180deg,#EBF4FF 0%,#F8FAFC 100%);
-  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
-}
-.day-column.is-holiday-col{
-  border-color:#FCA5A5;
-  background:linear-gradient(180deg,#FFF1F2 0%,#F8FAFC 100%);
-}
+.day-column.today{border-color:var(--primary);background:linear-gradient(180deg,#EBF4FF 0%,#F8FAFC 100%);box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
+.day-column.is-holiday-col{border-color:#FCA5A5;background:linear-gradient(180deg,#FFF1F2 0%,#F8FAFC 100%);}
 
 .day-header{
-  font-weight:700;
-  font-size:0.9rem;
-  margin-bottom:0.65rem;
-  padding-bottom:0.45rem;
-  border-bottom:2px solid var(--border);
-  color:var(--text);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:0.35rem;
-  min-width:0;
+  font-weight:700;font-size:0.9rem;margin-bottom:0.65rem;padding-bottom:0.45rem;
+  border-bottom:2px solid var(--border);color:var(--text);
+  display:flex;align-items:center;justify-content:space-between;gap:0.35rem;min-width:0;
 }
-.day-header span:first-child{
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
+.day-header span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .day-header.today{color:var(--primary-dark);border-bottom-color:var(--primary);}
 .day-header.holiday{color:#BE123C;border-bottom-color:#F43F5E;}
 
-.events-container{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-start;
-  gap:0.48rem;
-  min-width:0;
-}
+.events-container{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:0.48rem;min-width:0;}
 
-/* ===== EVENTOS COMPACTOS, UNIFORMES Y ARMÓNICOS ===== */
 .event-card{
-  background:#fff;
-  border-radius:7px;
-  padding:0.52rem 0.68rem;
-  border-left:4px solid var(--primary);
-  box-shadow:0 1px 4px rgba(0,0,0,0.06);
-  transition:all 0.18s ease;
-  cursor:pointer;
-  border-top:1px solid var(--border);
-  border-right:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  min-height:60px;
-  gap:0.3rem;
-  position:relative;
-  width:100%;
-  min-width:0;
+  background:#fff;border-radius:7px;padding:0.52rem 0.68rem;border-left:4px solid var(--primary);
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:all 0.18s ease;cursor:pointer;
+  border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:space-between;min-height:60px;gap:0.3rem;
+  position:relative;width:100%;min-width:0;
 }
-
-.event-card:hover{
-  transform:translateY(-1px);
-  box-shadow:0 4px 10px rgba(0,0,0,0.11);
-}
-
+.event-card:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,0.11);}
 .event-card.completed-card{opacity:0.62;}
 .event-card.completed-card .event-title{text-decoration:line-through;color:var(--text-light);}
+.event-card.priority-Alta{border-left-color:var(--urgent);background:linear-gradient(135deg,#fff 55%,var(--urgent-bg) 100%);}
+.event-card.priority-Media{border-left-color:var(--medium);background:linear-gradient(135deg,#fff 55%,var(--medium-bg) 100%);}
+.event-card.priority-Baja{border-left-color:var(--low);background:linear-gradient(135deg,#fff 55%,var(--low-bg) 100%);}
 
-.event-card.priority-Alta{
-  border-left-color:var(--urgent);
-  background:linear-gradient(135deg,#fff 55%,var(--urgent-bg) 100%);
-}
-.event-card.priority-Media{
-  border-left-color:var(--medium);
-  background:linear-gradient(135deg,#fff 55%,var(--medium-bg) 100%);
-}
-.event-card.priority-Baja{
-  border-left-color:var(--low);
-  background:linear-gradient(135deg,#fff 55%,var(--low-bg) 100%);
-}
-
-.event-top-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:0.35rem;
-  min-width:0;
-}
-
+.event-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:0.35rem;min-width:0;}
 .event-title{
-  font-weight:700;
-  font-size:0.83rem;
-  color:var(--text);
-  line-height:1.25;
-  flex:1;
-  min-width:0;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-  word-wrap:break-word;
+  font-weight:700;font-size:0.83rem;color:var(--text);line-height:1.25;flex:1;min-width:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-wrap:break-word;
 }
-
-.admin-card-actions{
-  display:flex;
-  gap:0.2rem;
-  flex-shrink:0;
-}
-
+.admin-card-actions{display:flex;gap:0.2rem;flex-shrink:0;}
 .icon-action-btn{
-  width:21px;
-  height:21px;
-  border-radius:5px;
-  border:1px solid var(--border);
-  background:#fff;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:0.68rem;
-  transition:all 0.15s;
+  width:21px;height:21px;border-radius:5px;border:1px solid var(--border);background:#fff;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.68rem;transition:all 0.15s;
 }
 .icon-action-btn.check-btn{border-color:#6EE7B7;color:#059669;}
 .icon-action-btn.check-btn:hover,.icon-action-btn.check-btn.done{background:#10B981;color:#fff;}
@@ -541,289 +365,97 @@ body.buttons-unlocked .lock-tag{display:none;}
 .icon-action-btn.del-btn:hover{background:var(--urgent);color:#fff;}
 
 .event-info-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:0.4rem;
-  margin-top:auto;
-  padding-top:0.24rem;
-  border-top:1px dashed rgba(148,163,184,0.3);
-  min-width:0;
+  display:flex;align-items:center;justify-content:space-between;gap:0.4rem;
+  margin-top:auto;padding-top:0.24rem;border-top:1px dashed rgba(148,163,184,0.3);min-width:0;
 }
-
 .event-organizer{
-  font-size:0.73rem;
-  color:var(--text-light);
-  display:block;
-  font-weight:600;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  flex:1;
-  min-width:0;
+  font-size:0.73rem;color:var(--text-light);display:block;font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;
 }
-
 .event-time{
-  font-size:0.71rem;
-  color:var(--primary-dark);
-  font-weight:700;
-  font-family:'Courier New',monospace;
-  background:rgba(37,99,235,0.08);
-  padding:0.1rem 0.35rem;
-  border-radius:4px;
-  flex-shrink:0;
-  white-space:nowrap;
+  font-size:0.71rem;color:var(--primary-dark);font-weight:700;font-family:'Courier New',monospace;
+  background:rgba(37,99,235,0.08);padding:0.1rem 0.35rem;border-radius:4px;flex-shrink:0;white-space:nowrap;
 }
-
 .no-events{
-  color:var(--text-light);
-  text-align:center;
-  margin:auto 0;
-  padding:2.2rem 0.5rem;
-  font-size:0.84rem;
-  font-style:italic;
-  border:2px dashed #CBD5E1;
-  border-radius:8px;
+  color:var(--text-light);text-align:center;margin:auto 0;padding:2.2rem 0.5rem;
+  font-size:0.84rem;font-style:italic;border:2px dashed #CBD5E1;border-radius:8px;
 }
 
-/* Vistas secundarias */
 .secondary-view{display:none;flex:1;flex-direction:column;}
 .secondary-view.active{display:flex;}
 
-/* ===== ESTILOS INTRANET DOCENTES Y GESTIÓN UTP ===== */
 .intranet-login-box{
-  max-width:460px;
-  margin:2rem auto;
-  background:#F8FAFC;
-  border:2px solid var(--border);
-  border-radius:12px;
-  padding:1.75rem;
-  display:flex;
-  flex-direction:column;
-  gap:1rem;
-  box-shadow:0 4px 14px rgba(0,0,0,0.06);
+  max-width:460px;margin:2rem auto;background:#F8FAFC;border:2px solid var(--border);
+  border-radius:12px;padding:1.75rem;display:flex;flex-direction:column;gap:1rem;
 }
 .intranet-card{
-  background:#F8FAFC;
-  border:1.5px solid var(--border);
-  border-radius:10px;
-  padding:1rem;
-  display:flex;
-  flex-direction:column;
-  gap:0.75rem;
+  background:#F8FAFC;border:1.5px solid var(--border);border-radius:10px;
+  padding:1rem;display:flex;flex-direction:column;gap:0.75rem;
 }
-.formatos-grid{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:0.75rem;
-}
+.formatos-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:0.75rem;}
 .formato-box{
-  background:#fff;
-  border:1.5px solid #93C5FD;
-  border-radius:9px;
-  padding:0.75rem;
-  display:flex;
-  flex-direction:column;
-  gap:0.45rem;
+  background:#fff;border:1.5px solid #93C5FD;border-radius:9px;
+  padding:0.75rem;display:flex;flex-direction:column;gap:0.45rem;
 }
-.formato-box-title{
-  font-weight:800;
-  font-size:0.86rem;
-  color:var(--primary-dark);
-  border-bottom:1px solid var(--border);
-  padding-bottom:0.35rem;
-}
+.formato-box-title{font-weight:800;font-size:0.86rem;color:var(--primary-dark);border-bottom:1px solid var(--border);padding-bottom:0.35rem;}
 .formato-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:0.4rem;
-  background:#F8FAFC;
-  padding:0.4rem 0.55rem;
-  border-radius:6px;
-  border:1px solid var(--border);
-  font-size:0.8rem;
+  display:flex;align-items:center;justify-content:space-between;gap:0.4rem;
+  background:#F8FAFC;padding:0.4rem 0.55rem;border-radius:6px;border:1px solid var(--border);font-size:0.8rem;
 }
-.action-big-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0.85rem;
-}
+.action-big-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;}
 .btn-big-action{
-  padding:0.95rem 1rem;
-  border-radius:10px;
-  font-size:0.95rem;
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:0.6rem;
-  cursor:pointer;
-  border:2.5px solid;
-  transition:all 0.2s;
-  font-family:inherit;
+  padding:0.95rem 1rem;border-radius:10px;font-size:0.95rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;cursor:pointer;
+  border:2.5px solid;transition:all 0.2s;font-family:inherit;
 }
-.btn-big-action.planif{
-  background:#EFF6FF;
-  color:var(--primary-dark);
-  border-color:var(--primary);
-}
+.btn-big-action.planif{background:#EFF6FF;color:var(--primary-dark);border-color:var(--primary);}
 .btn-big-action.planif:hover{background:var(--primary);color:#fff;}
-.btn-big-action.fotocopia{
-  background:#ECFDF5;
-  color:#065F46;
-  border-color:var(--low);
-}
+.btn-big-action.fotocopia{background:#ECFDF5;color:#065F46;border-color:var(--low);}
 .btn-big-action.fotocopia:hover{background:var(--low);color:#fff;}
 
-.meses-tracker-grid{
-  display:grid;
-  grid-template-columns:repeat(9, minmax(0, 1fr));
-  gap:0.4rem;
-}
-.mes-chip{
-  border-radius:8px;
-  padding:0.45rem 0.3rem;
-  text-align:center;
-  font-size:0.76rem;
-  font-weight:700;
-  border:1.5px solid var(--border);
-  background:#fff;
-  color:var(--text-light);
-}
-.mes-chip.ok{
-  background:#D1FAE5;
-  border-color:#10B981;
-  color:#065F46;
-}
-.stats-kpi-grid{
-  display:grid;
-  grid-template-columns:repeat(4, minmax(0, 1fr));
-  gap:0.75rem;
-}
-.kpi-card{
-  background:#fff;
-  border:1.5px solid var(--border);
-  border-radius:10px;
-  padding:0.8rem;
-  text-align:center;
-}
+.meses-tracker-grid{display:grid;grid-template-columns:repeat(9, minmax(0, 1fr));gap:0.4rem;}
+.mes-chip{border-radius:8px;padding:0.45rem 0.3rem;text-align:center;font-size:0.76rem;font-weight:700;border:1.5px solid var(--border);background:#fff;color:var(--text-light);}
+.mes-chip.ok{background:#D1FAE5;border-color:#10B981;color:#065F46;}
+.stats-kpi-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:0.75rem;}
+.kpi-card{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:0.8rem;text-align:center;}
 .kpi-num{font-size:1.5rem;font-weight:800;color:var(--primary-dark);}
 .kpi-lbl{font-size:0.76rem;color:var(--text-light);font-weight:700;margin-top:0.2rem;}
 
-.table-wrap{
-  width:100%;
-  overflow-x:auto;
-  border:1.5px solid var(--border);
-  border-radius:8px;
-  background:#fff;
-}
-.clean-table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:0.82rem;
-}
-.clean-table th{
-  background:#F1F5F9;
-  text-align:left;
-  padding:0.55rem 0.65rem;
-  border-bottom:2px solid var(--border);
-  font-weight:700;
-  color:var(--text);
-  white-space:nowrap;
-}
-.clean-table td{
-  padding:0.55rem 0.65rem;
-  border-bottom:1px solid var(--border);
-  vertical-align:middle;
-}
+.table-wrap{width:100%;overflow-x:auto;border:1.5px solid var(--border);border-radius:8px;background:#fff;}
+.clean-table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+.clean-table th{background:#F1F5F9;text-align:left;padding:0.55rem 0.65rem;border-bottom:2px solid var(--border);font-weight:700;color:var(--text);white-space:nowrap;}
+.clean-table td{padding:0.55rem 0.65rem;border-bottom:1px solid var(--border);vertical-align:middle;}
 .clean-table tr:hover{background:#F8FAFC;}
 
-.matriz-doble-entrada th{
-  text-align:center;
-  background:#EFF6FF;
-  color:var(--primary-dark);
-}
-.matriz-doble-entrada th:first-child{
-  text-align:left;
-}
-.matriz-doble-entrada td.celda-planner{
-  min-width:138px;
-  text-align:center;
-  vertical-align:middle;
-  background:#FAFCFF;
-}
+.matriz-doble-entrada th{text-align:center;background:#EFF6FF;color:var(--primary-dark);}
+.matriz-doble-entrada th:first-child{text-align:left;}
+.matriz-doble-entrada td.celda-planner{min-width:138px;text-align:center;vertical-align:middle;background:#FAFCFF;}
 .planner-cell-file{
-  display:inline-block;
-  font-size:0.76rem;
-  font-weight:700;
-  color:var(--primary-dark);
-  background:#EFF6FF;
-  border:1px solid #BFDBFE;
-  border-radius:5px;
-  padding:0.18rem 0.4rem;
-  text-decoration:none;
-  max-width:165px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+  display:inline-block;font-size:0.76rem;font-weight:700;color:var(--primary-dark);
+  background:#EFF6FF;border:1px solid #BFDBFE;border-radius:5px;padding:0.18rem 0.4rem;
+  text-decoration:none;max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.planner-cell-file:hover{
-  background:var(--primary);
-  color:#fff;
-}
-.planner-cell-date{
-  display:block;
-  margin-top:0.2rem;
-  font-size:0.72rem;
-  font-weight:700;
-  color:#DC2626;
-}
+.planner-cell-file:hover{background:var(--primary);color:#fff;}
+.planner-cell-date{display:block;margin-top:0.2rem;font-size:0.72rem;font-weight:700;color:#DC2626;}
 
-.pill-status{
-  padding:0.2rem 0.55rem;
-  border-radius:99px;
-  font-size:0.74rem;
-  font-weight:700;
-  display:inline-block;
-}
+.pill-status{padding:0.2rem 0.55rem;border-radius:99px;font-size:0.74rem;font-weight:700;display:inline-block;}
 .pill-status.activo{background:#D1FAE5;color:#065F46;}
 .pill-status.bloqueado{background:#FEE2E2;color:#991B1B;}
 .pill-status.pendiente{background:#FEF3C7;color:#92400E;}
-.pill-tipo{
-  padding:0.2rem 0.55rem;
-  border-radius:6px;
-  font-size:0.74rem;
-  font-weight:700;
-  background:#EFF6FF;
-  color:var(--primary-dark);
-  display:inline-block;
-}
+.pill-tipo{padding:0.2rem 0.55rem;border-radius:6px;font-size:0.74rem;font-weight:700;background:#EFF6FF;color:var(--primary-dark);display:inline-block;}
 .pill-tipo.fotocopia{background:#ECFDF5;color:#065F46;}
 
-/* ===== PANEL TÉCNICO (BIBLIOTECA A-Z GOOGLE DRIVE) ===== */
-.biblio-alpha-header{
-  display:flex;align-items:center;gap:0.75rem;margin:0.75rem 0 0.4rem 0;
-}
-.biblio-alpha-badge{
-  background:var(--primary);color:#fff;font-weight:800;font-size:0.9rem;
-  padding:0.2rem 0.65rem;border-radius:6px;
-}
+.biblio-alpha-header{display:flex;align-items:center;gap:0.75rem;margin:0.75rem 0 0.4rem 0;}
+.biblio-alpha-badge{background:var(--primary);color:#fff;font-weight:800;font-size:0.9rem;padding:0.2rem 0.65rem;border-radius:6px;}
 .biblio-alpha-line{flex:1;height:1.5px;background:var(--border);}
 .biblio-list{display:flex;flex-direction:column;gap:0.5rem;overflow-y:auto;padding-right:0.25rem;}
 .biblio-btn-card{
-  width:100%;border-radius:10px;padding:0.8rem 1rem;
-  display:flex;align-items:center;justify-content:space-between;gap:0.75rem;
-  cursor:pointer;border:2px solid rgba(0,0,0,0.12);
-  font-weight:700;font-size:0.95rem;text-align:left;
-  transition:transform 0.15s, box-shadow 0.15s;
+  width:100%;border-radius:10px;padding:0.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;
+  cursor:pointer;border:2px solid rgba(0,0,0,0.12);font-weight:700;font-size:0.95rem;text-align:left;transition:transform 0.15s, box-shadow 0.15s;
 }
 .biblio-btn-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,0.18);}
-.biblio-badge-count{
-  background:rgba(0,0,0,0.22);padding:0.2rem 0.65rem;border-radius:99px;font-size:0.8rem;
-}
+.biblio-badge-count{background:rgba(0,0,0,0.22);padding:0.2rem 0.65rem;border-radius:99px;font-size:0.8rem;}
 
-/* ===== CALENDARIO MENSUAL ===== */
 .cal-weekdays{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:0.5rem;margin-bottom:0.5rem;}
 .cal-wd{text-align:center;font-weight:700;padding:0.4rem;background:#F1F5F9;border-radius:6px;font-size:0.84rem;}
 .cal-wd.sun{background:#FEE2E2;color:#BE123C;}
@@ -846,25 +478,13 @@ body.buttons-unlocked .lock-tag{display:none;}
 .cal-mini-tag.Media{border-left-color:var(--medium);background:var(--medium-bg);}
 .cal-mini-tag.Baja{border-left-color:var(--low);background:var(--low-bg);}
 
-/* ===== FOCUS BUTTON ===== */
 .focus-btn{
-  position:fixed;
-  bottom:1.5rem;right:1.5rem;
-  width:52px;height:52px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#0F2342,#1E3A8A);
-  color:#fff;
-  border:3px solid #FDE047;
-  cursor:pointer;
-  box-shadow:var(--shadow-lg);
-  font-size:1.3rem;
-  display:flex;align-items:center;justify-content:center;
-  transition:all 0.3s;
-  z-index:100;
+  position:fixed;bottom:1.5rem;right:1.5rem;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#0F2342,#1E3A8A);color:#fff;border:3px solid #FDE047;
+  cursor:pointer;box-shadow:var(--shadow-lg);font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s;z-index:100;
 }
 .focus-btn:hover{transform:scale(1.1) rotate(15deg)}
 
-/* ===== RESPONSIVE ===== */
 @media(max-width:1150px){
   .container{grid-template-columns:minmax(0, 1fr)}
   .calendar-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
@@ -876,134 +496,55 @@ body.buttons-unlocked .lock-tag{display:none;}
   .header{flex-direction:column;gap:0.8rem;text-align:center}
 }
 
-/* ===== MODAL ===== */
 .modal-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(10,22,40,0.68);
-  backdrop-filter:blur(4px);
-  z-index:1000;
-  align-items:center;
-  justify-content:center;
-  padding:1.25rem;
+  display:none;position:fixed;inset:0;background:rgba(10,22,40,0.68);
+  backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:1.25rem;
 }
 .modal-overlay.active{display:flex}
 .modal{
-  background:#fff;
-  border-radius:var(--radius);
-  padding:1.5rem;
-  max-width:560px;
-  width:100%;
-  max-height:90vh;
-  overflow-y:auto;
-  box-shadow:var(--shadow-lg);
-  border:2px solid var(--primary);
-  display:flex;
-  flex-direction:column;
-  gap:0.85rem;
+  background:#fff;border-radius:var(--radius);padding:1.5rem;max-width:560px;width:100%;
+  max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);border:2px solid var(--primary);
+  display:flex;flex-direction:column;gap:0.85rem;
 }
 .modal.modal-wide{max-width:980px;height:88vh;}
-.modal-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding-bottom:0.75rem;
-  border-bottom:2px solid var(--border);
-}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:0.75rem;border-bottom:2px solid var(--border);}
 .modal-title{font-size:1.15rem;font-weight:700}
 .modal-close{
-  background:#fff;
-  border:2px solid var(--border);
-  font-size:1.1rem;cursor:pointer;
-  color:var(--text-light);
-  width:32px;height:32px;
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
+  background:#fff;border:2px solid var(--border);font-size:1.1rem;cursor:pointer;
+  color:var(--text-light);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
 }
 .modal-close:hover{background:var(--urgent-bg);color:var(--urgent);border-color:var(--urgent);}
 
 .form-group{display:flex;flex-direction:column;gap:0.3rem;}
 .form-label{font-size:0.84rem;font-weight:700;color:var(--text);}
 .form-input,.form-textarea,.form-select{
-  width:100%;
-  padding:0.55rem 0.8rem;
-  border:2px solid var(--border);
-  border-radius:8px;
-  font-size:0.88rem;
-  font-family:inherit;
+  width:100%;padding:0.55rem 0.8rem;border:2px solid var(--border);border-radius:8px;font-size:0.88rem;font-family:inherit;
 }
 .form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--primary);}
-.form-input.fecha-incompleta{
-  border-color:var(--urgent);
-  background:#FEF2F2;
-}
+.form-input.fecha-incompleta{border-color:var(--urgent);background:#FEF2F2;}
 .form-textarea{resize:vertical;min-height:65px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
 
 .priority-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;}
-.priority-option{
-  padding:0.55rem;
-  border:2px solid var(--border);
-  border-radius:8px;
-  text-align:center;
-  cursor:pointer;
-  font-size:0.82rem;
-  font-weight:700;
-  transition:all 0.2s;
-  background:#fff;
-}
+.priority-option{padding:0.55rem;border:2px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;font-size:0.82rem;font-weight:700;transition:all 0.2s;background:#fff;}
 .priority-option.Alta{border-color:#FCA5A5;}
 .priority-option.Media{border-color:#FCD34D;}
 .priority-option.Baja{border-color:#6EE7B7;}
-
 .priority-option.selected.Alta{border-color:var(--urgent);background:var(--urgent-bg);color:var(--urgent)}
 .priority-option.selected.Media{border-color:var(--medium);background:var(--medium-bg);color:#B45309}
 .priority-option.selected.Baja{border-color:var(--low);background:var(--low-bg);color:#047857}
 
 .modal-actions{display:flex;gap:0.65rem;justify-content:flex-end;margin-top:0.5rem;flex-wrap:wrap;}
 
-.today-badge{
-  background:var(--primary);
-  color:#fff;
-  padding:0.15rem 0.45rem;
-  border-radius:4px;
-  font-size:0.68rem;
-  font-weight:700;
-  flex-shrink:0;
-}
-.holiday-badge{
-  background:#FFE4E6;
-  color:#BE123C;
-  padding:0.15rem 0.45rem;
-  border-radius:4px;
-  font-size:0.68rem;
-  font-weight:700;
-  flex-shrink:0;
-}
+.today-badge{background:var(--primary);color:#fff;padding:0.15rem 0.45rem;border-radius:4px;font-size:0.68rem;font-weight:700;flex-shrink:0;}
+.holiday-badge{background:#FFE4E6;color:#BE123C;padding:0.15rem 0.45rem;border-radius:4px;font-size:0.68rem;font-weight:700;flex-shrink:0;}
 .badge-file{
-  display:inline-flex;align-items:center;gap:0.35rem;
-  background:#EFF6FF;border:1.5px solid #93C5FD;color:var(--primary-dark);
-  padding:0.3rem 0.65rem;border-radius:6px;font-size:0.82rem;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;gap:0.35rem;background:#EFF6FF;border:1.5px solid #93C5FD;
+  color:var(--primary-dark);padding:0.3rem 0.65rem;border-radius:6px;font-size:0.82rem;font-weight:600;text-decoration:none;
 }
-.ia-card{
-  background:#F8FAFC;border:1.5px solid var(--border);border-left:4px solid var(--secondary);
-  border-radius:8px;padding:0.85rem;display:flex;flex-direction:column;gap:0.5rem;
-}
-.ia-card.fecha-faltante{
-  background:#FFFBEB;
-  border-color:#F59E0B;
-  border-left:4px solid var(--urgent);
-}
-.ia-alerta-fecha{
-  font-size:0.8rem;
-  font-weight:700;
-  color:#991B1B;
-  background:#FEE2E2;
-  border:1px solid #FCA5A5;
-  padding:0.4rem 0.65rem;
-  border-radius:6px;
-}
+.ia-card{background:#F8FAFC;border:1.5px solid var(--border);border-left:4px solid var(--secondary);border-radius:8px;padding:0.85rem;display:flex;flex-direction:column;gap:0.5rem;}
+.ia-card.fecha-faltante{background:#FFFBEB;border-color:#F59E0B;border-left:4px solid var(--urgent);}
+.ia-alerta-fecha{font-size:0.8rem;font-weight:700;color:#991B1B;background:#FEE2E2;border:1px solid #FCA5A5;padding:0.4rem 0.65rem;border-radius:6px;}
 </style>
 </head>
 <body>
@@ -1084,7 +625,6 @@ body.buttons-unlocked .lock-tag{display:none;}
   <div class="main-wrapper">
     <main class="main-content">
 
-      <!-- VISTA SEMANAL -->
       <div id="view-semanal">
         <div class="calendar-header">
           <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap">
@@ -1100,7 +640,6 @@ body.buttons-unlocked .lock-tag{display:none;}
         <div class="calendar-grid" id="calendarGrid"></div>
       </div>
 
-      <!-- VISTA INTRANET DOCENTES Y GESTIÓN UTP -->
       <div id="view-intranet" class="secondary-view">
         <div class="calendar-header">
           <div>
@@ -1116,7 +655,6 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
         </div>
 
-        <!-- PANTALLA 1: INGRESO POR RUT -->
         <div id="intranetLoginPanel" class="intranet-login-box">
           <div style="text-align:center">
             <div style="font-size:2rem">🪪</div>
@@ -1131,7 +669,6 @@ body.buttons-unlocked .lock-tag{display:none;}
           <button type="button" id="btnIngresarIntranet" class="btn btn-primary" style="width:100%;padding:0.65rem" onclick="ingresarIntranetDocente()">🔓 Ingresar a Mi Espacio</button>
         </div>
 
-        <!-- PANTALLA 2: ESPACIO PRIVADO DEL DOCENTE AUTENTICADO -->
         <div id="intranetDocentePanel" style="display:none;flex-direction:column;gap:1rem">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);padding:0.9rem 1.1rem;border-radius:10px;border:2px solid #60A5FA">
             <div>
@@ -1145,12 +682,8 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
 
           <div class="action-big-grid">
-            <button type="button" class="btn-big-action planif" onclick="abrirModalSubirPlanificacion()">
-              📘 Subir Planificación Mensual (Marzo – Noviembre)
-            </button>
-            <button type="button" class="btn-big-action fotocopia" onclick="abrirModalSubirFotocopia()">
-              🖨️ Subir Material para Fotocopia / Impresión
-            </button>
+            <button type="button" class="btn-big-action planif" onclick="abrirModalSubirPlanificacion()">📘 Subir Planificación Mensual (Marzo – Noviembre)</button>
+            <button type="button" class="btn-big-action fotocopia" onclick="abrirModalSubirFotocopia()">🖨️ Subir Material para Fotocopia / Impresión</button>
           </div>
 
           <div class="intranet-card">
@@ -1181,13 +714,7 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
-                  <tr>
-                    <th>Fecha Subida</th>
-                    <th>Mes</th>
-                    <th>Descripción</th>
-                    <th>Archivo</th>
-                    <th>Estado / Ver</th>
-                  </tr>
+                  <tr><th>Fecha Subida</th><th>Mes</th><th>Descripción</th><th>Archivo</th><th>Estado / Ver</th></tr>
                 </thead>
                 <tbody id="docentePlanifTbody">
                   <tr><td colspan="5" style="text-align:center;color:var(--text-light)">Sin planificaciones registradas.</td></tr>
@@ -1201,14 +728,7 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
-                  <tr>
-                    <th>Fecha Subida</th>
-                    <th>Curso / Letra</th>
-                    <th>Copias</th>
-                    <th>Descripción</th>
-                    <th>Archivo</th>
-                    <th>Estado / Ver</th>
-                  </tr>
+                  <tr><th>Fecha Subida</th><th>Curso / Letra</th><th>Copias</th><th>Descripción</th><th>Archivo</th><th>Estado / Ver</th></tr>
                 </thead>
                 <tbody id="docenteFotocopiasTbody">
                   <tr><td colspan="6" style="text-align:center;color:var(--text-light)">Sin material de impresión registrado.</td></tr>
@@ -1218,7 +738,6 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
         </div>
 
-        <!-- PANTALLA 3: PANEL ADMINISTRADOR UTP (PROTEGIDO CON CLAVE 1976) -->
         <div id="intranetAdminPanel" style="display:none;flex-direction:column;gap:1rem">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;background:#FEF3C7;padding:0.85rem 1rem;border-radius:10px;border:1.5px solid #F59E0B">
             <div>
@@ -1239,42 +758,19 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
 
           <div class="intranet-card" style="border-color:#2563EB">
-            <h4 style="font-size:0.96rem;color:var(--primary-dark)">👥 Registro y Gestión de Usuarios (RUT con DV, Nombres, Apellido Paterno y Apellido Materno)</h4>
+            <h4 style="font-size:0.96rem;color:var(--primary-dark)">👥 Registro y Gestión de Usuarios</h4>
             <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr)) 1.2fr auto;gap:0.55rem;align-items:end">
-              <div class="form-group">
-                <label class="form-label">RUT con DV *</label>
-                <input type="text" class="form-input" id="adminNuevoRut" placeholder="12965234-9">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Nombres *</label>
-                <input type="text" class="form-input" id="adminNuevoNombres" placeholder="Ej: María José">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Apellido Paterno *</label>
-                <input type="text" class="form-input" id="adminNuevoApPat" placeholder="Ej: González">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Apellido Materno *</label>
-                <input type="text" class="form-input" id="adminNuevoApMat" placeholder="Ej: Rojas">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Curso / Cargo / Asignatura</label>
-                <input type="text" class="form-input" id="adminNuevoCurso" placeholder="Ej: 4° Básico / Matemática">
-              </div>
+              <div class="form-group"><label class="form-label">RUT con DV *</label><input type="text" class="form-input" id="adminNuevoRut" placeholder="12965234-9"></div>
+              <div class="form-group"><label class="form-label">Nombres *</label><input type="text" class="form-input" id="adminNuevoNombres" placeholder="Ej: María José"></div>
+              <div class="form-group"><label class="form-label">Apellido Paterno *</label><input type="text" class="form-input" id="adminNuevoApPat" placeholder="Ej: González"></div>
+              <div class="form-group"><label class="form-label">Apellido Materno *</label><input type="text" class="form-input" id="adminNuevoApMat" placeholder="Ej: Rojas"></div>
+              <div class="form-group"><label class="form-label">Curso / Cargo / Asignatura</label><input type="text" class="form-input" id="adminNuevoCurso" placeholder="Ej: 4° Básico / Matemática"></div>
               <button type="button" id="btnAgregarFunc" class="btn btn-primary" onclick="agregarFuncionarioIntranet()">➕ Ingresar Usuario</button>
             </div>
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
-                  <tr>
-                    <th>RUT con DV</th>
-                    <th>Nombres</th>
-                    <th>Apellido Paterno</th>
-                    <th>Apellido Materno</th>
-                    <th>Curso / Asignatura</th>
-                    <th>Estado</th>
-                    <th>Acciones</th>
-                  </tr>
+                  <tr><th>RUT con DV</th><th>Nombres</th><th>Apellido Paterno</th><th>Apellido Materno</th><th>Curso / Asignatura</th><th>Estado</th><th>Acciones</th></tr>
                 </thead>
                 <tbody id="adminFuncionariosTbody">
                   <tr><td colspan="7" style="text-align:center;color:var(--text-light)">Cargando nómina...</td></tr>
@@ -1288,25 +784,16 @@ body.buttons-unlocked .lock-tag{display:none;}
               <h4 style="font-size:0.98rem;color:var(--primary-dark)">📘 Apartado Planificaciones — Cuadro Resumen de Dos Entradas (Marzo a Noviembre)</h4>
               <select class="form-select" id="adminFiltroMesPlanif" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem" onchange="renderizarTablaPlanificacionesAdmin()">
                 <option value="">Todos los meses (Marzo – Noviembre)</option>
-                <option value="Marzo">Marzo</option>
-                <option value="Abril">Abril</option>
-                <option value="Mayo">Mayo</option>
-                <option value="Junio">Junio</option>
-                <option value="Julio">Julio</option>
-                <option value="Agosto">Agosto</option>
-                <option value="Septiembre">Septiembre</option>
-                <option value="Octubre">Octubre</option>
-                <option value="Noviembre">Noviembre</option>
+                <option value="Marzo">Marzo</option><option value="Abril">Abril</option><option value="Mayo">Mayo</option>
+                <option value="Junio">Junio</option><option value="Julio">Julio</option><option value="Agosto">Agosto</option>
+                <option value="Septiembre">Septiembre</option><option value="Octubre">Octubre</option><option value="Noviembre">Noviembre</option>
               </select>
             </div>
 
             <div class="table-wrap">
               <table class="clean-table matriz-doble-entrada">
                 <thead>
-                  <tr>
-                    <th>Funcionario</th>
-                    <th>Marzo</th><th>Abril</th><th>Mayo</th><th>Junio</th><th>Julio</th><th>Agosto</th><th>Septiembre</th><th>Octubre</th><th>Noviembre</th>
-                  </tr>
+                  <tr><th>Funcionario</th><th>Marzo</th><th>Abril</th><th>Mayo</th><th>Junio</th><th>Julio</th><th>Agosto</th><th>Septiembre</th><th>Octubre</th><th>Noviembre</th></tr>
                 </thead>
                 <tbody id="adminMatrizPlanifTbody">
                   <tr><td colspan="10" style="text-align:center;color:var(--text-light)">Cargando cuadro resumen...</td></tr>
@@ -1317,14 +804,7 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
-                  <tr>
-                    <th>Fecha Subida</th>
-                    <th>Funcionario</th>
-                    <th>Mes</th>
-                    <th>Descripción</th>
-                    <th>Archivo</th>
-                    <th>Acciones</th>
-                  </tr>
+                  <tr><th>Fecha Subida</th><th>Funcionario</th><th>Mes</th><th>Descripción</th><th>Archivo</th><th>Acciones</th></tr>
                 </thead>
                 <tbody id="adminPlanifDetalleTbody">
                   <tr><td colspan="6" style="text-align:center;color:var(--text-light)">Sin planificaciones recibidas.</td></tr>
@@ -1339,16 +819,11 @@ body.buttons-unlocked .lock-tag{display:none;}
               <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
                 <select class="form-select" id="adminFiltroCursoImp" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem" onchange="renderizarTablaImpresionesAdmin()">
                   <option value="">Todos los cursos</option>
-                  <option value="Pre-Kínder">Pre-Kínder</option>
-                  <option value="Kínder">Kínder</option>
-                  <option value="1° Básico">1° Básico</option>
-                  <option value="2° Básico">2° Básico</option>
-                  <option value="3° Básico">3° Básico</option>
-                  <option value="4° Básico">4° Básico</option>
-                  <option value="5° Básico">5° Básico</option>
-                  <option value="6° Básico">6° Básico</option>
-                  <option value="7° Básico">7° Básico</option>
-                  <option value="8° Básico">8° Básico</option>
+                  <option value="Pre-Kínder">Pre-Kínder</option><option value="Kínder">Kínder</option>
+                  <option value="1° Básico">1° Básico</option><option value="2° Básico">2° Básico</option>
+                  <option value="3° Básico">3° Básico</option><option value="4° Básico">4° Básico</option>
+                  <option value="5° Básico">5° Básico</option><option value="6° Básico">6° Básico</option>
+                  <option value="7° Básico">7° Básico</option><option value="8° Básico">8° Básico</option>
                 </select>
                 <select class="form-select" id="adminFiltroEstadoImp" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem" onchange="renderizarTablaImpresionesAdmin()">
                   <option value="">Todos los estados</option>
@@ -1360,16 +835,7 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
-                  <tr>
-                    <th>Fecha Subida</th>
-                    <th>Funcionario</th>
-                    <th>Curso y Letra</th>
-                    <th>Copias</th>
-                    <th>Descripción</th>
-                    <th>Archivo</th>
-                    <th>Estado</th>
-                    <th>Acciones</th>
-                  </tr>
+                  <tr><th>Fecha Subida</th><th>Funcionario</th><th>Curso y Letra</th><th>Copias</th><th>Descripción</th><th>Archivo</th><th>Estado</th><th>Acciones</th></tr>
                 </thead>
                 <tbody id="adminImpresionesTbody">
                   <tr><td colspan="8" style="text-align:center;color:var(--text-light)">Sin solicitudes de impresión.</td></tr>
@@ -1379,7 +845,7 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
 
           <div class="intranet-card">
-            <h4 style="font-size:0.96rem">📂 Formatos Oficiales para Docentes (Planificaciones, Material Pedagógico y Evaluaciones)</h4>
+            <h4 style="font-size:0.96rem">📂 Formatos Oficiales para Docentes</h4>
             <div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr auto;gap:0.6rem;align-items:end">
               <div class="form-group">
                 <label class="form-label">Categoría *</label>
@@ -1389,26 +855,14 @@ body.buttons-unlocked .lock-tag{display:none;}
                   <option value="Evaluaciones">📝 Evaluaciones</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label class="form-label">Nombre del Formato *</label>
-                <input type="text" class="form-input" id="adminFmtTitulo" placeholder="Ej: planner marzo o Formato Evaluación">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Archivo *</label>
-                <input type="file" class="form-input" id="adminFmtArchivo">
-              </div>
+              <div class="form-group"><label class="form-label">Nombre del Formato *</label><input type="text" class="form-input" id="adminFmtTitulo" placeholder="Ej: planner marzo o Formato Evaluación"></div>
+              <div class="form-group"><label class="form-label">Archivo *</label><input type="file" class="form-input" id="adminFmtArchivo"></div>
               <button type="button" id="btnSubirFormato" class="btn btn-primary" onclick="subirFormatoOficial()">⬆️ Subir</button>
             </div>
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
-                  <tr>
-                    <th>Categoría</th>
-                    <th>Nombre del Formato</th>
-                    <th>Archivo</th>
-                    <th>Fecha Subida</th>
-                    <th>Acciones</th>
-                  </tr>
+                  <tr><th>Categoría</th><th>Nombre del Formato</th><th>Archivo</th><th>Fecha Subida</th><th>Acciones</th></tr>
                 </thead>
                 <tbody id="adminFormatosTbody">
                   <tr><td colspan="5" style="text-align:center;color:var(--text-light)">Sin formatos cargados aún.</td></tr>
@@ -1419,7 +873,6 @@ body.buttons-unlocked .lock-tag{display:none;}
         </div>
       </div>
 
-      <!-- VISTA CALENDARIO MENSUAL -->
       <div id="view-mensual" class="secondary-view">
         <div class="calendar-header">
           <div>
@@ -1435,13 +888,11 @@ body.buttons-unlocked .lock-tag{display:none;}
         </div>
         <div class="cal-weekdays">
           <div class="cal-wd">Lun</div><div class="cal-wd">Mar</div><div class="cal-wd">Mié</div>
-          <div class="cal-wd">Jue</div><div class="cal-wd">Vie</div><div class="cal-wd">Sáb</div>
-          <div class="cal-wd sun">Dom</div>
+          <div class="cal-wd">Jue</div><div class="cal-wd">Vie</div><div class="cal-wd">Sáb</div><div class="cal-wd sun">Dom</div>
         </div>
         <div class="cal-grid-month" id="calMensualGrid"></div>
       </div>
 
-      <!-- VISTA PANEL TÉCNICO -->
       <div id="view-tecnico" class="secondary-view">
         <div class="calendar-header">
           <div>
@@ -1467,7 +918,6 @@ body.buttons-unlocked .lock-tag{display:none;}
 
 <button class="focus-btn" onclick="ejecutarProtegido(() => toggleFocus())" title="Alternar Modo Enfoque">🎯</button>
 
-<!-- MODAL DOCENTE: SUBIR PLANIFICACIÓN MENSUAL (MARZO A NOVIEMBRE) -->
 <div class="modal-overlay" id="modalSubirPlanifOverlay" style="z-index:1300">
   <div class="modal">
     <div class="modal-header">
@@ -1477,25 +927,13 @@ body.buttons-unlocked .lock-tag{display:none;}
     <div class="form-group">
       <label class="form-label">Mes de la Planificación (Marzo a Noviembre) *</label>
       <select class="form-select" id="planifMesSelect">
-        <option value="Marzo">Marzo</option>
-        <option value="Abril">Abril</option>
-        <option value="Mayo">Mayo</option>
-        <option value="Junio">Junio</option>
-        <option value="Julio">Julio</option>
-        <option value="Agosto">Agosto</option>
-        <option value="Septiembre">Septiembre</option>
-        <option value="Octubre">Octubre</option>
-        <option value="Noviembre">Noviembre</option>
+        <option value="Marzo">Marzo</option><option value="Abril">Abril</option><option value="Mayo">Mayo</option>
+        <option value="Junio">Junio</option><option value="Julio">Julio</option><option value="Agosto">Agosto</option>
+        <option value="Septiembre">Septiembre</option><option value="Octubre">Octubre</option><option value="Noviembre">Noviembre</option>
       </select>
     </div>
-    <div class="form-group">
-      <label class="form-label">Curso y Asignatura / Descripción *</label>
-      <input type="text" class="form-input" id="planifTituloInput" placeholder="Ej: 4° Básico A - Lenguaje y Comunicación">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Archivo de Planificación (Word o PDF) *</label>
-      <input type="file" class="form-input" id="planifArchivoInput">
-    </div>
+    <div class="form-group"><label class="form-label">Curso y Asignatura / Descripción *</label><input type="text" class="form-input" id="planifTituloInput" placeholder="Ej: 4° Básico A - Lenguaje y Comunicación"></div>
+    <div class="form-group"><label class="form-label">Archivo de Planificación (Word o PDF) *</label><input type="file" class="form-input" id="planifArchivoInput"></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-urgent" onclick="document.getElementById('modalSubirPlanifOverlay').classList.remove('active')">Cancelar</button>
       <button type="button" id="btnGuardarPlanifDocente" class="btn btn-primary" onclick="enviarPlanificacionDocente()">⬆️ Subir Planificación</button>
@@ -1503,7 +941,6 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL DOCENTE: SUBIR MATERIAL PARA FOTOCOPIA / IMPRESIÓN -->
 <div class="modal-overlay" id="modalSubirFotocopiaOverlay" style="z-index:1300">
   <div class="modal">
     <div class="modal-header">
@@ -1514,42 +951,25 @@ body.buttons-unlocked .lock-tag{display:none;}
       <div class="form-group">
         <label class="form-label">Curso *</label>
         <select class="form-select" id="fotoCursoSelect">
-          <option value="Pre-Kínder">Pre-Kínder</option>
-          <option value="Kínder">Kínder</option>
-          <option value="1° Básico">1° Básico</option>
-          <option value="2° Básico">2° Básico</option>
-          <option value="3° Básico">3° Básico</option>
-          <option value="4° Básico">4° Básico</option>
-          <option value="5° Básico">5° Básico</option>
-          <option value="6° Básico">6° Básico</option>
-          <option value="7° Básico">7° Básico</option>
-          <option value="8° Básico">8° Básico</option>
+          <option value="Pre-Kínder">Pre-Kínder</option><option value="Kínder">Kínder</option>
+          <option value="1° Básico">1° Básico</option><option value="2° Básico">2° Básico</option>
+          <option value="3° Básico">3° Básico</option><option value="4° Básico">4° Básico</option>
+          <option value="5° Básico">5° Básico</option><option value="6° Básico">6° Básico</option>
+          <option value="7° Básico">7° Básico</option><option value="8° Básico">8° Básico</option>
         </select>
       </div>
       <div class="form-group">
         <label class="form-label">Letra *</label>
         <select class="form-select" id="fotoLetraSelect">
-          <option value="A">A</option>
-          <option value="B">B</option>
-          <option value="C">C</option>
-          <option value="Ambos (A y B)">Ambos (A y B)</option>
+          <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="Ambos (A y B)">Ambos (A y B)</option>
         </select>
       </div>
     </div>
     <div class="grid-2">
-      <div class="form-group">
-        <label class="form-label">Cantidad de Copias *</label>
-        <input type="number" class="form-input" id="fotoCopiasInput" value="35" min="1" max="500">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Asignatura / Título de la Guía *</label>
-        <input type="text" class="form-input" id="fotoTituloInput" placeholder="Ej: Guía Fracciones N° 3">
-      </div>
+      <div class="form-group"><label class="form-label">Cantidad de Copias *</label><input type="number" class="form-input" id="fotoCopiasInput" value="35" min="1" max="500"></div>
+      <div class="form-group"><label class="form-label">Asignatura / Título de la Guía *</label><input type="text" class="form-input" id="fotoTituloInput" placeholder="Ej: Guía Fracciones N° 3"></div>
     </div>
-    <div class="form-group">
-      <label class="form-label">Archivo a Imprimir (PDF o Word) *</label>
-      <input type="file" class="form-input" id="fotoArchivoInput">
-    </div>
+    <div class="form-group"><label class="form-label">Archivo a Imprimir (PDF o Word) *</label><input type="file" class="form-input" id="fotoArchivoInput"></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-urgent" onclick="document.getElementById('modalSubirFotocopiaOverlay').classList.remove('active')">Cancelar</button>
       <button type="button" id="btnGuardarFotocopiaDocente" class="btn btn-low" onclick="enviarFotocopiaDocente()">🖨️ Enviar a Impresión</button>
@@ -1557,7 +977,6 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL CONTRASEÑA PARA BOTONES Y UTP (1976) -->
 <div class="modal-overlay" id="modalAuthButtonsOverlay" style="z-index:2500">
   <div class="modal" style="max-width:390px">
     <div class="modal-header">
@@ -1574,7 +993,6 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL DETALLE DE EVENTO -->
 <div class="modal-overlay" id="modalDetailOverlay">
   <div class="modal">
     <div class="modal-header">
@@ -1605,17 +1023,13 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL NUEVO / EDITAR EVENTO (VINCULADO A AGENDA Y CRONOGRAMA) -->
 <div class="modal-overlay" id="modalAssistantOverlay">
   <div class="modal">
     <div class="modal-header">
       <h3 class="modal-title" id="modalTitleStr">➕ Nuevo Evento (Agenda + Cronograma)</h3>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Actividad / Compromiso *</label>
-      <input type="text" class="form-input" id="fAsunto" placeholder="Ej: Consejo Escolar, Orientaciones Achs...">
-    </div>
+    <div class="form-group"><label class="form-label">Actividad / Compromiso *</label><input type="text" class="form-input" id="fAsunto" placeholder="Ej: Consejo Escolar, Orientaciones Achs..."></div>
     <div class="grid-2">
       <div class="form-group"><label class="form-label">Fecha Inicio *</label><input type="date" class="form-input" id="fFechaInicio" onchange="autoCompletarFechaFin()"></div>
       <div class="form-group"><label class="form-label">Fecha Término</label><input type="date" class="form-input" id="fFechaFin"></div>
@@ -1646,7 +1060,6 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL ASISTENTE AIA (OCR LOCAL + GROQ -> AGENDA + CRONOGRAMA) -->
 <div class="modal-overlay" id="modalIAOverlay">
   <div class="modal" style="max-width:680px">
     <div class="modal-header">
@@ -1655,10 +1068,7 @@ body.buttons-unlocked .lock-tag{display:none;}
     </div>
     <p style="font-size:0.86rem;color:var(--text-light)">Sube un PDF o pega una captura (Ctrl+V). El navegador lee el texto localmente y agenda propuestas en <b>Agenda</b> y <b>Cronograma Escuela</b>.</p>
     <div class="grid-2">
-      <div class="form-group">
-        <label class="form-label">Año de referencia para fechas sin año</label>
-        <input type="number" class="form-input" id="iaAnioReferencia" value="2027" min="2024" max="2035">
-      </div>
+      <div class="form-group"><label class="form-label">Año de referencia para fechas sin año</label><input type="number" class="form-input" id="iaAnioReferencia" value="2027" min="2024" max="2035"></div>
       <div class="form-group">
         <label class="form-label">Modo de rangos (ej. "05 a 16 de julio")</label>
         <select class="form-select" id="iaModoRango">
@@ -1682,21 +1092,14 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL EDITOR PANEL TÉCNICO -->
 <div class="modal-overlay" id="modalEditorBibliotecaOverlay" style="z-index:1200">
   <div class="modal">
     <div class="modal-header">
       <h3 class="modal-title" id="editorBiblioTitulo">➕ Subir Documento a Panel Técnico</h3>
       <button class="modal-close" onclick="cerrarEditorBiblioteca()">✕</button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Nombre del Botón (Orden A–Z) *</label>
-      <input type="text" class="form-input" id="biblioNombreInput" placeholder="Ej: PEI, PME, Actas UTP, Horarios...">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Color del Botón</label>
-      <input type="color" id="biblioColorCustom" value="#1D4ED8" style="width:100%;height:40px;cursor:pointer;border-radius:8px">
-    </div>
+    <div class="form-group"><label class="form-label">Nombre del Botón (Orden A–Z) *</label><input type="text" class="form-input" id="biblioNombreInput" placeholder="Ej: PEI, PME, Actas UTP, Horarios..."></div>
+    <div class="form-group"><label class="form-label">Color del Botón</label><input type="color" id="biblioColorCustom" value="#1D4ED8" style="width:100%;height:40px;cursor:pointer;border-radius:8px"></div>
     <div id="biblioListaExistentesBox" style="display:none;background:#F8FAFC;padding:0.6rem;border-radius:8px;border:1px solid var(--border)">
       <span class="form-label">Archivos guardados:</span>
       <div id="biblioListaExistentes" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.3rem"></div>
@@ -1713,7 +1116,6 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL VISOR PANEL TÉCNICO -->
 <div class="modal-overlay" id="modalVisorBibliotecaOverlay" style="z-index:1150">
   <div class="modal modal-wide">
     <div class="modal-header" id="visorBiblioHeader" style="border-radius:8px;padding:0.75rem 1rem">
@@ -1733,21 +1135,14 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
 </div>
 
-<!-- MODAL AGREGAR ENLACE A GESTIÓN -->
 <div class="modal-overlay" id="modalGestionAddOverlay" style="z-index:1250">
   <div class="modal" style="max-width:440px">
     <div class="modal-header">
       <h3 class="modal-title">📁 Agregar Acceso a Gestión</h3>
       <button class="modal-close" onclick="document.getElementById('modalGestionAddOverlay').classList.remove('active')">✕</button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Nombre del Acceso *</label>
-      <input type="text" class="form-input" id="gestionNombreInput" placeholder="Ej: Carpeta SIMCE, SIGE...">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Enlace (URL) *</label>
-      <input type="url" class="form-input" id="gestionUrlInput" placeholder="https://...">
-    </div>
+    <div class="form-group"><label class="form-label">Nombre del Acceso *</label><input type="text" class="form-input" id="gestionNombreInput" placeholder="Ej: Carpeta SIMCE, SIGE..."></div>
+    <div class="form-group"><label class="form-label">Enlace (URL) *</label><input type="url" class="form-input" id="gestionUrlInput" placeholder="https://..."></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-urgent" onclick="document.getElementById('modalGestionAddOverlay').classList.remove('active')">Cancelar</button>
       <button type="button" class="btn btn-primary" onclick="guardarItemGestion()">➕ Agregar</button>
@@ -1761,7 +1156,6 @@ const AGENDA_API_URL = "https://script.google.com/macros/s/AKfycbw0Vz-JRfUocADfZ
 const PANEL_TECNICO_API_URL = "https://script.google.com/macros/s/AKfycbzvkkb2wK-wGScnwflczMiZNDAmOK1UQWBd3PI0I_vwCwF_qIkFujBz5Q-jbUuvZe4i/exec";
 const INTRANET_API_URL = "https://script.google.com/macros/s/AKfycbzDkfnjcQ1v379ePt8l_oWTAmQhw5xhRUwhrDRacwe0b2LQReNZgJyjvZEcr4yb8QcT/exec";
 
-/* ===== VALIDACIÓN DE CONTRASEÑAS (BOTONES GENERALES Y UTP 1976) ===== */
 const BUTTONS_KEY_B64 = "MTk2MA==";
 const UTP_KEY_B64 = "MTk3Ng==";
 let botonesDesbloqueados = (sessionStorage.getItem("agenda_condell_btns_auth") === "1");
@@ -1774,16 +1168,10 @@ function actualizarEstadoVisualBloqueo(){
   const btn = document.getElementById("btnLockStatus");
   if(botonesDesbloqueados){
     document.body.classList.add("buttons-unlocked");
-    if(btn){
-      btn.classList.add("unlocked");
-      btn.textContent = "🔓 Botones Activos";
-    }
+    if(btn){ btn.classList.add("unlocked"); btn.textContent = "🔓 Botones Activos"; }
   } else {
     document.body.classList.remove("buttons-unlocked");
-    if(btn){
-      btn.classList.remove("unlocked");
-      btn.textContent = "🔒 Botones Bloqueados";
-    }
+    if(btn){ btn.classList.remove("unlocked"); btn.textContent = "🔒 Botones Bloqueados"; }
   }
 }
 
@@ -1801,31 +1189,13 @@ function solicitarClavePersonalizada(claveB64, tipo, titulo, desc, fn){
 }
 
 function ejecutarProtegido(fn){
-  if(botonesDesbloqueados){
-    fn();
-    return;
-  }
-  solicitarClavePersonalizada(
-    BUTTONS_KEY_B64,
-    "botones",
-    "🔐 Acceso Protegido",
-    "Ingresa la clave para habilitar los botones de gestión:",
-    fn
-  );
+  if(botonesDesbloqueados){ fn(); return; }
+  solicitarClavePersonalizada(BUTTONS_KEY_B64, "botones", "🔐 Acceso Protegido", "Ingresa la clave para habilitar los botones de gestión:", fn);
 }
 
 function ejecutarProtegidoUTP(fn){
-  if(utpDesbloqueado){
-    fn();
-    return;
-  }
-  solicitarClavePersonalizada(
-    UTP_KEY_B64,
-    "utp",
-    "🔐 Acceso UTP (Clave 1976)",
-    "Ingresa la clave 1976 para abrir la gestión y estadísticas de UTP:",
-    fn
-  );
+  if(utpDesbloqueado){ fn(); return; }
+  solicitarClavePersonalizada(UTP_KEY_B64, "utp", "🔐 Acceso UTP (Clave 1976)", "Ingresa la clave 1976 para abrir la gestión y estadísticas de UTP:", fn);
 }
 
 function cerrarModalAuth(){
@@ -1899,7 +1269,6 @@ let ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8 = [];
 let grupoVisorActual = null;
 let indiceArchivoVisorActual = 0;
 
-/* Variables Intranet Docentes */
 const MESES_PLANIFICACION = ["Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre"];
 let docenteSesionActual = null;
 let docenteEntregasActuales = [];
@@ -1908,7 +1277,6 @@ let intranetDocentesLista = [];
 let intranetEntregasLista = [];
 let intranetFormatosLista = [];
 
-/* ===== UTILIDADES DE FECHA Y CRONOGRAMA ===== */
 const dayNames = ["Lunes","Martes","Miércoles","Jueves","Viernes"];
 const monthNames = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 const mesesLargos = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
@@ -1994,7 +1362,6 @@ function evaluarCompletitudFecha(textoOriginal, fechaIso){
     const tieneAnio = /\b(19|20)\d{2}\b/.test(norm);
     const tieneMes = new RegExp(`\\b(${Object.keys(mesesMap).join("|")})\\b`).test(norm) || /\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/.test(norm);
     const tieneDia = /\b\d{1,2}\b/.test(norm);
-
     if(!tieneDia) faltantes.push("día");
     if(!tieneMes) faltantes.push("mes");
     if(!tieneAnio) faltantes.push("año");
@@ -2093,6 +1460,7 @@ function obtenerFechasRango(ini, fin){
   }
   return lista;
 }
+
 function extraerCampoFila(obj, claves, indiceFallback = -1){
   if(Array.isArray(obj)){
     if(indiceFallback >= 0 && obj[indiceFallback] !== undefined && obj[indiceFallback] !== null){
@@ -2109,6 +1477,7 @@ function extraerCampoFila(obj, claves, indiceFallback = -1){
   }
   return "";
 }
+
 function construirPayloadCronograma(accion, datos){
   const fIso = parsearFecha(datos.fechaDoc || datos.fecha) || formatDateKey(new Date());
   const [yStr, mStr, dStr] = fIso.split("-");
@@ -2144,7 +1513,6 @@ function construirPayloadCronograma(accion, datos){
 let currentMonday = getMonday(new Date());
 let mesCalendarioActual = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), 1);
 
-/* ===== RELOJ EN VIVO ===== */
 function updateLiveClock(){
   const now = new Date();
   const h = String(now.getHours()).padStart(2,'0');
@@ -2159,7 +1527,6 @@ function updateLiveClock(){
 setInterval(updateLiveClock, 1000);
 updateLiveClock();
 
-/* ===== MENÚ GESTIÓN / INTRANET ===== */
 const GESTION_BASE = [
   { icon: "📅", nombre: "CRONOGRAMA ESCUELA", url: "https://docs.google.com/spreadsheets/d/1_aqo98x_q2YSwZynTorhcqM7U7P6LZbZFBI0FdO58B8/edit?gid=0#gid=0", base: true },
   { icon: "📗", nombre: "PIE", url: "https://docs.google.com/spreadsheets/d/13-2kCkYzW1n_SGE_wv6rZfjiGMTkoZGP8JJnt4UVMbI/edit", base: true },
@@ -2212,7 +1579,6 @@ document.addEventListener("click", e => {
   if(drop && !drop.contains(e.target)) document.getElementById("gestionMenuPanel").classList.remove("open");
 });
 
-/* ===== INTRANET DOCENTES Y PANEL UTP (CLAVE 1976) ===== */
 function verificarUrlIntranetConfigurada(){
   if(!INTRANET_API_URL || INTRANET_API_URL.includes("PEGA_AQUI")){
     alert("Configura primero la URL del Web App de tu hoja 'Intranet' en la constante INTRANET_API_URL del código.");
@@ -2333,7 +1699,6 @@ function r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(){
 function r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(lista){
   const tbodyPlan = document.getElementById("docentePlanifTbody");
   const tbodyFoto = document.getElementById("docenteFotocopiasTbody");
-
   const planifs = (lista || []).filter(e => !normalizarTexto(e.tipo).includes("fotocopia"));
   const fotos = (lista || []).filter(e => normalizarTexto(e.tipo).includes("fotocopia"));
 
@@ -2400,20 +1765,17 @@ async function enviarPlanificacionDocente(){
   if(!titulo || !fileInput.files || fileInput.files.length === 0){
     return alert("Completa el curso/asignatura y selecciona el archivo.");
   }
-
   const file = fileInput.files[0];
   const btn = document.getElementById("btnGuardarPlanifDocente");
   btn.disabled = true;
   btn.textContent = "⏳ Subiendo...";
-
   try{
     const base64 = await leerArchivoBase64(file);
     await enviarPostSeguro(INTRANET_API_URL, {
       accion: "subir_entrega_docente",
       rut: docenteSesionActual.rut,
       tipo: "Planificación",
-      mes,
-      titulo,
+      mes, titulo,
       archivoNombre: file.name,
       mimeType: file.type || "application/octet-stream",
       base64
@@ -2438,22 +1800,17 @@ async function enviarFotocopiaDocente(){
   if(!titulo || !fileInput.files || fileInput.files.length === 0){
     return alert("Completa el título de la guía y selecciona el archivo a imprimir.");
   }
-
   const file = fileInput.files[0];
   const btn = document.getElementById("btnGuardarFotocopiaDocente");
   btn.disabled = true;
   btn.textContent = "⏳ Enviando...";
-
   try{
     const base64 = await leerArchivoBase64(file);
     await enviarPostSeguro(INTRANET_API_URL, {
       accion: "subir_entrega_docente",
       rut: docenteSesionActual.rut,
       tipo: "Fotocopia",
-      curso,
-      letra,
-      copias,
-      titulo,
+      curso, letra, copias, titulo,
       archivoNombre: file.name,
       mimeType: file.type || "application/octet-stream",
       base64
@@ -2504,7 +1861,6 @@ async function cargarDatosAdminIntranet(){
     intranetDocentesLista = data.docentes || [];
     intranetEntregasLista = data.entregas || [];
     intranetFormatosLista = data.formatos || [];
-
     actualizarKpisAdmin();
     renderizarTablaImpresionesAdmin();
     renderizarTablaPlanificacionesAdmin();
@@ -2518,10 +1874,7 @@ async function cargarDatosAdminIntranet(){
 function actualizarKpisAdmin(){
   const activos = intranetDocentesLista.filter(d => normalizarTexto(d.estado) !== "bloqueado");
   const planifs = intranetEntregasLista.filter(e => !normalizarTexto(e.tipo).includes("fotocopia"));
-  const fotocopiasPend = intranetEntregasLista.filter(e =>
-    normalizarTexto(e.tipo).includes("fotocopia") && normalizarTexto(e.estadoImpresion) !== "impreso"
-  );
-
+  const fotocopiasPend = intranetEntregasLista.filter(e => normalizarTexto(e.tipo).includes("fotocopia") && normalizarTexto(e.estadoImpresion) !== "impreso");
   const paresUnicos = new Set();
   planifs.forEach(p => {
     if(MESES_PLANIFICACION.some(m => normalizarTexto(m) === normalizarTexto(p.mes))){
@@ -2530,7 +1883,6 @@ function actualizarKpisAdmin(){
   });
   const totalEsperado = activos.length * MESES_PLANIFICACION.length;
   const pct = totalEsperado > 0 ? Math.round((paresUnicos.size / totalEsperado) * 100) : 0;
-
   document.getElementById("kpiDocentesActivos").textContent = activos.length;
   document.getElementById("kpiPlanifSubidas").textContent = planifs.length;
   document.getElementById("kpiPorcentajeCumpl").textContent = pct + "%";
@@ -2541,16 +1893,13 @@ function renderizarTablaImpresionesAdmin(){
   const tbody = document.getElementById("adminImpresionesTbody");
   const fCurso = document.getElementById("adminFiltroCursoImp")?.value || "";
   const fEst = document.getElementById("adminFiltroEstadoImp")?.value || "";
-
   let lista = intranetEntregasLista.filter(e => normalizarTexto(e.tipo).includes("fotocopia"));
   if(fCurso) lista = lista.filter(e => e.curso === fCurso);
   if(fEst) lista = lista.filter(e => normalizarTexto(e.estadoImpresion) === normalizarTexto(fEst));
-
   if(lista.length === 0){
     tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-light)">No hay material de impresión con los filtros seleccionados.</td></tr>`;
     return;
   }
-
   tbody.innerHTML = lista.map(ent => {
     const impreso = normalizarTexto(ent.estadoImpresion) === "impreso";
     return `
@@ -2563,7 +1912,7 @@ function renderizarTablaImpresionesAdmin(){
         <td>${ent.archivoNombre}</td>
         <td><span class="pill-status ${impreso ? 'activo' : 'pendiente'}">${impreso ? '✅ Impreso' : '⏳ Pendiente'}</span></td>
         <td style="display:flex;gap:0.35rem;flex-wrap:wrap">
-          <a class="btn btn-primary" style="padding:0.22rem 0.5rem;font-size:0.76rem" href="${ent.urlDescargar || ent.urlVer}" target="_blank" title="Descargar para imprimir">⬇️</a>
+          <a class="btn btn-primary" style="padding:0.22rem 0.5rem;font-size:0.76rem" href="${ent.urlDescargar || ent.urlVer}" target="_blank">⬇️</a>
           <button type="button" class="btn ${impreso ? 'btn-medium' : 'btn-low'}" style="padding:0.22rem 0.5rem;font-size:0.76rem" onclick="toggleEstadoImpresion('${ent.id}')">${impreso ? '↩' : '✓ Impreso'}</button>
           <button type="button" class="btn btn-urgent" style="padding:0.22rem 0.5rem;font-size:0.76rem" onclick="eliminarEntregaDocente('${ent.id}', true)">🗑️</button>
         </td>
@@ -2581,7 +1930,6 @@ function renderizarTablaPlanificacionesAdmin(){
   const tbodyMatriz = document.getElementById("adminMatrizPlanifTbody");
   const tbodyDetalle = document.getElementById("adminPlanifDetalleTbody");
   const mesFiltro = document.getElementById("adminFiltroMesPlanif")?.value || "";
-
   const planifs = intranetEntregasLista.filter(e => !normalizarTexto(e.tipo).includes("fotocopia"));
 
   if(intranetDocentesLista.length === 0){
@@ -2589,20 +1937,13 @@ function renderizarTablaPlanificacionesAdmin(){
   } else {
     tbodyMatriz.innerHTML = intranetDocentesLista.map(doc => {
       const celdas = MESES_PLANIFICACION.map(m => {
-        const matches = planifs.filter(p =>
-          limpiarRutCliente(p.rut) === limpiarRutCliente(doc.rut) &&
-          normalizarTexto(p.mes) === normalizarTexto(m)
-        );
-        if(matches.length === 0){
-          return `<td style="text-align:center;color:#94A3B8">·</td>`;
-        }
+        const matches = planifs.filter(p => limpiarRutCliente(p.rut) === limpiarRutCliente(doc.rut) && normalizarTexto(p.mes) === normalizarTexto(m));
+        if(matches.length === 0) return `<td style="text-align:center;color:#94A3B8">·</td>`;
         const ultimo = matches[0];
-        const nombreBase = String(ultimo.archivoNombre || ultimo.titulo || `planner ${m.toLowerCase()}`)
-          .replace(/\.[^/.]+$/, "");
+        const nombreBase = String(ultimo.archivoNombre || ultimo.titulo || `planner ${m.toLowerCase()}`).replace(/\.[^/.]+$/, "");
         const fechaRoja = for9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ultimo.fecha);
         const enlace = ultimo.urlVer || ultimo.urlDescargar || "#";
         const extraCount = matches.length > 1 ? ` <span style="font-size:0.68rem;color:#475569">(+${matches.length - 1})</span>` : "";
-
         return `
           <td class="celda-planner">
             <a class="planner-cell-file" href="${enlace}" target="_blank" title="${ultimo.archivoNombre || nombreBase}">${nombreBase}</a>${extraCount}
@@ -2610,13 +1951,7 @@ function renderizarTablaPlanificacionesAdmin(){
           </td>
         `;
       }).join("");
-
-      return `
-        <tr>
-          <td><b>${doc.nombre}</b><br><span style="font-size:0.72rem;color:var(--text-light)">${doc.curso || ''}</span></td>
-          ${celdas}
-        </tr>
-      `;
+      return `<tr><td><b>${doc.nombre}</b><br><span style="font-size:0.72rem;color:var(--text-light)">${doc.curso || ''}</span></td>${celdas}</tr>`;
     }).join("");
   }
 
@@ -2665,31 +2000,20 @@ async function subirFormatoOficial(){
   const categoria = document.getElementById("adminFmtCategoria").value;
   const titulo = document.getElementById("adminFmtTitulo").value.trim();
   const fileInput = document.getElementById("adminFmtArchivo");
-  if(!titulo || !fileInput.files || fileInput.files.length === 0){
-    return alert("Ingresa nombre del formato y selecciona el archivo.");
-  }
-
+  if(!titulo || !fileInput.files || fileInput.files.length === 0) return alert("Ingresa nombre del formato y selecciona el archivo.");
   const file = fileInput.files[0];
   const btn = document.getElementById("btnSubirFormato");
-  btn.disabled = true;
-  btn.textContent = "⏳...";
+  btn.disabled = true; btn.textContent = "⏳...";
   try{
     const base64 = await leerArchivoBase64(file);
     await enviarPostSeguro(INTRANET_API_URL, {
-      accion: "subir_formato",
-      categoria,
-      titulo,
-      archivoNombre: file.name,
-      mimeType: file.type || "application/octet-stream",
-      base64
+      accion: "subir_formato", categoria, titulo,
+      archivoNombre: file.name, mimeType: file.type || "application/octet-stream", base64
     });
     document.getElementById("adminFmtTitulo").value = "";
     fileInput.value = "";
     setTimeout(() => cargarDatosAdminIntranet(), 1300);
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "⬆️ Subir";
-  }
+  }finally{ btn.disabled = false; btn.textContent = "⬆️ Subir"; }
 }
 
 async function eliminarFormatoOficial(id){
@@ -2701,7 +2025,7 @@ async function eliminarFormatoOficial(id){
 function renderizarTablaFuncionariosAdmin(){
   const tbody = document.getElementById("adminFuncionariosTbody");
   if(intranetDocentesLista.length === 0){
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-light)">No hay usuarios registrados aún. Ingresa el primero arriba.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-light)">No hay usuarios registrados aún.</td></tr>`;
     return;
   }
   tbody.innerHTML = intranetDocentesLista.map(f => {
@@ -2716,12 +2040,8 @@ function renderizarTablaFuncionariosAdmin(){
         <td>${f.curso || "-"}</td>
         <td><span class="pill-status ${bloqueado ? 'bloqueado' : 'activo'}">${bloqueado ? '⛔ Bloqueado' : '✅ Activo'}</span></td>
         <td style="display:flex;gap:0.4rem;flex-wrap:wrap">
-          <button type="button" class="btn ${bloqueado ? 'btn-low' : 'btn-medium'}" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="toggleBloqueoFuncionario('${f.rut}')">
-            ${bloqueado ? '🔓 Desbloquear' : '🚫 Bloquear'}
-          </button>
-          <button type="button" class="btn btn-urgent" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="eliminarFuncionarioIntranet('${f.rut}', '${nombreCompleto.replace(/'/g, "\\'")}')">
-            🗑️ Eliminar
-          </button>
+          <button type="button" class="btn ${bloqueado ? 'btn-low' : 'btn-medium'}" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="toggleBloqueoFuncionario('${f.rut}')">${bloqueado ? '🔓 Desbloquear' : '🚫 Bloquear'}</button>
+          <button type="button" class="btn btn-urgent" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="eliminarFuncionarioIntranet('${f.rut}', '${nombreCompleto.replace(/'/g, "\\'")}')">🗑️ Eliminar</button>
         </td>
       </tr>
     `;
@@ -2735,25 +2055,14 @@ async function agregarFuncionarioIntranet(){
   const apPat = document.getElementById("adminNuevoApPat").value.trim();
   const apMat = document.getElementById("adminNuevoApMat").value.trim();
   const curso = document.getElementById("adminNuevoCurso").value.trim();
-
-  if(rutLimpio.length < 7 || !nombres || !apPat || !apMat){
-    return alert("Completa RUT con DV, Nombres, Apellido Paterno y Apellido Materno.");
-  }
-
+  if(rutLimpio.length < 7 || !nombres || !apPat || !apMat) return alert("Completa RUT con DV, Nombres, Apellido Paterno y Apellido Materno.");
   const nombreCompleto = `${nombres} ${apPat} ${apMat}`.trim();
   const btn = document.getElementById("btnAgregarFunc");
-  btn.disabled = true;
-  btn.textContent = "⏳...";
+  btn.disabled = true; btn.textContent = "⏳...";
   try{
     await enviarPostSeguro(INTRANET_API_URL, {
-      accion: "agregar_funcionario",
-      rut: rutLimpio,
-      rutDv: formatearRutVisual(rutDv),
-      nombres,
-      apellidoPaterno: apPat,
-      apellidoMaterno: apMat,
-      nombre: nombreCompleto,
-      curso
+      accion: "agregar_funcionario", rut: rutLimpio, rutDv: formatearRutVisual(rutDv),
+      nombres, apellidoPaterno: apPat, apellidoMaterno: apMat, nombre: nombreCompleto, curso
     });
     document.getElementById("adminNuevoRut").value = "";
     document.getElementById("adminNuevoNombres").value = "";
@@ -2761,30 +2070,20 @@ async function agregarFuncionarioIntranet(){
     document.getElementById("adminNuevoApMat").value = "";
     document.getElementById("adminNuevoCurso").value = "";
     setTimeout(() => cargarDatosAdminIntranet(), 1200);
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "➕ Ingresar Usuario";
-  }
+  }finally{ btn.disabled = false; btn.textContent = "➕ Ingresar Usuario"; }
 }
 
 async function toggleBloqueoFuncionario(rut){
-  await enviarPostSeguro(INTRANET_API_URL, {
-    accion: "toggle_bloqueo_funcionario",
-    rut
-  });
+  await enviarPostSeguro(INTRANET_API_URL, { accion: "toggle_bloqueo_funcionario", rut });
   setTimeout(() => cargarDatosAdminIntranet(), 1100);
 }
 
 async function eliminarFuncionarioIntranet(rut, nombre){
   if(!confirm(`¿Eliminar a "${nombre}" de la nómina de Intranet?`)) return;
-  await enviarPostSeguro(INTRANET_API_URL, {
-    accion: "eliminar_funcionario",
-    rut
-  });
+  await enviarPostSeguro(INTRANET_API_URL, { accion: "eliminar_funcionario", rut });
   setTimeout(() => cargarDatosAdminIntranet(), 1100);
 }
 
-/* ===== RENDERIZADO SEMANAL ===== */
 function changeWeek(offset){
   currentMonday.setDate(currentMonday.getDate() + offset);
   renderCalendar();
@@ -2804,7 +2103,6 @@ function renderCalendar(){
     d.setDate(currentMonday.getDate() + i);
     weekDates.push(d);
   }
-
   document.getElementById("weekRangeTitle").textContent =
     `Semana del ${weekDates[0].getDate()} ${monthNames[weekDates[0].getMonth()]} - ${weekDates[4].getDate()} ${monthNames[weekDates[4].getMonth()]} ${weekDates[4].getFullYear()}`;
 
@@ -2812,9 +2110,7 @@ function renderCalendar(){
     const key = formatDateKey(d);
     const hol = holidaysChile[key];
     const isToday = (key === todayKey);
-    const dayTasks = tasks
-      .filter(t => t.date === key)
-      .sort((a,b) => (a.timeMinutos || 9999) - (b.timeMinutos || 9999));
+    const dayTasks = tasks.filter(t => t.date === key).sort((a,b) => (a.timeMinutos || 9999) - (b.timeMinutos || 9999));
 
     let cardsHtml = "";
     if(dayTasks.length === 0){
@@ -2827,15 +2123,14 @@ function renderCalendar(){
         const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
         const orgText = t.sender || "Cronograma Escolar";
         const vinculoTag = (t.filaCrono && t.filaAgenda) ? " 🔗" : "";
-
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
             <div class="event-top-row">
               <div class="event-title" title="${t.subject}">${isDone ? '✓ ' : ''}${t.subject}${clipTag}</div>
               <div class="admin-card-actions" onclick="event.stopPropagation()">
                 <button class="icon-action-btn check-btn ${isDone ? 'done' : ''}" onclick="ejecutarProtegido(() => toggleRealizadoDirecto('${t.id}'))" title="Realizado / Pendiente">✓</button>
-                <button class="icon-action-btn edit-btn" onclick="ejecutarProtegido(() => abrirEdicionPorId('${t.id}'))" title="Editar en Agenda y Cronograma">✏️</button>
-                <button class="icon-action-btn del-btn" onclick="ejecutarProtegido(() => eliminarPorId('${t.id}'))" title="Eliminar de Agenda y Cronograma">🗑️</button>
+                <button class="icon-action-btn edit-btn" onclick="ejecutarProtegido(() => abrirEdicionPorId('${t.id}'))" title="Editar">✏️</button>
+                <button class="icon-action-btn del-btn" onclick="ejecutarProtegido(() => eliminarPorId('${t.id}'))" title="Eliminar">🗑️</button>
               </div>
             </div>
             <div class="event-info-row">
@@ -2859,7 +2154,6 @@ function renderCalendar(){
   }).join("");
 }
 
-/* ===== SINCRONIZACIÓN MUTUA EN TIEMPO REAL: CRONOGRAMA ESCUELA <-> AGENDA ===== */
 async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
   const statusBadge = document.getElementById("cronoSyncStatus");
@@ -2903,11 +2197,8 @@ async function sincronizarTodo(){
 
         if(diasDelEvento.length === 0){
           let fVal = parsearFecha(fRaw, mesCampo || ultimoMesValido, anioCampo || ultimoAnioValido);
-          if(fVal){
-            ultimaFechaValida = fVal;
-          } else if(ultimaFechaValida && !fRaw){
-            fVal = ultimaFechaValida;
-          }
+          if(fVal){ ultimaFechaValida = fVal; }
+          else if(ultimaFechaValida && !fRaw){ fVal = ultimaFechaValida; }
           if(fVal) diasDelEvento = [fVal];
         } else {
           ultimaFechaValida = diasDelEvento[diasDelEvento.length - 1];
@@ -3024,7 +2315,6 @@ async function sincronizarTodo(){
   }
 }
 
-/* ===== ENVÍO POST SEGURO (SIN BLOQUEO CORS) ===== */
 async function enviarPostSeguro(url, payload){
   return fetch(url, {
     method: "POST",
@@ -3034,7 +2324,6 @@ async function enviarPostSeguro(url, payload){
   });
 }
 
-/* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN EN AMBOS (AGENDA <-> CRONOGRAMA) ===== */
 function openDetail(id){
   currentEventId = id;
   const t = tasks.find(x => x.id === id);
@@ -3086,10 +2375,8 @@ function procesarArchivosManuales(input){
     const reader = new FileReader();
     reader.onload = () => {
       archivosManualesTemporales.push({
-        nombre: file.name,
-        mimeType: file.type || "application/octet-stream",
-        base64: reader.result.split(",")[1],
-        url: ""
+        nombre: file.name, mimeType: file.type || "application/octet-stream",
+        base64: reader.result.split(",")[1], url: ""
       });
       document.getElementById("listaArchivosManuales").innerHTML = archivosManualesTemporales.map(a => `<span class="badge-file">📄 ${a.nombre}</span>`).join("");
     };
@@ -3098,8 +2385,7 @@ function procesarArchivosManuales(input){
 }
 
 function abrirModalNuevo(){
-  isEditing = false;
-  editEventId = null;
+  isEditing = false; editEventId = null;
   document.getElementById("modalTitleStr").textContent = "➕ Nuevo Evento (Agenda + Cronograma)";
   document.getElementById("fAsunto").value = "";
   const hoy = formatDateKey(new Date());
@@ -3116,16 +2402,12 @@ function abrirModalNuevo(){
 }
 function closeModal(){ document.getElementById("modalAssistantOverlay").classList.remove("active"); }
 
-function abrirEdicionPorId(id){
-  currentEventId = id;
-  prepararEdicionActual();
-}
+function abrirEdicionPorId(id){ currentEventId = id; prepararEdicionActual(); }
 
 function prepararEdicionActual(){
   const t = tasks.find(x => x.id === currentEventId);
   if(!t) return;
-  isEditing = true;
-  editEventId = t.id;
+  isEditing = true; editEventId = t.id;
   document.getElementById("modalTitleStr").textContent = "✏️ Editar Evento (Agenda + Cronograma)";
   document.getElementById("fAsunto").value = t.subject || "";
   document.getElementById("fFechaInicio").value = t.startDate || t.date || "";
@@ -3149,16 +2431,14 @@ async function guardarEventoManual(){
   if(!asunto || !fInicio) return alert("Ingresa actividad y fecha de inicio.");
 
   const btn = document.getElementById("btnGuardarEvento");
-  btn.disabled = true;
-  btn.textContent = "⏳ Guardando en ambos...";
+  btn.disabled = true; btn.textContent = "⏳ Guardando en ambos...";
 
   const org = document.getElementById("fOrganizador").value.trim() || "UTP";
   const sintesis = document.getElementById("fDetalle").value.trim();
   const accionReq = document.getElementById("fAccion").value.trim();
   const dias = obtenerFechasRango(fInicio, fTermino);
 
-  let filaAgenda = "";
-  let filaCrono = "";
+  let filaAgenda = "", filaCrono = "";
   if(isEditing && editEventId){
     const orig = tasks.find(x => x.id === editEventId);
     filaAgenda = orig?.filaAgenda || "";
@@ -3166,97 +2446,54 @@ async function guardarEventoManual(){
   }
 
   try{
-    const envios = [];
-
-    envios.push(enviarPostSeguro(AGENDA_API_URL, {
-      accion: (isEditing && filaAgenda) ? "editar_evento" : "crear_evento",
-      fila: filaAgenda,
-      fechaDoc: fInicio,
-      fechaTermino: fTermino,
-      hora,
-      asunto,
-      remitente: org,
-      prioridad: selectedPriority,
-      sintesis,
-      accionReq,
-      archivos: archivosManualesTemporales
-    }));
-
+    const envios = [
+      enviarPostSeguro(AGENDA_API_URL, {
+        accion: (isEditing && filaAgenda) ? "editar_evento" : "crear_evento",
+        fila: filaAgenda, fechaDoc: fInicio, fechaTermino: fTermino, hora, asunto,
+        remitente: org, prioridad: selectedPriority, sintesis, accionReq, archivos: archivosManualesTemporales
+      })
+    ];
     if(isEditing && filaCrono){
       envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("editar_evento", {
-        fila: filaCrono,
-        fechaDoc: fInicio,
-        hora,
-        asunto,
-        remitente: org,
-        prioridad: selectedPriority,
-        sintesis,
-        accionReq
+        fila: filaCrono, fechaDoc: fInicio, hora, asunto, remitente: org, prioridad: selectedPriority, sintesis, accionReq
       })));
     } else {
       for(const dia of dias){
         envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("crear_evento", {
-          fechaDoc: dia,
-          hora,
-          asunto,
-          remitente: org,
-          prioridad: selectedPriority,
-          sintesis,
-          accionReq
+          fechaDoc: dia, hora, asunto, remitente: org, prioridad: selectedPriority, sintesis, accionReq
         })));
       }
     }
-
     await Promise.all(envios);
     closeModal();
     setTimeout(() => sincronizarTodo(), 1200);
   } catch(e){
     alert("Error al guardar: " + e.message);
   } finally {
-    btn.disabled = false;
-    btn.textContent = "💾 Guardar en Agenda y Cronograma";
+    btn.disabled = false; btn.textContent = "💾 Guardar en Agenda y Cronograma";
   }
 }
 
-function eliminarPorId(id){
-  currentEventId = id;
-  eliminarEventoActual();
-}
+function eliminarPorId(id){ currentEventId = id; eliminarEventoActual(); }
 
 async function eliminarEventoActual(){
   const t = tasks.find(x => x.id === currentEventId);
   if(!t) return;
   if(!confirm(`¿Eliminar definitivamente "${t.subject}" de la Agenda y del Cronograma Escuela?`)) return;
-
   tasks = tasks.filter(x => x.id !== t.id);
   localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
   closeDetailModal();
   renderCalendar();
-
   try{
     await Promise.all([
-      enviarPostSeguro(AGENDA_API_URL, {
-        accion: "eliminar_evento",
-        fila: t.filaAgenda || "",
-        fechaDoc: t.startDate || t.date,
-        asunto: t.subject
-      }),
-      enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("eliminar_evento", {
-        fila: t.filaCrono || "",
-        fechaDoc: t.date,
-        asunto: t.subject
-      }))
+      enviarPostSeguro(AGENDA_API_URL, { accion: "eliminar_evento", fila: t.filaAgenda || "", fechaDoc: t.startDate || t.date, asunto: t.subject }),
+      enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("eliminar_evento", { fila: t.filaCrono || "", fechaDoc: t.date, asunto: t.subject }))
     ]);
     setTimeout(() => sincronizarTodo(), 1200);
-  } catch(e){
-    alert("Error al eliminar: " + e.message);
-  }
+  } catch(e){ alert("Error al eliminar: " + e.message); }
 }
 
-function toggleRealizadoDirecto(id){
-  currentEventId = id;
-  toggleRealizadoActual(false);
-}
+function toggleRealizadoDirecto(id){ currentEventId = id; toggleRealizadoActual(false); }
 
 async function toggleRealizadoActual(reabrir){
   const t = tasks.find(x => x.id === currentEventId);
@@ -3267,75 +2504,40 @@ async function toggleRealizadoActual(reabrir){
   localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
   if(reabrir) openDetail(currentEventId);
   renderCalendar();
-
   try{
     await Promise.all([
-      enviarPostSeguro(AGENDA_API_URL, {
-        accion: "actualizar_estado",
-        fila: t.filaAgenda || "",
-        fechaDoc: t.startDate || t.date,
-        asunto: t.subject,
-        nuevo_estado: textoEstado
-      }),
-      enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("actualizar_estado", {
-        fila: t.filaCrono || "",
-        fechaDoc: t.date,
-        asunto: t.subject,
-        estado: textoEstado,
-        nuevo_estado: textoEstado
-      }))
+      enviarPostSeguro(AGENDA_API_URL, { accion: "actualizar_estado", fila: t.filaAgenda || "", fechaDoc: t.startDate || t.date, asunto: t.subject, nuevo_estado: textoEstado }),
+      enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("actualizar_estado", { fila: t.filaCrono || "", fechaDoc: t.date, asunto: t.subject, estado: textoEstado, nuevo_estado: textoEstado }))
     ]);
   } catch(e){}
 }
 
-/* ===== VISTAS SECUNDARIAS ===== */
 function switchView(viewName, btn){
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
   if(btn) btn.classList.add("active");
-
   document.getElementById("view-semanal").style.display = viewName === "semanal" ? "flex" : "none";
   document.querySelectorAll(".secondary-view").forEach(v => v.classList.remove("active"));
   if(viewName !== "semanal") document.getElementById("view-" + viewName).classList.add("active");
-
   if(viewName === "mensual") renderizarCalendarioMensual();
-  if(viewName === "tecnico"){
-    renderizarBibliotecaPanelTecnico();
-    sincronizarPanelTecnicoDrive(false);
-  }
+  if(viewName === "tecnico"){ renderizarBibliotecaPanelTecnico(); sincronizarPanelTecnicoDrive(false); }
 }
 
-/* ===== CALENDARIO MENSUAL ===== */
-function cambiarMesCalendario(delta){
-  mesCalendarioActual.setMonth(mesCalendarioActual.getMonth() + delta);
-  renderizarCalendarioMensual();
-}
-function irHoyCalendarioMensual(){
-  mesCalendarioActual = new Date();
-  renderizarCalendarioMensual();
-}
+function cambiarMesCalendario(delta){ mesCalendarioActual.setMonth(mesCalendarioActual.getMonth() + delta); renderizarCalendarioMensual(); }
+function irHoyCalendarioMensual(){ mesCalendarioActual = new Date(); renderizarCalendarioMensual(); }
+
 function renderizarCalendarioMensual(){
   const grid = document.getElementById("calMensualGrid");
-  const y = mesCalendarioActual.getFullYear();
-  const m = mesCalendarioActual.getMonth();
+  const y = mesCalendarioActual.getFullYear(), m = mesCalendarioActual.getMonth();
   document.getElementById("calMensualTitulo").textContent = `📆 ${mesesLargos[m]} de ${y}`;
-  grid.innerHTML = "";
-
   const todayKey = formatDateKey(new Date());
   const offset = (new Date(y, m, 1).getDay() + 6) % 7;
   const totalDias = new Date(y, m + 1, 0).getDate();
-
   let html = "";
-  for(let i=0; i<offset; i++){
-    html += `<div class="cal-cell empty"></div>`;
-  }
+  for(let i=0; i<offset; i++) html += `<div class="cal-cell empty"></div>`;
   for(let dia=1; dia<=totalDias; dia++){
-    const fObj = new Date(y, m, dia);
-    const key = formatDateKey(fObj);
-    const hol = holidaysChile[key];
-    const isRed = fObj.getDay() === 0 || Boolean(hol);
-    const isToday = key === todayKey;
+    const fObj = new Date(y, m, dia), key = formatDateKey(fObj), hol = holidaysChile[key];
+    const isRed = fObj.getDay() === 0 || Boolean(hol), isToday = key === todayKey;
     const evs = tasks.filter(t => t.date === key);
-
     html += `
       <div class="cal-cell ${isRed ? 'holiday' : ''} ${isToday ? 'today' : ''}" onclick="irASemanaDesdeFecha('${key}')">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -3357,7 +2559,6 @@ function irASemanaDesdeFecha(key){
   renderCalendar();
 }
 
-/* ===== PANEL TÉCNICO (BIBLIOTECA GOOGLE DRIVE A-Z) ===== */
 async function sincronizarPanelTecnicoDrive(alertar){
   const st = document.getElementById("biblioSyncStatus");
   if(st) st.textContent = "⏳ Sincronizando con Google Drive...";
@@ -3391,24 +2592,14 @@ function renderizarBibliotecaPanelTecnico(){
   const grid = document.getElementById("biblioGridContainer");
   const q = normalizarTexto(document.getElementById("biblioFiltroInput").value);
   let grupos = agruparDocumentosPorBoton();
-  if(q){
-    grupos = grupos.filter(g => normalizarTexto(g.nombre).includes(q) || g.archivos.some(a => normalizarTexto(a.archivoNombre).includes(q)));
-  }
+  if(q) grupos = grupos.filter(g => normalizarTexto(g.nombre).includes(q) || g.archivos.some(a => normalizarTexto(a.archivoNombre).includes(q)));
   document.getElementById("biblioMatchCount").textContent = `${grupos.length} botón(es)`;
+  if(grupos.length === 0){ grid.innerHTML = `<div class="no-events">No hay documentos para mostrar.</div>`; return; }
 
-  if(grupos.length === 0){
-    grid.innerHTML = `<div class="no-events">No hay documentos para mostrar.</div>`;
-    return;
-  }
-
-  let html = "";
-  let letraActual = "";
+  let html = "", letraActual = "";
   grupos.forEach(grp => {
     const letra = normalizarTexto(grp.nombre).charAt(0).toUpperCase() || "#";
-    if(letra !== letraActual){
-      letraActual = letra;
-      html += `<div class="biblio-alpha-header"><span class="biblio-alpha-badge">${letraActual}</span><div class="biblio-alpha-line"></div></div>`;
-    }
+    if(letra !== letraActual){ letraActual = letra; html += `<div class="biblio-alpha-header"><span class="biblio-alpha-badge">${letraActual}</span><div class="biblio-alpha-line"></div></div>`; }
     const claveSegura = grp.clave.replace(/'/g, "\\'");
     const textoOscuro = (grp.color || "").toLowerCase() === "#facc15" ? "#1E293B" : "#FFFFFF";
     html += `
@@ -3424,8 +2615,7 @@ function renderizarBibliotecaPanelTecnico(){
 function abrirVisorBibliotecaPorGrupo(clave){
   const grp = agruparDocumentosPorBoton().find(g => g.clave === clave);
   if(!grp) return;
-  grupoVisorActual = grp;
-  indiceArchivoVisorActual = 0;
+  grupoVisorActual = grp; indiceArchivoVisorActual = 0;
   const header = document.getElementById("visorBiblioHeader");
   header.style.background = grp.color;
   header.style.color = (grp.color || "").toLowerCase() === "#facc15" ? "#1E293B" : "#FFFFFF";
@@ -3443,9 +2633,7 @@ function renderizarVisorContenido(){
     tabs.innerHTML = grupoVisorActual.archivos.map((a, i) => `
       <button type="button" class="btn ${i === indiceArchivoVisorActual ? 'btn-primary' : 'btn-secondary'}" style="padding:0.3rem 0.6rem;font-size:0.78rem" onclick="indiceArchivoVisorActual=${i};renderizarVisorContenido()">${i+1}. ${a.archivoNombre}</button>
     `).join("");
-  } else {
-    tabs.style.display = "none";
-  }
+  } else { tabs.style.display = "none"; }
   const cont = document.getElementById("visorBiblioContenido");
   const urlPreview = doc.urlVer || (doc.fileId ? `https://drive.google.com/file/d/${doc.fileId}/preview` : "");
   cont.innerHTML = urlPreview
@@ -3476,9 +2664,7 @@ function abrirEditorBiblioteca(grp = null){
   if(ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.length > 0){
     boxEx.style.display = "block";
     document.getElementById("biblioListaExistentes").innerHTML = ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.map(a => `<div>📎 ${a.archivoNombre}</div>`).join("");
-  } else {
-    boxEx.style.display = "none";
-  }
+  } else { boxEx.style.display = "none"; }
   document.getElementById("modalEditorBibliotecaOverlay").classList.add("active");
 }
 function cerrarEditorBiblioteca(){ document.getElementById("modalEditorBibliotecaOverlay").classList.remove("active"); }
@@ -3495,51 +2681,30 @@ async function guardarBotonBiblioteca(){
   const color = document.getElementById("biblioColorCustom").value;
   if(!nombre) return alert("Escribe un nombre para el botón.");
   if(!editandoGrupoNombre && archivosNuevosBiblio.length === 0) return alert("Selecciona al menos un archivo.");
-
   const btn = document.getElementById("btnGuardarBiblio");
-  btn.disabled = true;
-  btn.textContent = "⏳ Guardando en Drive...";
-
+  btn.disabled = true; btn.textContent = "⏳ Guardando en Drive...";
   try{
     if(editandoGrupoNombre && ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8.length > 0){
       for(const arch of ar9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8){
         await enviarPostSeguro(PANEL_TECNICO_API_URL, {
-          accion: "guardar_boton",
-          id: arch.id,
-          nombre, color,
-          archivoNombre: arch.archivoNombre,
-          archivoTipo: arch.archivoTipo,
-          base64: ""
+          accion: "guardar_boton", id: arch.id, nombre, color,
+          archivoNombre: arch.archivoNombre, archivoTipo: arch.archivoTipo, base64: ""
         });
       }
     }
-
     for(let i=0; i<archivosNuevosBiblio.length; i++){
       const file = archivosNuevosBiblio[i];
-      const base64 = await new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result.split(",")[1]);
-        r.onerror = rej;
-        r.readAsDataURL(file);
-      });
+      const base64 = await leerArchivoBase64(file);
       await enviarPostSeguro(PANEL_TECNICO_API_URL, {
-        accion: "guardar_boton",
-        id: `biblio_${Date.now()}_${i}`,
-        nombre, color,
-        archivoNombre: file.name,
-        archivoTipo: file.type || "application/octet-stream",
-        base64
+        accion: "guardar_boton", id: `biblio_${Date.now()}_${i}`, nombre, color,
+        archivoNombre: file.name, archivoTipo: file.type || "application/octet-stream", base64
       });
     }
     cerrarEditorBiblioteca();
     cerrarVisorBiblioteca();
     setTimeout(() => sincronizarPanelTecnicoDrive(false), 1200);
-  }catch(e){
-    alert("Error al guardar en Drive: " + e.message);
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "💾 Guardar en Google Drive";
-  }
+  }catch(e){ alert("Error al guardar en Drive: " + e.message); }
+  finally{ btn.disabled = false; btn.textContent = "💾 Guardar en Google Drive"; }
 }
 
 async function eliminarDocumentoBibliotecaActual(){
@@ -3547,16 +2712,12 @@ async function eliminarDocumentoBibliotecaActual(){
   if(!confirm(`¿Eliminar "${grupoVisorActual.nombre}" de Google Drive?`)) return;
   const ids = grupoVisorActual.archivos.map(a => a.id);
   cerrarVisorBiblioteca();
-  for(const id of ids){
-    await enviarPostSeguro(PANEL_TECNICO_API_URL, { accion: "eliminar_boton", id });
-  }
+  for(const id of ids) await enviarPostSeguro(PANEL_TECNICO_API_URL, { accion: "eliminar_boton", id });
   setTimeout(() => sincronizarPanelTecnicoDrive(false), 1200);
 }
 
-/* ===== ASISTENTE AIA (OCR LOCAL + GROQ -> AGENDA + CRONOGRAMA) ===== */
 function abrirModalIA(){
-  iaPendientes = null;
-  eventosDetectadosIA = [];
+  iaPendientes = null; eventosDetectadosIA = [];
   document.getElementById("iaArchivoInfo").style.display = "none";
   document.getElementById("iaEstado").style.display = "none";
   document.getElementById("iaContenedorResultados").style.display = "none";
@@ -3592,9 +2753,7 @@ async function pegarCapturaIA(){
       }
     }
     alert("Copia una imagen primero (Win + Shift + S) y presiona Ctrl + V.");
-  }catch(e){
-    alert("Presiona Ctrl + V directamente sobre esta ventana.");
-  }
+  }catch(e){ alert("Presiona Ctrl + V directamente sobre esta ventana."); }
 }
 
 window.addEventListener("paste", e => {
@@ -3624,9 +2783,7 @@ function cargarScriptExterno(url){
 
 function normalizarPropuestaIA(ev, anioRef){
   const textoFechaRaw = String(ev.fecha || ev.fechaInicio || ev.rango || "").trim();
-  const rangoInfo = extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFechaRaw, anioRef)
-    || extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ev.fechaFin || "", anioRef);
-
+  const rangoInfo = extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(textoFechaRaw, anioRef) || extr9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8(ev.fechaFin || "", anioRef);
   const fechaIni = rangoInfo ? rangoInfo.inicio : (parsearFecha(textoFechaRaw, "", anioRef) || "");
   const fechaFin = rangoInfo ? rangoInfo.fin : (parsearFecha(ev.fechaFin || textoFechaRaw, "", anioRef) || fechaIni);
   const diasExpandidos = (fechaIni && fechaFin) ? obtenerFechasRango(fechaIni, fechaFin) : [];
@@ -3634,13 +2791,8 @@ function normalizarPropuestaIA(ev, anioRef){
 
   return {
     asunto: String(ev.asunto || ev.actividad || ev.hito || "Hito Calendarizado").trim(),
-    fechaTexto: textoFechaRaw,
-    fecha: fechaIni,
-    fechaFin,
-    diasExpandidos,
-    fechaCompleta: estadoFecha.completa,
-    motivoFecha: estadoFecha.motivo,
-    fechaConfirmadaUsuario: false,
+    fechaTexto: textoFechaRaw, fecha: fechaIni, fechaFin, diasExpandidos,
+    fechaCompleta: estadoFecha.completa, motivoFecha: estadoFecha.motivo, fechaConfirmadaUsuario: false,
     hora: String(ev.hora || "").trim(),
     organizador: String(ev.organizador || ev.responsables || "Calendario Escolar").trim(),
     prioridad: ["Alta","Media","Baja"].includes(ev.prioridad) ? ev.prioridad : "Media",
@@ -3653,20 +2805,13 @@ function actualizarFechaPropuestaIA(idx, nuevaFechaIni, esEdicionManual = true){
   const item = eventosDetectadosIA[idx];
   if(!item) return;
   item.fecha = nuevaFechaIni;
-  if(!item.fechaFin || item.fechaFin < nuevaFechaIni){
-    item.fechaFin = nuevaFechaIni;
-  }
-  item.diasExpandidos = esFechaIsoValida(item.fecha)
-    ? obtenerFechasRango(item.fecha, item.fechaFin || item.fecha)
-    : [];
+  if(!item.fechaFin || item.fechaFin < nuevaFechaIni) item.fechaFin = nuevaFechaIni;
+  item.diasExpandidos = esFechaIsoValida(item.fecha) ? obtenerFechasRango(item.fecha, item.fechaFin || item.fecha) : [];
   if(esEdicionManual && esFechaIsoValida(nuevaFechaIni)){
-    item.fechaConfirmadaUsuario = true;
-    item.fechaCompleta = true;
-    item.motivoFecha = "";
+    item.fechaConfirmadaUsuario = true; item.fechaCompleta = true; item.motivoFecha = "";
   } else {
     const chk = evaluarCompletitudFecha(item.fechaTexto, item.fecha);
-    item.fechaCompleta = chk.completa && item.fechaConfirmadaUsuario;
-    item.motivoFecha = chk.motivo;
+    item.fechaCompleta = chk.completa && item.fechaConfirmadaUsuario; item.motivoFecha = chk.motivo;
   }
   renderizarListaEventosIA();
 }
@@ -3677,21 +2822,14 @@ function actualizarFechaFinPropuestaIA(idx, nuevaFechaFin){
   item.fechaFin = nuevaFechaFin || item.fecha;
   if(esFechaIsoValida(item.fecha) && esFechaIsoValida(item.fechaFin)){
     item.diasExpandidos = obtenerFechasRango(item.fecha, item.fechaFin);
-    if(item.fechaConfirmadaUsuario){
-      item.fechaCompleta = true;
-      item.motivoFecha = "";
-    }
+    if(item.fechaConfirmadaUsuario){ item.fechaCompleta = true; item.motivoFecha = ""; }
   }
   renderizarListaEventosIA();
 }
 
 function renderizarListaEventosIA(){
   const lista = document.getElementById("iaListaEventos");
-  if(!eventosDetectadosIA.length){
-    lista.innerHTML = "<div class='no-events'>No se detectaron eventos accionables.</div>";
-    return;
-  }
-
+  if(!eventosDetectadosIA.length){ lista.innerHTML = "<div class='no-events'>No se detectaron eventos accionables.</div>"; return; }
   lista.innerHTML = eventosDetectadosIA.map((ev, idx) => {
     const necesitaAtencion = !ev.fechaCompleta;
     const textoAlerta = ev.motivoFecha || "Falta confirmar fecha completa (día, mes y año) para este hito.";
@@ -3701,9 +2839,7 @@ function renderizarListaEventosIA(){
           <b>📌 Hito ${idx + 1} ${ev.diasExpandidos.length > 1 ? `(${ev.diasExpandidos.length} días)` : ""}</b>
           ${ev.fechaTexto ? `<span style="font-size:0.75rem;color:var(--text-light);font-weight:600">Texto: "${ev.fechaTexto}"</span>` : ""}
         </div>
-        ${necesitaAtencion ? `
-          <div class="ia-alerta-fecha">⚠️ Fecha incompleta: ${textoAlerta}</div>
-        ` : ""}
+        ${necesitaAtencion ? `<div class="ia-alerta-fecha">⚠️ Fecha incompleta: ${textoAlerta}</div>` : ""}
         <input class="form-input" value="${ev.asunto}" onchange="eventosDetectadosIA[${idx}].asunto=this.value">
         <div class="grid-2">
           <div class="form-group">
@@ -3729,15 +2865,11 @@ async function analizarPendientesIA(){
   const btn = document.getElementById("btnAnalizarSeguroIA");
   const st = document.getElementById("iaEstado");
   const anioRef = document.getElementById("iaAnioReferencia").value || "2027";
-  btn.disabled = true;
-  st.style.display = "block";
-  st.textContent = "⏳ Extrayendo texto localmente...";
-
+  btn.disabled = true; st.style.display = "block"; st.textContent = "⏳ Extrayendo texto localmente...";
   try{
     const partes = [];
     for(let i=0; i<iaPendientes.blobs.length; i++){
-      const b = iaPendientes.blobs[i];
-      const nom = iaPendientes.nombres[i];
+      const b = iaPendientes.blobs[i], nom = iaPendientes.nombres[i];
       if(b.type === "application/pdf" || nom.endsWith(".pdf")){
         await cargarScriptExterno("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -3759,31 +2891,22 @@ async function analizarPendientesIA(){
         partes.push({ text: `Año de referencia: ${anioRef}\nImagen (${nom}):\n${ret.data.text}` });
       }
     }
-
     st.textContent = "⚡ Analizando hitos y fechas con IA...";
     const resp = await fetch(AGENDA_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ accion: "analizar_con_gemini", acceso: atob("MjUwNzg="), anioReferencia: anioRef, partes })
     });
     const data = await resp.json();
     const rawEventos = Array.isArray(data.eventos) ? data.eventos : [];
     eventosDetectadosIA = rawEventos.map(ev => normalizarPropuestaIA(ev, anioRef));
-
     renderizarListaEventosIA();
     document.getElementById("iaContenedorResultados").style.display = "flex";
-
     const incompletos = eventosDetectadosIA.filter(e => !e.fechaCompleta).length;
-    if(incompletos > 0){
-      st.textContent = `⚠️ ${eventosDetectadosIA.length} hito(s) detectado(s): ${incompletos} requieren que completes/confirmes la fecha antes de agendar.`;
-    } else {
-      st.textContent = `✅ ${eventosDetectadosIA.length} hito(s) detectado(s) con fecha completa.`;
-    }
-  }catch(e){
-    st.textContent = "❌ Error: " + e.message;
-  }finally{
-    btn.disabled = false;
-  }
+    st.textContent = incompletos > 0
+      ? `⚠️ ${eventosDetectadosIA.length} hito(s) detectado(s): ${incompletos} requieren que completes/confirmes la fecha antes de agendar.`
+      : `✅ ${eventosDetectadosIA.length} hito(s) detectado(s) con fecha completa.`;
+  }catch(e){ st.textContent = "❌ Error: " + e.message; }
+  finally{ btn.disabled = false; }
 }
 
 async function guardarEventosDetectadosIA(){
@@ -3798,9 +2921,7 @@ async function guardarEventosDetectadosIA(){
     const listaFaltantes = [];
     if(!esFechaIsoValida(ev.fecha)) listaFaltantes.push("fecha válida");
     if(!chk.completa && !ev.fechaConfirmadaUsuario) listaFaltantes.push("confirmar fecha completa");
-    if(listaFaltantes.length > 0){
-      pendientesFecha.push(`Hito ${idx + 1} ("${ev.asunto}"): falta ${listaFaltantes.join(" y ")}.`);
-    }
+    if(listaFaltantes.length > 0) pendientesFecha.push(`Hito ${idx + 1} ("${ev.asunto}"): falta ${listaFaltantes.join(" y ")}.`);
   });
 
   if(pendientesFecha.length > 0){
@@ -3811,81 +2932,44 @@ async function guardarEventosDetectadosIA(){
     return;
   }
 
-  btn.disabled = true;
-  btn.textContent = "⏳ Guardando en Agenda y Cronograma...";
-
+  btn.disabled = true; btn.textContent = "⏳ Guardando en Agenda y Cronograma...";
   try{
-    const nuevosLocales = [];
-    const envios = [];
-
+    const nuevosLocales = [], envios = [];
     for(const rawEv of eventosDetectadosIA){
       const ev = normalizarPropuestaIA(rawEv, anioRef);
-      const dias = (modoRango === "expandir")
-        ? obtenerFechasRango(ev.fecha, ev.fechaFin || ev.fecha)
-        : [ev.fecha];
-
+      const dias = (modoRango === "expandir") ? obtenerFechasRango(ev.fecha, ev.fechaFin || ev.fecha) : [ev.fecha];
       envios.push(enviarPostSeguro(AGENDA_API_URL, {
-        accion: "crear_evento",
-        fechaDoc: ev.fecha,
+        accion: "crear_evento", fechaDoc: ev.fecha,
         fechaTermino: modoRango === "inicio_fin" ? (ev.fechaFin || ev.fecha) : ev.fecha,
-        hora: ev.hora,
-        asunto: ev.asunto,
-        remitente: ev.organizador,
-        prioridad: ev.prioridad,
-        sintesis: ev.sintesis || ev.fechaTexto,
-        accionReq: ev.accion
+        hora: ev.hora, asunto: ev.asunto, remitente: ev.organizador,
+        prioridad: ev.prioridad, sintesis: ev.sintesis || ev.fechaTexto, accionReq: ev.accion
       }));
-
       for(const dia of dias){
         const datosDia = {
-          fechaDoc: dia,
-          fechaTermino: dia,
-          hora: ev.hora,
-          asunto: ev.asunto,
-          remitente: ev.organizador,
-          prioridad: ev.prioridad,
-          sintesis: ev.sintesis || ev.fechaTexto,
-          accionReq: ev.accion
+          fechaDoc: dia, fechaTermino: dia, hora: ev.hora, asunto: ev.asunto,
+          remitente: ev.organizador, prioridad: ev.prioridad, sintesis: ev.sintesis || ev.fechaTexto, accionReq: ev.accion
         };
         envios.push(enviarPostSeguro(CRONOGRAMA_API_URL, construirPayloadCronograma("crear_evento", datosDia)));
-
         nuevosLocales.push({
           id: `ia_${dia}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
-          vinculoKey: claveVinculoEvento(dia, ev.asunto),
-          filaCrono: "",
-          filaAgenda: "",
-          date: dia,
-          startDate: ev.fecha,
-          endDate: ev.fechaFin || ev.fecha,
-          time: ev.hora,
-          timeMinutos: 500,
-          subject: ev.asunto,
-          sender: ev.organizador,
-          detail: ev.sintesis || ev.fechaTexto,
-          accion: ev.accion,
-          priority: ev.prioridad,
-          status: "pending",
-          respaldos: []
+          vinculoKey: claveVinculoEvento(dia, ev.asunto), filaCrono: "", filaAgenda: "",
+          date: dia, startDate: ev.fecha, endDate: ev.fechaFin || ev.fecha,
+          time: ev.hora, timeMinutos: 500, subject: ev.asunto, sender: ev.organizador,
+          detail: ev.sintesis || ev.fechaTexto, accion: ev.accion, priority: ev.prioridad,
+          status: "pending", respaldos: []
         });
       }
     }
-
     await Promise.all(envios);
-
     tasks = [...tasks, ...nuevosLocales];
     localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
     renderCalendar();
     if(document.getElementById("view-mensual").classList.contains("active")) renderizarCalendarioMensual();
-
     cerrarModalIA();
     setTimeout(() => sincronizarTodo(), 1800);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "💾 Agendar en Agenda y Cronograma";
-  }
+  } finally { btn.disabled = false; btn.textContent = "💾 Agendar en Agenda y Cronograma"; }
 }
 
-/* ===== BÚSQUEDA Y RESPALDO ===== */
 function ejecutarBusqueda(){
   const q = normalizarTexto(document.getElementById("searchInput").value);
   const box = document.getElementById("searchResultsBox");
@@ -3927,7 +3011,6 @@ document.querySelectorAll(".modal-overlay").forEach(ov => {
   });
 });
 
-/* ===== INICIO ===== */
 actualizarEstadoVisualBloqueo();
 renderCalendar();
 sincronizarTodo();
