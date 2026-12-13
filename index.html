@@ -1069,8 +1069,11 @@ body.buttons-unlocked .lock-tag{display:none;}
             <span style="font-size:0.82rem;color:var(--text-light)" id="intranetSubStatus">Planificaciones Mensuales (marzo a noviembre), Material para Fotocopia y Formatos Oficiales</span>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-            <button class="btn btn-secondary" id="btnIntranetAdminToggle" onclick="abrirAdminIntranet()">📊 Estadísticas e Impresiones (UTP)</button>
-            <button class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
+            <button type="button" class="btn btn-primary" onclick="abrirAdminIntranet()">➕ Ingresar Usuario</button>
+            <button type="button" class="btn btn-medium" onclick="abrirAdminIntranet()">🚫 Bloquear Usuario</button>
+            <button type="button" class="btn btn-urgent" onclick="abrirAdminIntranet()">🗑️ Eliminar Usuario</button>
+            <button type="button" class="btn btn-secondary" id="btnIntranetAdminToggle" onclick="abrirAdminIntranet()">📊 Estadísticas e Impresiones (UTP)</button>
+            <button type="button" class="btn btn-low" onclick="switchView('semanal', document.querySelector('[data-view=semanal]'))">Vista Semanal</button>
           </div>
         </div>
 
@@ -1079,11 +1082,11 @@ body.buttons-unlocked .lock-tag{display:none;}
           <div style="text-align:center">
             <div style="font-size:2rem">🪪</div>
             <h3 style="font-size:1.15rem;margin-top:0.25rem">Portal Docente — Acceso por RUT</h3>
-            <p style="font-size:0.84rem;color:var(--text-light);margin-top:0.25rem">Ingresa tu RUT para descargar formatos y subir tus planificaciones mensuales o material para fotocopia.</p>
+            <p style="font-size:0.84rem;color:var(--text-light);margin-top:0.25rem">Ingresa tu RUT con DV para descargar formatos y subir tus planificaciones mensuales o material para fotocopia.</p>
           </div>
           <div class="form-group">
-            <label class="form-label">RUT del Docente (sin puntos o con guion)</label>
-            <input type="text" class="form-input" id="intranetRutInput" placeholder="Ej: 12345678-9" style="text-align:center;font-size:1.05rem;font-weight:700" onkeydown="if(event.key==='Enter') ingresarIntranetDocente()">
+            <label class="form-label">RUT del Docente con DV</label>
+            <input type="text" class="form-input" id="intranetRutInput" placeholder="Ej: 12965234-9" style="text-align:center;font-size:1.05rem;font-weight:700" onkeydown="if(event.key==='Enter') ingresarIntranetDocente()">
           </div>
           <div id="intranetLoginMsg" style="display:none;font-size:0.84rem;font-weight:700;padding:0.55rem 0.75rem;border-radius:8px;background:#FEE2E2;color:#991B1B;text-align:center"></div>
           <button type="button" id="btnIngresarIntranet" class="btn btn-primary" style="width:100%;padding:0.65rem" onclick="ingresarIntranetDocente()">🔓 Ingresar a Mi Espacio</button>
@@ -1091,7 +1094,6 @@ body.buttons-unlocked .lock-tag{display:none;}
 
         <!-- PANTALLA 2: ESPACIO PRIVADO DEL DOCENTE AUTENTICADO -->
         <div id="intranetDocentePanel" style="display:none;flex-direction:column;gap:1rem">
-          <!-- Saludo con nombre del docente -->
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);padding:0.9rem 1.1rem;border-radius:10px;border:2px solid #60A5FA">
             <div>
               <div style="font-weight:800;font-size:1.15rem;color:var(--primary-dark)" id="docenteBienvenidaNombre">Docente</div>
@@ -1103,7 +1105,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- Dos botones principales de subida -->
           <div class="action-big-grid">
             <button type="button" class="btn-big-action planif" onclick="abrirModalSubirPlanificacion()">
               📘 Subir Planificación Mensual (Marzo – Noviembre)
@@ -1113,7 +1114,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </button>
           </div>
 
-          <!-- Formatos oficiales disponibles para descargar -->
           <div class="intranet-card">
             <h4 style="font-size:0.96rem;color:var(--text)">📥 Formatos Institucionales Disponibles</h4>
             <div class="formatos-grid" id="docenteFormatosGrid">
@@ -1132,13 +1132,11 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- Estado visual de Planificaciones Marzo a Noviembre -->
           <div class="intranet-card">
             <h4 style="font-size:0.96rem;color:var(--text)">📅 Estado de Mis Planificaciones Mensuales (Marzo a Noviembre)</h4>
             <div class="meses-tracker-grid" id="docenteMesesTracker"></div>
           </div>
 
-          <!-- Confirmación de archivos subidos por el docente -->
           <div class="intranet-card">
             <h4 style="font-size:0.96rem">✅ Confirmación de Archivos Subidos (Planificaciones y Fotocopias)</h4>
             <div class="table-wrap">
@@ -1161,12 +1159,12 @@ body.buttons-unlocked .lock-tag{display:none;}
           </div>
         </div>
 
-        <!-- PANTALLA 3: PANEL ADMINISTRADOR UTP (ESTADÍSTICA PLANIFICACIONES, IMPRESIONES, FORMATOS Y NÓMINA) -->
+        <!-- PANTALLA 3: PANEL ADMINISTRADOR UTP -->
         <div id="intranetAdminPanel" style="display:none;flex-direction:column;gap:1rem">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;background:#FEF3C7;padding:0.85rem 1rem;border-radius:10px;border:1.5px solid #F59E0B">
             <div>
-              <div style="font-weight:800;font-size:1.05rem;color:#92400E">📊 Gestión UTP — Estadística de Planificaciones, Fotocopias y Nómina</div>
-              <div style="font-size:0.8rem;color:#78350F">Control de cumplimiento marzo–noviembre, cola de impresión por curso/letra y formatos oficiales.</div>
+              <div style="font-weight:800;font-size:1.05rem;color:#92400E">📊 Gestión UTP — Usuarios, Estadística de Planificaciones y Fotocopias</div>
+              <div style="font-size:0.8rem;color:#78350F">Registra usuarios con RUT con DV, Nombres, Apellido Paterno y Apellido Materno; bloquea o elimina usuarios.</div>
             </div>
             <div style="display:flex;gap:0.5rem">
               <button type="button" class="btn btn-secondary" style="padding:0.4rem 0.75rem" onclick="cargarDatosAdminIntranet()">🔄 Actualizar Datos</button>
@@ -1174,7 +1172,6 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- KPIs Estadísticos -->
           <div class="stats-kpi-grid" id="adminKpiGrid">
             <div class="kpi-card"><div class="kpi-num" id="kpiDocentesActivos">0</div><div class="kpi-lbl">Docentes Activos</div></div>
             <div class="kpi-card"><div class="kpi-num" id="kpiPlanifSubidas">0</div><div class="kpi-lbl">Planificaciones Recibidas</div></div>
@@ -1182,7 +1179,53 @@ body.buttons-unlocked .lock-tag{display:none;}
             <div class="kpi-card"><div class="kpi-num" style="color:#D97706" id="kpiFotocopiasPend">0</div><div class="kpi-lbl">Fotocopias Pendientes</div></div>
           </div>
 
-          <!-- 1. BANDEJA DE MATERIAL PARA IMPRESIÓN / FOTOCOPIA -->
+          <!-- NÓMINA DE FUNCIONARIOS (RUT CON DV, NOMBRES, APELLIDO PATERNO, APELLIDO MATERNO) -->
+          <div class="intranet-card" style="border-color:#2563EB">
+            <h4 style="font-size:0.96rem;color:var(--primary-dark)">👥 Registro y Gestión de Usuarios (RUT con DV, Nombres, Apellido Paterno y Apellido Materno)</h4>
+            <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr)) 1.2fr auto;gap:0.55rem;align-items:end">
+              <div class="form-group">
+                <label class="form-label">RUT con DV *</label>
+                <input type="text" class="form-input" id="adminNuevoRut" placeholder="12965234-9">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nombres *</label>
+                <input type="text" class="form-input" id="adminNuevoNombres" placeholder="Ej: María José">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Apellido Paterno *</label>
+                <input type="text" class="form-input" id="adminNuevoApPat" placeholder="Ej: González">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Apellido Materno *</label>
+                <input type="text" class="form-input" id="adminNuevoApMat" placeholder="Ej: Rojas">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Curso / Cargo / Asignatura</label>
+                <input type="text" class="form-input" id="adminNuevoCurso" placeholder="Ej: 4° Básico / Matemática">
+              </div>
+              <button type="button" id="btnAgregarFunc" class="btn btn-primary" onclick="agregarFuncionarioIntranet()">➕ Ingresar Usuario</button>
+            </div>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>RUT con DV</th>
+                    <th>Nombres</th>
+                    <th>Apellido Paterno</th>
+                    <th>Apellido Materno</th>
+                    <th>Curso / Asignatura</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFuncionariosTbody">
+                  <tr><td colspan="7" style="text-align:center;color:var(--text-light)">Cargando nómina...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BANDEJA DE MATERIAL PARA IMPRESIÓN / FOTOCOPIA -->
           <div class="intranet-card" style="border-color:#10B981">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
               <h4 style="font-size:0.98rem;color:#065F46">🖨️ Material Solicitado para Fotocopia / Impresión</h4>
@@ -1228,7 +1271,7 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- 2. ESTADÍSTICA DE PLANIFICACIONES MENSUALES (MARZO A NOVIEMBRE) -->
+          <!-- ESTADÍSTICA DE PLANIFICACIONES MENSUALES (MARZO A NOVIEMBRE) -->
           <div class="intranet-card" style="border-color:var(--primary)">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
               <h4 style="font-size:0.98rem;color:var(--primary-dark)">📘 Estadística y Cumplimiento de Planificaciones (Marzo a Noviembre)</h4>
@@ -1246,7 +1289,6 @@ body.buttons-unlocked .lock-tag{display:none;}
               </select>
             </div>
 
-            <!-- Matriz por docente Marzo a Noviembre -->
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
@@ -1262,7 +1304,6 @@ body.buttons-unlocked .lock-tag{display:none;}
               </table>
             </div>
 
-            <!-- Detalle de archivos de planificación recibidos -->
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
@@ -1282,7 +1323,7 @@ body.buttons-unlocked .lock-tag{display:none;}
             </div>
           </div>
 
-          <!-- 3. GESTIÓN DE FORMATOS OFICIALES (PLANIFICACIONES, MATERIAL PEDAGÓGICO, EVALUACIONES) -->
+          <!-- GESTIÓN DE FORMATOS OFICIALES -->
           <div class="intranet-card">
             <h4 style="font-size:0.96rem">📂 Formatos Oficiales para Docentes (Planificaciones, Material Pedagógico y Evaluaciones)</h4>
             <div style="display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr auto;gap:0.6rem;align-items:end">
@@ -1316,42 +1357,6 @@ body.buttons-unlocked .lock-tag{display:none;}
                 </thead>
                 <tbody id="adminFormatosTbody">
                   <tr><td colspan="4" style="text-align:center;color:var(--text-light)">Sin formatos cargados aún.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- 4. NÓMINA DE FUNCIONARIOS (AGREGAR, BLOQUEAR, ELIMINAR) -->
-          <div class="intranet-card">
-            <h4 style="font-size:0.96rem">👥 Nómina de Funcionarios Habilitados (Agregar / Bloquear / Eliminar)</h4>
-            <div style="display:grid;grid-template-columns:1fr 1.5fr 1.2fr auto;gap:0.6rem;align-items:end">
-              <div class="form-group">
-                <label class="form-label">RUT *</label>
-                <input type="text" class="form-input" id="adminNuevoRut" placeholder="12345678-9">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Nombre Completo *</label>
-                <input type="text" class="form-input" id="adminNuevoNombre" placeholder="Nombre y Apellidos">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Curso / Cargo / Asignatura</label>
-                <input type="text" class="form-input" id="adminNuevoCurso" placeholder="Ej: 4° Básico / Matemática">
-              </div>
-              <button type="button" id="btnAgregarFunc" class="btn btn-primary" onclick="agregarFuncionarioIntranet()">➕ Agregar</button>
-            </div>
-            <div class="table-wrap">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th>RUT</th>
-                    <th>Nombre</th>
-                    <th>Curso / Asignatura</th>
-                    <th>Estado</th>
-                    <th>Gestión</th>
-                  </tr>
-                </thead>
-                <tbody id="adminFuncionariosTbody">
-                  <tr><td colspan="5" style="text-align:center;color:var(--text-light)">Cargando nómina...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2136,7 +2141,7 @@ async function ingresarIntranetDocente(){
 
   if(rutLimpio.length < 7){
     msg.style.display = "block";
-    msg.textContent = "Ingresa un RUT válido.";
+    msg.textContent = "Ingresa un RUT válido con DV.";
     return;
   }
 
@@ -2159,7 +2164,7 @@ async function ingresarIntranetDocente(){
     docenteFormatosActuales = data.formatos || [];
 
     document.getElementById("docenteBienvenidaNombre").textContent = `👋 Bienvenido/a, ${data.docente.nombre}`;
-    document.getElementById("docenteBienvenidaInfo").textContent = `RUT: ${formatearRutVisual(data.docente.rut)} • ${data.docente.curso || "Docente"}`;
+    document.getElementById("docenteBienvenidaInfo").textContent = `RUT: ${formatearRutVisual(data.docente.rutDv || data.docente.rut)} • ${data.docente.curso || "Docente"}`;
 
     r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8();
     r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8();
@@ -2376,7 +2381,7 @@ async function eliminarEntregaDocente(id, esAdmin){
   }, 1200);
 }
 
-/* ===== PANEL ADMINISTRADOR UTP (ESTADÍSTICAS, IMPRESIONES, FORMATOS Y NÓMINA) ===== */
+/* ===== PANEL ADMINISTRADOR UTP ===== */
 function abrirAdminIntranet(){
   ejecutarProtegido(() => {
     if(!verificarUrlIntranetConfigurada()) return;
@@ -2476,7 +2481,7 @@ function renderizarTablaPlanificacionesAdmin(){
   const planifs = intranetEntregasLista.filter(e => normalizarTexto(e.tipo).includes("planific"));
 
   if(intranetDocentesLista.length === 0){
-    tbodyMatriz.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--text-light)">Agrega docentes en la nómina inferior para ver la estadística.</td></tr>`;
+    tbodyMatriz.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--text-light)">Agrega usuarios en la nómina inferior para ver la estadística.</td></tr>`;
   } else {
     tbodyMatriz.innerHTML = intranetDocentesLista.map(doc => {
       let countMeses = 0;
@@ -2575,22 +2580,25 @@ async function eliminarFormatoOficial(id){
 function renderizarTablaFuncionariosAdmin(){
   const tbody = document.getElementById("adminFuncionariosTbody");
   if(intranetDocentesLista.length === 0){
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-light)">No hay funcionarios registrados aún. Agrega el primero arriba.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-light)">No hay usuarios registrados aún. Ingresa el primero arriba.</td></tr>`;
     return;
   }
   tbody.innerHTML = intranetDocentesLista.map(f => {
     const bloqueado = normalizarTexto(f.estado) === "bloqueado";
+    const nombreCompleto = f.nombre || [f.nombres, f.apellidoPaterno, f.apellidoMaterno].filter(Boolean).join(" ");
     return `
       <tr>
-        <td style="font-family:'Courier New',monospace;font-weight:700">${formatearRutVisual(f.rut)}</td>
-        <td><b>${f.nombre}</b></td>
+        <td style="font-family:'Courier New',monospace;font-weight:700">${formatearRutVisual(f.rutDv || f.rut)}</td>
+        <td>${f.nombres || "-"}</td>
+        <td>${f.apellidoPaterno || "-"}</td>
+        <td>${f.apellidoMaterno || "-"}</td>
         <td>${f.curso || "-"}</td>
         <td><span class="pill-status ${bloqueado ? 'bloqueado' : 'activo'}">${bloqueado ? '⛔ Bloqueado' : '✅ Activo'}</span></td>
         <td style="display:flex;gap:0.4rem;flex-wrap:wrap">
           <button type="button" class="btn ${bloqueado ? 'btn-low' : 'btn-medium'}" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="toggleBloqueoFuncionario('${f.rut}')">
             ${bloqueado ? '🔓 Desbloquear' : '🚫 Bloquear'}
           </button>
-          <button type="button" class="btn btn-urgent" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="eliminarFuncionarioIntranet('${f.rut}', '${f.nombre.replace(/'/g, "\\'")}')">
+          <button type="button" class="btn btn-urgent" style="padding:0.25rem 0.6rem;font-size:0.78rem" onclick="eliminarFuncionarioIntranet('${f.rut}', '${nombreCompleto.replace(/'/g, "\\'")}')">
             🗑️ Eliminar
           </button>
         </td>
@@ -2600,26 +2608,41 @@ function renderizarTablaFuncionariosAdmin(){
 }
 
 async function agregarFuncionarioIntranet(){
-  const rut = limpiarRutCliente(document.getElementById("adminNuevoRut").value);
-  const nombre = document.getElementById("adminNuevoNombre").value.trim();
+  const rutDv = document.getElementById("adminNuevoRut").value.trim();
+  const rutLimpio = limpiarRutCliente(rutDv);
+  const nombres = document.getElementById("adminNuevoNombres").value.trim();
+  const apPat = document.getElementById("adminNuevoApPat").value.trim();
+  const apMat = document.getElementById("adminNuevoApMat").value.trim();
   const curso = document.getElementById("adminNuevoCurso").value.trim();
-  if(rut.length < 7 || !nombre) return alert("Ingresa RUT válido y nombre del funcionario.");
 
+  if(rutLimpio.length < 7 || !nombres || !apPat || !apMat){
+    return alert("Completa RUT con DV, Nombres, Apellido Paterno y Apellido Materno.");
+  }
+
+  const nombreCompleto = `${nombres} ${apPat} ${apMat}`.trim();
   const btn = document.getElementById("btnAgregarFunc");
   btn.disabled = true;
   btn.textContent = "⏳...";
   try{
     await enviarPostSeguro(INTRANET_API_URL, {
       accion: "agregar_funcionario",
-      rut, nombre, curso
+      rut: rutLimpio,
+      rutDv: formatearRutVisual(rutDv),
+      nombres,
+      apellidoPaterno: apPat,
+      apellidoMaterno: apMat,
+      nombre: nombreCompleto,
+      curso
     });
     document.getElementById("adminNuevoRut").value = "";
-    document.getElementById("adminNuevoNombre").value = "";
+    document.getElementById("adminNuevoNombres").value = "";
+    document.getElementById("adminNuevoApPat").value = "";
+    document.getElementById("adminNuevoApMat").value = "";
     document.getElementById("adminNuevoCurso").value = "";
     setTimeout(() => cargarDatosAdminIntranet(), 1200);
   }finally{
     btn.disabled = false;
-    btn.textContent = "➕ Agregar";
+    btn.textContent = "➕ Ingresar Usuario";
   }
 }
 
