@@ -1927,6 +1927,9 @@ function getMonday(d){
 function normalizarTexto(txt){
   return String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }
+function claveVinculoEvento(fechaIso, titulo){
+  return `${fechaIso}__${normalizarTexto(titulo).replace(/\s+/g, " ")}`;
+}
 function limpiarRutCliente(r){
   return String(r || "").toUpperCase().replace(/[^0-9K]/g, "");
 }
@@ -2851,6 +2854,7 @@ function renderCalendar(){
         const horaTag = (t.time && t.time !== "00:00") ? `🕐 ${t.time}` : "📅 Cronograma";
         const clipTag = (t.respaldos && t.respaldos.length > 0) ? ` 📎${t.respaldos.length}` : "";
         const orgText = t.sender || "Cronograma Escolar";
+        const vinculoTag = (t.filaCrono && t.filaAgenda) ? " 🔗" : "";
 
         return `
           <div class="event-card priority-${prio} ${isDone ? 'completed-card' : ''}" onclick="openDetail('${t.id}')">
@@ -2863,7 +2867,7 @@ function renderCalendar(){
               </div>
             </div>
             <div class="event-info-row">
-              <span class="event-organizer" title="${orgText}">👤 ${orgText}</span>
+              <span class="event-organizer" title="${orgText}">👤 ${orgText}${vinculoTag}</span>
               <span class="event-time">${horaTag}</span>
             </div>
           </div>
@@ -2883,17 +2887,18 @@ function renderCalendar(){
   }).join("");
 }
 
-/* ===== SINCRONIZACIÓN UNIFICADA EN TIEMPO REAL: CRONOGRAMA ESCUELA + AGENDA ===== */
+/* ===== SINCRONIZACIÓN MUTUA EN TIEMPO REAL: CRONOGRAMA ESCUELA <-> AGENDA ===== */
 async function sincronizarTodo(){
   const btn = document.getElementById("btnSync");
   const statusBadge = document.getElementById("cronoSyncStatus");
   if(btn) btn.innerHTML = "<span>⏳ Sincronizando...</span>";
-  if(statusBadge) statusBadge.textContent = "⏳ Leyendo Cronograma Escuela y Agenda...";
+  if(statusBadge) statusBadge.textContent = "⏳ Vinculando Cronograma Escuela y Agenda...";
 
   try{
-    const mapaEventos = new Map();
+    const mapaVinculado = new Map();
     let totalCronoLeidos = 0;
 
+    /* 1. Leer eventos desde Cronograma Escuela */
     try{
       const resC = await fetch(CRONOGRAMA_API_URL + "?t=" + Date.now());
       const dataC = await resC.json();
@@ -2948,10 +2953,10 @@ async function sincronizarTodo(){
         const partesObs = obsRaw.split("|").map(s => s.trim());
 
         diasDelEvento.forEach((diaKey, dIdx) => {
-          const clave = `${diaKey}_${normalizarTexto(tit)}_${idx}_${dIdx}`;
-          mapaEventos.set(clave, {
-            id: `unif_${filaCrono}_${idx}_${dIdx}`,
-            groupId: `grp_${diasDelEvento[0]}_${normalizarTexto(tit)}`,
+          const vKey = claveVinculoEvento(diaKey, tit);
+          mapaVinculado.set(vKey, {
+            id: `vinc_${diaKey}_${idx}_${dIdx}`,
+            vinculoKey: vKey,
             filaCrono: filaCrono,
             filaAgenda: "",
             date: diaKey,
@@ -2972,6 +2977,7 @@ async function sincronizarTodo(){
       });
     } catch(e){ console.warn("Error leyendo Cronograma:", e); }
 
+    /* 2. Leer eventos desde Agenda y vincularlos mutuamente con Cronograma */
     try{
       const resA = await fetch(AGENDA_API_URL + "?t=" + Date.now());
       const dataA = await resA.json();
@@ -3001,23 +3007,24 @@ async function sincronizarTodo(){
 
         const rango = obtenerFechasRango(fValida, fFinValida);
         rango.forEach((dia, rIdx) => {
-          let coincidencias = 0;
+          const vKey = claveVinculoEvento(dia, asunto);
+          const existente = mapaVinculado.get(vKey);
 
-          mapaEventos.forEach((existente) => {
-            if(existente.date === dia && normalizarTexto(existente.subject) === normalizarTexto(asunto)){
-              existente.filaAgenda = filaAgenda;
-              existente.startDate = fValida;
-              existente.endDate = fFinValida;
-              if(adjuntos.length > 0) existente.respaldos = adjuntos;
-              if(isManaged) existente.status = "managed";
-              coincidencias++;
-            }
-          });
-
-          if(coincidencias === 0){
-            mapaEventos.set(`${dia}_${normalizarTexto(asunto)}_ag_${filaAgenda}_${rIdx}`, {
-              id: `ag_${filaAgenda}_${rIdx}`,
-              groupId: `grp_${fValida}_${normalizarTexto(asunto)}`,
+          if(existente){
+            /* Vinculación mutua: conserva ambos IDs de fila y combina datos */
+            existente.filaAgenda = filaAgenda;
+            existente.startDate = fValida;
+            existente.endDate = fFinValida;
+            if(row.remitente) existente.sender = row.remitente;
+            if(row.sintesis) existente.detail = row.sintesis;
+            if(row.accionReq) existente.accion = row.accionReq;
+            if(row.prioridad) existente.priority = row.prioridad;
+            if(adjuntos.length > 0) existente.respaldos = adjuntos;
+            if(isManaged) existente.status = "managed";
+          } else {
+            mapaVinculado.set(vKey, {
+              id: `vinc_ag_${filaAgenda}_${rIdx}`,
+              vinculoKey: vKey,
               filaCrono: "",
               filaAgenda: filaAgenda,
               date: dia,
@@ -3038,11 +3045,11 @@ async function sincronizarTodo(){
       });
     } catch(e){ console.warn("Error leyendo Agenda:", e); }
 
-    tasks = Array.from(mapaEventos.values());
+    tasks = Array.from(mapaVinculado.values());
     localStorage.setItem("agenda_carlos_condell_unified_cache", JSON.stringify(tasks));
     renderCalendar();
     if(document.getElementById("view-mensual").classList.contains("active")) renderizarCalendarioMensual();
-    if(statusBadge) statusBadge.textContent = `✅ Cronograma (${totalCronoLeidos}) + Agenda (${tasks.length} total)`;
+    if(statusBadge) statusBadge.textContent = `🔗 Cronograma (${totalCronoLeidos}) ↔ Agenda (${tasks.length} vinculados)`;
   } finally {
     if(btn) btn.innerHTML = '<span>🔄 Sincronizar</span><span class="lock-tag">🔒</span>';
   }
@@ -3058,7 +3065,7 @@ async function enviarPostSeguro(url, payload){
   });
 }
 
-/* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN EN AMBOS (AGENDA + CRONOGRAMA) ===== */
+/* ===== DETALLE, CREACIÓN, EDICIÓN Y ELIMINACIÓN EN AMBOS (AGENDA <-> CRONOGRAMA) ===== */
 function openDetail(id){
   currentEventId = id;
   const t = tasks.find(x => x.id === id);
@@ -3870,7 +3877,7 @@ async function guardarEventosDetectadosIA(){
 
         nuevosLocales.push({
           id: `ia_${dia}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
-          groupId: `grp_${dia}_${normalizarTexto(ev.asunto)}`,
+          vinculoKey: claveVinculoEvento(dia, ev.asunto),
           filaCrono: "",
           filaAgenda: "",
           date: dia,
