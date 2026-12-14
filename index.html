@@ -610,7 +610,7 @@ body.buttons-unlocked .lock-tag{display:none;}
   </div>
   <div class="header-right">
     <div class="gestion-dropdown" id="gestionDropdown">
-      <button class="btn btn-header" onclick="toggleMenuGestion(event)">📁 Gestión (Intranet) ▾</button>
+      <button class="btn btn-header" onclick="ejecutarProtegido(() => toggleMenuGestion(event))">📁 Gestión (Intranet) ▾ <span class="lock-tag">🔒</span></button>
       <div class="gestion-menu-panel" id="gestionMenuPanel"></div>
     </div>
     <button class="btn btn-header date-btn" id="dateDisplay" onclick="goToday()">📅 Hoy</button>
@@ -628,14 +628,14 @@ body.buttons-unlocked .lock-tag{display:none;}
 
       <div class="sidebar-buttons-group">
         <button class="nav-item active" data-view="semanal" onclick="switchView('semanal', this)"><span>📅 Vista Semanal</span></button>
-        <button class="nav-item" data-view="intranet" onclick="switchView('intranet', this)"><span>🏫 Intranet Docentes</span></button>
+        <button class="nav-item" data-view="intranet" onclick="ejecutarProtegido(() => switchView('intranet', this))"><span>🏫 Intranet Docentes</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item" data-view="mensual" onclick="ejecutarProtegido(() => switchView('mensual', this))"><span>📆 Calendario Mensual</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item" data-view="tecnico" onclick="ejecutarProtegido(() => switchView('tecnico', this))"><span>📊 Panel Técnico</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-nuevo" onclick="ejecutarProtegido(() => abrirModalNuevo())"><span>➕ Nuevo Evento</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-ia" onclick="ejecutarProtegido(() => abrirModalIA())"><span>✨ Asistente AIA</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-sync" id="btnSync" onclick="ejecutarProtegido(() => sincronizarTodo())"><span>🔄 Sincronizar</span><span class="lock-tag">🔒</span></button>
         <button class="nav-item btn-backup" onclick="ejecutarProtegido(() => descargarRespaldoJSON())"><span>💾 Respaldo</span><span class="lock-tag">🔒</span></button>
-        <button class="nav-item btn-health" id="btnHealthCheck" onclick="abrirDiagnosticoOperativo()"><span>🩺 Estado %</span></button>
+        <button class="nav-item btn-health" id="btnHealthCheck" onclick="ejecutarProtegido(() => abrirDiagnosticoOperativo())"><span>🩺 Estado %</span><span class="lock-tag">🔒</span></button>
       </div>
     </div>
 
@@ -1027,7 +1027,7 @@ body.buttons-unlocked .lock-tag{display:none;}
       <h3 class="modal-title" id="authModalTitulo">🔐 Acceso Protegido</h3>
       <button class="modal-close" onclick="cerrarModalAuth()">✕</button>
     </div>
-    <p style="font-size:0.88rem;color:var(--text-light)" id="authModalDesc">Ingresa la clave para habilitar esta sección:</p>
+    <p style="font-size:0.88rem;color:var(--text-light)" id="authModalDesc">Ingresa la clave para continuar:</p>
     <input type="password" class="form-input" id="authButtonsInput" placeholder="••••" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:6px;font-weight:700" onkeydown="if(event.key==='Enter') confirmarClaveBotones()">
     <div id="authButtonsError" style="display:none;color:var(--urgent);font-size:0.84rem;font-weight:700;text-align:center">Clave incorrecta. Intenta nuevamente.</div>
     <div class="modal-actions">
@@ -1202,8 +1202,12 @@ const INTRANET_API_URL = "https://script.google.com/macros/s/AKfycbzDkfnjcQ1v379
 
 const BUTTONS_KEY_B64 = "MTk2MA==";
 const UTP_KEY_B64 = "MTk3Ng==";
-let botonesDesbloqueados = (sessionStorage.getItem("agenda_condell_btns_auth") === "1");
-let utpDesbloqueado = (sessionStorage.getItem("agenda_condell_utp_auth") === "1");
+
+sessionStorage.removeItem("agenda_condell_btns_auth");
+sessionStorage.removeItem("agenda_condell_utp_auth");
+
+let botonesDesbloqueados = false;
+let utpDesbloqueado = false;
 let accionPendienteAuth = null;
 let claveEsperadaAuth = BUTTONS_KEY_B64;
 let tipoAuthActual = "botones";
@@ -1247,12 +1251,12 @@ function solicitarClavePersonalizada(claveB64, tipo, titulo, desc, fn){
 
 function ejecutarProtegido(fn){
   if(botonesDesbloqueados){ fn(); return; }
-  solicitarClavePersonalizada(BUTTONS_KEY_B64, "botones", "🔐 Acceso Protegido", "Ingresa la clave para habilitar los botones de gestión:", fn);
+  solicitarClavePersonalizada(BUTTONS_KEY_B64, "botones", "🔐 Acceso Protegido", "Ingresa la clave para habilitar los botones:", fn);
 }
 
 function ejecutarProtegidoUTP(fn){
   if(utpDesbloqueado){ fn(); return; }
-  solicitarClavePersonalizada(UTP_KEY_B64, "utp", "🔐 Acceso UTP (Clave 1976)", "Ingresa la clave 1976 para abrir la gestión y estadísticas de UTP:", fn);
+  solicitarClavePersonalizada(UTP_KEY_B64, "utp", "🔐 Acceso UTP", "Ingresa la clave para abrir la gestión y estadísticas de UTP:", fn);
 }
 
 function cerrarModalAuth(){
@@ -1268,11 +1272,9 @@ function confirmarClaveBotones(){
   if(btoa(val) === claveEsperadaAuth){
     if(tipoAuthActual === "botones"){
       botonesDesbloqueados = true;
-      sessionStorage.setItem("agenda_condell_btns_auth", "1");
       actualizarEstadoVisualBloqueo();
     } else if(tipoAuthActual === "utp"){
       utpDesbloqueado = true;
-      sessionStorage.setItem("agenda_condell_utp_auth", "1");
     }
     const cb = accionPendienteAuth;
     cerrarModalAuth();
@@ -1288,8 +1290,6 @@ function alternarBloqueoBotones(){
   if(botonesDesbloqueados){
     botonesDesbloqueados = false;
     utpDesbloqueado = false;
-    sessionStorage.removeItem("agenda_condell_btns_auth");
-    sessionStorage.removeItem("agenda_condell_utp_auth");
     actualizarEstadoVisualBloqueo();
     switchView("semanal", document.querySelector('[data-view="semanal"]'));
   } else {
